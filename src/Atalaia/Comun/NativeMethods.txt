@@ -1,0 +1,7 @@
+// Común (lo usan sesiones y conversaciones). Una función por línea; CsWin32 genera PInvoke.<Función> (ver LEEME.md).
+// Abrir el proceso de cada sesión o conversación, con su hora de inicio y su ruta, y esperar a que termine.
+OpenProcess
+GetProcessTimes
+QueryFullProcessImageName
+// Los que no se dejan abrir (como administrador): si siguen, por la lista del sistema.
+NtQuerySystemInformation

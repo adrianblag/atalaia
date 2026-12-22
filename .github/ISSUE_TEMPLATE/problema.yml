@@ -1,0 +1,27 @@
+name: Algo va mal · Something's wrong
+description: Un fallo o algo que no funciona como esperabas · A bug, or something that does not work as you expected
+labels: [fallo]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        En la app, **Ajustes › Algo va mal** prepara el informe sin tus datos personales. Esto es público: no pongas correos, tokens ni rutas con tu usuario.
+        In the app, **Settings › Something's wrong** prepares the report without your personal data. This page is public: do not include emails, tokens or paths with your user name.
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué ha pasado y qué esperabas · What happened and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: informe
+    attributes:
+      label: Informe de la app · Report from the app
+      description: Pega aquí el texto que te da «Copiar» · Paste the text you get from "Copy"
+  - type: input
+    id: version
+    attributes:
+      label: Versión de Atalaia y de Windows · Atalaia and Windows version
+      placeholder: Atalaia 1.2.0, Windows 11 25H2
+    validations:
+      required: true

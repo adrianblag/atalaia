@@ -1,0 +1,3 @@
+// Ajustes. Una función por línea; CsWin32 genera PInvoke.<Función> (ver LEEME.md).
+// El carácter de una tecla OEM en el teclado actual, para enseñar el atajo.
+MapVirtualKey

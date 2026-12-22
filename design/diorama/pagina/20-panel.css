@@ -1,0 +1,221 @@
+/* Dueño: panel.
+ * Panel v2. Colores: solo tokens (--<color>). Medidas: --medida-<id> (DIP; Panel.construir las
+ * redondea a píxeles físicos enteros en cada copia) y --pixel-<id> × --p (unidades P).
+ * El pixel art escalonado (marco y repisa de la tarjeta, marco de la escena, fichas, píldoras,
+ * barras y botones) no usa clip-path, que suaviza los bordes cuando el origen cae entre píxeles
+ * físicos: cada forma es una unión de rectángulos de fondo (gradientes de un solo color), que el
+ * navegador ajusta a píxeles físicos. En WPF: nine-slice o Path con coordenadas en píxeles físicos
+ * (medidas del diccionario de la escala; UseLayoutRounding solo deja el elemento en un píxel entero). Escalón de una forma: 1 paso = 2 rectángulos; 2 pasos = 3. */
+
+/* ── Ventana ── */
+.panel{position:relative;width:var(--medida-panel-ancho);max-height:var(--medida-panel-alto-max);display:flex;flex-direction:column;
+  background:var(--panel-fondo);border-radius:var(--medida-panel-radio);
+  color:var(--texto);font:var(--fuente-texto);overflow:hidden;text-align:left}
+/* Reinicio de controles sin especificidad: cualquier clase del panel lo pisa */
+:where(.panel) button{font:inherit;color:inherit;margin:0;padding:0;border:0;background:none;cursor:pointer;text-align:inherit}
+.panel svg,.panel canvas{display:block;flex:none}
+:where(.panel) ul{list-style:none;margin:0;padding:0}
+.panel :focus-visible{outline:calc(var(--pixel-foco-grosor) * var(--p)) solid var(--foco);outline-offset:0}
+.pildora,.chip,.bprim,.p-aviso,.ibtn,.tbtn{--f:calc(var(--pixel-ficha-escalon) * var(--p));
+  background:linear-gradient(var(--c),var(--c)) var(--f) 0/calc(100% - 2 * var(--f)) 100% no-repeat,linear-gradient(var(--c),var(--c)) 0 var(--f)/100% calc(100% - 2 * var(--f)) no-repeat}
+
+/* Foco escalonado: un anillo de foco-grosor P fuera de la caja, con las esquinas recortadas un escalón, en botones y filas.
+ * Las tarjetas, los campos y las cuentas de Ajustes, que ya tienen marco escalonado, pintan el marco del color del foco. */
+.ibtn,.tbtn,.pildora,.bprim,.s,.pantalla-boton,.pantalla-enlace{position:relative}
+.panel :is(.ibtn,.tbtn,.pildora,.bprim,.s,.pantalla-boton,.pantalla-enlace,.pantalla-interruptor):focus-visible{outline:none}
+:is(.ibtn,.tbtn,.pildora,.bprim,.s,.pantalla-boton,.pantalla-enlace):focus-visible::after,.pantalla-interruptor:focus-visible::before{
+  content:"";position:absolute;--t:calc(var(--pixel-foco-grosor) * var(--p));inset:calc(-1 * var(--t));pointer-events:none;
+  background:linear-gradient(var(--foco),var(--foco)) var(--t) 0/calc(100% - 2 * var(--t)) var(--t) no-repeat,
+    linear-gradient(var(--foco),var(--foco)) var(--t) 100%/calc(100% - 2 * var(--t)) var(--t) no-repeat,
+    linear-gradient(var(--foco),var(--foco)) 0 var(--t)/var(--t) calc(100% - 2 * var(--t)) no-repeat,
+    linear-gradient(var(--foco),var(--foco)) 100% var(--t)/var(--t) calc(100% - 2 * var(--t)) no-repeat}
+
+/* ── Cabecera de una línea: mini-Clawd, título, píldoras solo si hay algo que atender y engranaje ── */
+.p-head{flex:none;display:flex;align-items:center;gap:var(--medida-cabecera-hueco);height:var(--medida-cabecera-alto);
+  padding:0 var(--medida-cabecera-relleno-derecha) 0 var(--medida-cabecera-relleno-izquierda)}
+.p-head h3{margin:0;font:var(--fuente-titulo);white-space:nowrap}
+.p-head.con-pildoras h3{display:none}
+.p-head .sp{flex:1}
+.pildora{flex:none;display:inline-flex;align-items:center;gap:var(--medida-pildora-hueco);height:var(--medida-pildora-alto);padding:0 var(--medida-pildora-relleno);
+  font:var(--fuente-ficha);white-space:nowrap;--c:var(--ficha-espera-fondo);color:var(--ficha-espera-texto)}
+.panel .pildora{color:var(--ficha-espera-texto)}
+.panel .pildora.limite{--c:var(--ficha-limite-fondo);color:var(--ficha-limite-texto)}
+.pildora:hover span{text-decoration:underline}
+.ibtn{flex:none;width:var(--medida-boton-icono);height:var(--medida-boton-icono);--c:transparent;display:grid;place-items:center;
+  transition:background-color var(--movimiento-boton),color var(--movimiento-boton)}
+.panel .ibtn{color:var(--texto-suave)}
+.panel .ibtn:hover{--c:var(--boton-hover);color:var(--texto)}
+.panel .ibtn:active{--c:var(--boton-pulsado)}
+
+/* ── Tarjetas ── */
+.cards{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:var(--medida-tarjeta-hueco);
+  padding:0 var(--medida-lista-relleno) var(--medida-lista-relleno-abajo)}
+.cards[hidden]{display:none}
+/* Marco de esquinas escalonadas con repisa. Al pasar el ratón la tarjeta sube --alza (píxeles
+ * físicos enteros, sin transición: la escena nunca cae entre píxeles) y la repisa crece lo mismo. */
+.card{position:relative;flex:none;--s:calc(var(--pixel-tarjeta-escalon) * var(--p));--b:calc(var(--pixel-tarjeta-marco) * var(--p));
+  --c-marco:var(--tarjeta-marco);--c-fondo:var(--tarjeta-fondo);--alza:0px;transform:translateY(calc(-1 * var(--alza)))}
+.card:hover{--c-fondo:var(--tarjeta-hover);--alza:var(--medida-tarjeta-alza)}
+.card:active{--alza:calc(-1 * var(--medida-tarjeta-alza))}
+.card:has(.acc:focus-visible){--c-marco:var(--foco)}
+/* Te espera: marco ámbar que parpadea 3 veces al abrir el panel */
+.card.wait{--c-marco:var(--espera-marco);--c-fondo:var(--tarjeta-espera-fondo);animation:panel-espera var(--movimiento-espera-parpadeo) var(--movimiento-espera-parpadeo-veces)}
+.card.wait:hover{--c-fondo:var(--tarjeta-espera-hover)}
+@keyframes panel-espera{50%{--c-marco:var(--tarjeta-marco)}}
+.repisa{position:absolute;inset:0;transform:translateY(calc(var(--pixel-tarjeta-repisa) * var(--p) + var(--alza)));
+  background:linear-gradient(var(--tarjeta-repisa),var(--tarjeta-repisa)) calc(2 * var(--s)) 0/calc(100% - 4 * var(--s)) 100% no-repeat,
+    linear-gradient(var(--tarjeta-repisa),var(--tarjeta-repisa)) var(--s) var(--s)/calc(100% - 2 * var(--s)) calc(100% - 2 * var(--s)) no-repeat,
+    linear-gradient(var(--tarjeta-repisa),var(--tarjeta-repisa)) 0 calc(2 * var(--s))/100% calc(100% - 4 * var(--s)) no-repeat}
+.marco{position:relative;cursor:pointer;
+  padding:calc(var(--b) + var(--medida-tarjeta-relleno-arriba)) calc(var(--b) + var(--medida-tarjeta-relleno-derecha)) calc(var(--b) + var(--medida-tarjeta-relleno-abajo)) calc(var(--b) + var(--medida-tarjeta-relleno-izquierda));
+  background:linear-gradient(var(--c-fondo),var(--c-fondo)) calc(var(--b) + var(--s)) var(--b)/calc(100% - 2 * var(--b) - 2 * var(--s)) calc(100% - 2 * var(--b)) no-repeat,
+    linear-gradient(var(--c-fondo),var(--c-fondo)) var(--b) calc(var(--b) + var(--s))/calc(100% - 2 * var(--b)) calc(100% - 2 * var(--b) - 2 * var(--s)) no-repeat,
+    linear-gradient(var(--c-marco),var(--c-marco)) calc(2 * var(--s)) 0/calc(100% - 4 * var(--s)) 100% no-repeat,
+    linear-gradient(var(--c-marco),var(--c-marco)) var(--s) var(--s)/calc(100% - 2 * var(--s)) calc(100% - 2 * var(--s)) no-repeat,
+    linear-gradient(var(--c-marco),var(--c-marco)) 0 calc(2 * var(--s))/100% calc(100% - 4 * var(--s)) no-repeat}
+.c-top{display:flex;gap:var(--medida-escena-hueco)}
+.dio{--e:calc(var(--pixel-escena-marco) * var(--p));flex:none;align-self:flex-start;padding:var(--e);
+  background:linear-gradient(var(--escena-marco),var(--escena-marco)) var(--e) 0/calc(100% - 2 * var(--e)) 100% no-repeat,
+    linear-gradient(var(--escena-marco),var(--escena-marco)) 0 var(--e)/100% calc(100% - 2 * var(--e)) no-repeat}
+.info{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--medida-info-hueco)}
+
+/* Fila del nombre: el nombre es el botón de abrir la cuenta (el foco se ve en el marco) */
+.nm{display:flex;align-items:center;gap:var(--medida-nombre-hueco);height:var(--medida-fila-nombre)}
+.acc{flex:0 1 auto;min-width:0;font:var(--fuente-nombre);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel .acc:focus-visible{outline:none}
+.ind{flex:none;display:inline-flex;align-items:center;gap:var(--medida-indicador-hueco);font:var(--fuente-cifra);font-variant-numeric:var(--fuente-cifra-cifras)}
+.ind.work{color:var(--sesion-trabajando)} .ind.ag{color:var(--sesion-antigravity)} .ind.done{color:var(--texto-suave)}
+.nm .sp{flex:1}
+.tbtn{flex:none;position:relative;width:var(--medida-boton-tarjeta-ancho);height:var(--medida-boton-tarjeta-alto);--c:transparent;
+  display:grid;place-items:center;transition:background-color var(--movimiento-boton),color var(--movimiento-boton)}
+.panel .tbtn{color:var(--texto-tenue)}
+.panel .tbtn:hover{--c:var(--tarjeta-boton-hover);color:var(--texto)}
+.panel .tbtn:active{--c:var(--tarjeta-boton-pulsado);color:var(--texto)}
+.nm .more{margin-right:calc(-1 * var(--medida-sesion-relleno))}
+/* «›» tenue: solo al pasar el ratón o con el foco en la tarjeta */
+.go{flex:none;color:var(--texto-tenue);visibility:hidden}
+.card:hover .go,.card:has(.acc:focus-visible) .go{visibility:visible}
+
+/* Ficha de estado: solo «te espera» y «límite» */
+.chip{flex:none;align-self:flex-start;display:inline-flex;align-items:center;gap:var(--medida-ficha-hueco);height:var(--medida-ficha-alto);
+  padding:0 var(--medida-ficha-relleno-derecha) 0 var(--medida-ficha-relleno-izquierda);font:var(--fuente-ficha);white-space:nowrap;
+  --c:var(--ficha-espera-fondo);color:var(--ficha-espera-texto)}
+.chip.limite{--c:var(--ficha-limite-fondo);color:var(--ficha-limite-texto)}
+
+/* Sesiones: cada una se puede pulsar (abre esa sesión en su cuenta) y tiene tooltip */
+.ses{display:flex;flex-direction:column;margin:0 calc(-1 * var(--medida-sesion-relleno))}
+.s{display:flex;align-items:center;gap:var(--medida-sesion-hueco);width:100%;height:var(--medida-sesion-alto);padding:0 var(--medida-sesion-relleno);
+  position:relative;white-space:nowrap;transition:background-color var(--movimiento-boton)}
+.s:hover{background:var(--tarjeta-boton-hover)}
+.s:active{background:var(--tarjeta-boton-pulsado)}
+/* En la tarjeta que te espera, el hover y el pulsado salen de su amarillo */
+.card.wait .tbtn:hover{--c:var(--tarjeta-espera-boton-hover)}
+.card.wait .tbtn:active{--c:var(--tarjeta-espera-boton-pulsado)}
+.card.wait .s:hover{background:var(--tarjeta-espera-boton-hover)}
+.card.wait .s:active{background:var(--tarjeta-espera-boton-pulsado)}
+.s .sg{flex:none;width:var(--medida-sesion-marcador);display:flex;justify-content:center}
+.s .st{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.s .tm{flex:none;color:var(--texto-suave);font:var(--fuente-reinicio);font-variant-numeric:var(--fuente-reinicio-cifras)}
+.s.work .sg{color:var(--sesion-trabajando)} .s.ag .sg{color:var(--sesion-antigravity)} .s.wait .sg{color:var(--sesion-espera)}
+.s.free .sg{color:var(--texto-tenue)} .s.done .sg{color:var(--texto-suave)}
+.s.wait .tm{color:var(--sesion-espera-texto);font:var(--fuente-ficha)}
+/* Una sola línea cuando no hay sesiones (en segundo plano, cerrada…) */
+.linea{height:var(--medida-sesion-alto);line-height:var(--medida-sesion-alto);color:var(--texto-suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── Uso: etiqueta · barra · cifra · reinicio, en columnas que alinean las cifras de todas las tarjetas ── */
+.use{display:grid;grid-template-columns:var(--uso-etiqueta,max-content) minmax(var(--medida-barra-min),1fr) var(--medida-uso-valor-ancho) var(--medida-uso-reinicio-ancho);
+  column-gap:var(--medida-uso-hueco);margin-top:var(--medida-uso-arriba)}
+.use:empty{display:none}
+.u,.nota-uso,.aviso,.sin-login{grid-column:1/-1;height:var(--medida-uso-fila)}
+.u{display:grid;grid-template-columns:subgrid;align-items:center;position:relative}
+.u .lab{color:var(--texto-suave);font:var(--fuente-etiqueta);white-space:nowrap}
+.u .val{display:flex;align-items:center;justify-content:flex-end;gap:var(--medida-uso-glifo-hueco);white-space:nowrap;color:var(--uso-madera-texto)}
+.u .val b{font:var(--fuente-cifra);font-variant-numeric:var(--fuente-cifra-cifras)}
+.u.warn .val{color:var(--uso-ambar-texto)} .u.crit .val{color:var(--uso-rojo-texto)} .u.off .val{color:var(--texto-suave)}
+.u .rs{display:flex;align-items:center;gap:var(--medida-uso-glifo-hueco);min-width:0;overflow:hidden;white-space:nowrap;color:var(--texto-suave);
+  font:var(--fuente-reinicio);font-variant-numeric:var(--fuente-reinicio-cifras)}
+.u .rs svg{color:var(--texto-tenue)}
+/* Barra en unidades P: pista con borde arriba y esquinas recortadas; relleno en 3 franjas (1 + 2 + 1)
+ * que acaba en un píxel entero de arte. Sin separadores. */
+.bar{position:relative;height:calc(var(--pixel-barra-alto) * var(--p));--q:calc(var(--pixel-barra-escalon) * var(--p));
+  background:linear-gradient(var(--barra-borde),var(--barra-borde)) var(--q) 0/calc(100% - 2 * var(--q)) var(--q) no-repeat,
+    linear-gradient(var(--barra-pista),var(--barra-pista)) var(--q) 0/calc(100% - 2 * var(--q)) 100% no-repeat,
+    linear-gradient(var(--barra-pista),var(--barra-pista)) 0 var(--q)/100% calc(100% - 2 * var(--q)) no-repeat}
+.bar i{position:absolute;left:0;top:0;height:100%;width:calc(var(--v) * 100%);width:max(var(--q),round(nearest,calc(var(--v) * 100%),var(--q)));
+  background:linear-gradient(var(--mid),var(--mid)) 0 var(--q)/var(--q) calc(100% - 2 * var(--q)) no-repeat,
+    linear-gradient(var(--hi) 0 var(--q),var(--mid) 0 calc(100% - var(--q)),var(--lo) 0) var(--q) 0/calc(100% - var(--q)) 100% no-repeat}
+.bar i.lleno{width:100%;
+  background:linear-gradient(var(--mid),var(--mid)) 0 var(--q)/100% calc(100% - 2 * var(--q)) no-repeat,
+    linear-gradient(var(--hi) 0 var(--q),var(--mid) 0 calc(100% - var(--q)),var(--lo) 0) var(--q) 0/calc(100% - 2 * var(--q)) 100% no-repeat}
+.u.ok{--hi:var(--uso-madera-alto);--mid:var(--uso-madera-medio);--lo:var(--uso-madera-bajo)}
+.u.warn{--hi:var(--uso-ambar-alto);--mid:var(--uso-ambar-medio);--lo:var(--uso-ambar-bajo)}
+.u.crit{--hi:var(--uso-rojo-alto);--mid:var(--uso-rojo-medio);--lo:var(--uso-rojo-bajo)}
+/* Línea tenue («Claude y GPT: sin usar»), aviso de dato viejo o sin datos, y sin sesión de uso */
+.nota-uso{line-height:var(--medida-uso-fila);color:var(--texto-suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aviso{display:flex;align-items:center;gap:var(--medida-uso-glifo-hueco);color:var(--texto-suave);white-space:nowrap}
+.aviso.viejo{color:var(--uso-ambar-texto);font:var(--fuente-ficha)}
+.sin-login{display:flex;align-items:center;justify-content:space-between;gap:var(--medida-uso-hueco);height:auto;min-height:var(--medida-uso-fila);color:var(--texto-suave)}
+.bprim{flex:none;position:relative;height:var(--medida-boton-primario-alto);padding:0 var(--medida-boton-primario-relleno);font:var(--fuente-ficha);white-space:nowrap;
+  --c:var(--boton-primario-fondo)}
+.panel .bprim{color:var(--boton-primario-texto)}
+.panel .bprim:hover{--c:var(--boton-primario-hover)}
+
+/* ── Enganches para otras vistas (pantallas) y avisos ── */
+/* Pista de «hay más abajo»: solo cuando la lista se desplaza y no se está al final */
+.p-mas{position:absolute;left:0;right:0;bottom:0;height:var(--medida-pista-alto);display:none;place-items:center;cursor:pointer;color:var(--texto-tenue);
+  background:linear-gradient(var(--tarjeta-marco),var(--tarjeta-marco)) 0 0/100% calc(var(--pixel-tarjeta-marco) * var(--p)) no-repeat,var(--panel-fondo)}
+.panel.hay-mas .p-mas{display:grid}
+.p-mas:hover{color:var(--texto)}
+.p-vista{flex:1;min-height:0;overflow:auto;padding:0 var(--medida-lista-relleno) var(--medida-lista-relleno-abajo)}
+.p-capa{position:absolute;inset:0;pointer-events:none}
+.p-capa>*{pointer-events:auto}
+.p-aviso{position:absolute;left:var(--medida-lista-relleno);right:var(--medida-lista-relleno);bottom:var(--medida-lista-relleno-abajo);
+  display:flex;align-items:center;justify-content:center;min-height:var(--medida-aviso-alto);padding:0 var(--medida-aviso-relleno);
+  --c:var(--texto);color:var(--panel-fondo);font:var(--fuente-ficha);text-align:center}
+
+/* solo página: escritorio de muestra, barra de tareas y selector (no son de la app) */
+/* ── Escritorio de muestra: fondo, barra de tareas y sombra de ventana. No son de la app (la sombra
+ * la pone Windows con DWM y la barra es la del sistema, con tray.barColors): no son tokens. ── */
+:root{--ventana-sombra:0 10px 34px rgba(60,35,15,.28),0 2px 8px rgba(60,35,15,.14);--escritorio-texto:#1B1B1B;--escritorio-hot:rgba(127,127,127,.16)}
+:root[data-theme="dark"]{--ventana-sombra:0 12px 40px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.35);--escritorio-texto:#FFFFFF}
+.flyout{position:absolute;right:var(--medida-panel-margen);bottom:calc(48px + var(--medida-panel-margen));z-index:3}
+.desk{position:relative;width:560px;height:780px;overflow:hidden;border-radius:10px;box-shadow:0 3px 0 var(--pag-hoja-sombra);
+  background:radial-gradient(60% 45% at 78% 30%,rgba(255,196,140,.75),transparent 70%),radial-gradient(55% 50% at 20% 75%,rgba(150,170,255,.55),transparent 70%),
+    radial-gradient(40% 35% at 95% 85%,rgba(255,140,170,.45),transparent 70%),linear-gradient(160deg,#F7E2C9 0%,#E9C9C8 45%,#C6C9EC 100%)}
+:root[data-theme="dark"] .desk{background:radial-gradient(55% 45% at 78% 28%,rgba(215,119,87,.55),transparent 70%),radial-gradient(60% 55% at 15% 78%,rgba(70,80,180,.55),transparent 70%),
+    radial-gradient(35% 30% at 95% 90%,rgba(170,60,120,.40),transparent 70%),linear-gradient(160deg,#2A1F35 0%,#1C1730 50%,#0F1224 100%)}
+.desk::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 46px)}
+[data-vista="panel"] #vistas{padding:0}
+[data-vista="panel"] .desk{width:calc(100vw / var(--zoom,1));height:calc(100vh / var(--zoom,1));border-radius:0;box-shadow:none}
+[data-vista="panel"] body{overflow:hidden}
+.taskbar{position:absolute;left:0;right:0;bottom:0;height:48px;background:var(--bandeja-barra-claro);border-top:1px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:flex-end;
+  padding-right:8px;color:var(--escritorio-texto);z-index:2}
+:root[data-theme="dark"] .taskbar{background:var(--bandeja-barra-oscuro);border-top-color:rgba(255,255,255,.07)}
+.tb-apps{position:absolute;left:14px;top:8px;display:flex;gap:4px}
+.tb-apps i{width:40px;height:32px;border-radius:4px;display:grid;place-items:center}
+.tb-apps i::before{content:"";width:22px;height:22px;border-radius:5px;background:#3D7BD9}
+.tb-apps i.a2::before{background:#E0A030} .tb-apps i.a3::before{background:#D77757}
+.tb-apps i.on::after{content:"";position:absolute;margin-top:30px;width:16px;height:3px;border-radius:2px;background:#888}
+.tray{display:flex;align-items:center;gap:2px;height:40px}
+.tray .ti{height:40px;min-width:24px;padding:0 4px;border-radius:4px;display:grid;place-items:center}
+.tray .ti.hot{background:var(--escritorio-hot)}
+.tray .grp{display:flex;align-items:center;gap:7px;padding:0 8px;height:40px;border-radius:4px}
+.tray svg{display:block}
+.clock{text-align:right;font:12px/16px var(--pag-fuente);padding:0 8px;height:40px;display:flex;flex-direction:column;justify-content:center}
+.showdesk{width:6px;height:40px;border-left:1px solid rgba(127,127,127,.35);margin-left:4px}
+.escena-panel{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+/* Selector de escenario (de la página): arriba a la izquierda del escritorio o encima de él */
+.panel-escenarios{display:inline-flex;align-items:center;gap:2px;padding:3px;margin:0 0 12px;background:var(--pag-hoja);border:1px solid var(--pag-hoja-linea);border-radius:8px;
+  box-shadow:0 2px 0 var(--pag-hoja-sombra);font:12px/1.2 var(--pag-fuente)}
+.desk>.panel-escenarios{position:absolute;left:14px;top:14px;margin:0;z-index:4}
+.panel-escenarios span{padding:0 8px 0 6px;color:var(--pag-suave)}
+.panel-escenarios a{padding:4px 10px;border-radius:6px;color:var(--pag-suave);text-decoration:none;font-weight:600}
+.panel-escenarios a:hover{background:var(--pag-linea);color:var(--pag-tinta)}
+.panel-escenarios a[aria-current="true"]{background:var(--pag-tinta);color:var(--pag-fondo)}
+/* Texto solo para el lector de pantalla (en WPF no hace falta: AutomationProperties.HelpText) */
+.p-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Escritorio ancho, como una pantalla real (el submenú del icono cabe a la izquierda) */
+.desk.desk-ancho{width:760px}
+/* Borde y sombra de la ventana: en Windows los pone DWM (ESQUEMA §13); aquí, una imitación */
+.panel{box-shadow:0 0 0 1px var(--panel-borde),var(--ventana-sombra)}
+/* fin solo página */

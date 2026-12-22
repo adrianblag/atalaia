@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Dueño: arquitecto.
+     Plantilla de boceto-v2.html. gen.js sustituye las tres marcas por los estilos
+     (tokens primero y luego los .css de pagina/ en orden de nombre), por el JSON del
+     contrato y por los .js de pagina/ en orden de nombre. No edites boceto-v2.html
+     a mano: se regenera con «node gen.js». -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Atalaia · Diorama v2</title>
+<script>
+/* Antes de pintar nada: franja roja de errores y parámetros de la URL.
+ *   ?vista=panel|habitaciones|personajes|bandeja|menu|ajustes|primera|errores|escalas
+ *   ?theme=light|dark     sin él, el del sistema
+ *   ?still=1              sin animación (también con «reducir movimiento»)
+ *   ?hora=dia|atardecer|noche   sin él, el cielo sale de la hora local
+ *   ?escala=1|1.25|1.5|1.75|2   simula esa escala con DPR 1 (sin él, P sale del DPR real)
+ *   ?escenario=normal|limite|cerrado   datos ficticios del panel (vistas panel y escalas); lo lee
+ *                         el panel (20-panel.js) y sin él vale «normal» */
+(function () {
+  var R = document.documentElement, q = new URLSearchParams(location.search), errores = [];
+  function franja(msg) {
+    errores.push(String(msg));
+    var f = document.getElementById('franja-error');
+    if (!f) {
+      f = document.createElement('div'); f.id = 'franja-error'; f.setAttribute('role', 'alert');
+      f.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:2147483647;padding:6px 12px;background:#C4231B;color:#FFFFFF;' +
+        'font:600 12px/1.4 "Segoe UI",system-ui,sans-serif;white-space:pre-wrap;box-shadow:0 2px 0 #7E120C';
+      (document.body || R).appendChild(f);
+    }
+    f.textContent = 'Error en el boceto: ' + errores.join('\n');
+  }
+  window.franjaError = franja;
+  addEventListener('error', function (e) {
+    franja((e.message || 'error') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''));
+  });
+  addEventListener('unhandledrejection', function (e) { franja((e.reason && e.reason.message) || e.reason); });
+
+  var uno = function (k, vale) { var v = q.get(k); return vale.indexOf(v) >= 0 ? v : null; };
+  var mm = function (m) { return window.matchMedia && matchMedia(m).matches; };
+  var escala = parseFloat(q.get('escala'));
+  var P = window.PARAMETROS = {
+    vista: q.get('vista') || null,
+    tema: uno('theme', ['light', 'dark']),            // null = el del sistema
+    quieto: q.get('still') === '1' || mm('(prefers-reduced-motion: reduce)'),
+    hora: uno('hora', ['dia', 'atardecer', 'noche']), // null = la hora local
+    escala: escala >= 0.5 && escala <= 4 ? escala : null  // null = DPR real
+  };
+  R.setAttribute('data-theme', P.tema || (mm('(prefers-color-scheme: dark)') ? 'dark' : 'light'));
+  if (P.vista) R.setAttribute('data-vista', P.vista);
+  if (P.quieto) R.classList.add('quieto');
+  // Escala simulada: todo se amplía con zoom = escala / DPR y el pixel art usa P = redondear(2 × escala).
+  R.style.setProperty('--zoom', P.escala ? String(P.escala / (window.devicePixelRatio || 1)) : '1');
+})();
+</script>
+<!--@estilos-->
+</head>
+<body>
+<main id="vistas"></main>
+<!--@datos-->
+<!--@guiones-->
+</body>
+</html>

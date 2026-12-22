@@ -1,0 +1,44 @@
+/* A aldea: carteles sobre la escena y papeles del tablón. Superficies y letra, del tema; el paisaje, de la hora. */
+.cuerpo{flex:1;min-height:0;position:relative;overflow:hidden;background:#15121A}
+.vista{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:none} .vista::-webkit-scrollbar{display:none}
+.paisaje{position:relative;width:100%;min-height:100%;overflow:hidden} .capa{position:absolute;inset:0}
+/* Cartel: la madera la pinta la escena; aquí solo va la letra, con tonos que contrastan con ella */
+.casa{position:absolute;display:block} .casa:focus-visible{outline-offset:3px}
+.cartel{--texto:#2F2015;--texto-suave:#5A4533;--texto-tenue:#7A6350;--sesion-trabajando:#A8401E;--sesion-antigravity:#274FA6;--sesion-espera:#7A4C00;--sesion-espera-texto:#6A4100;--uso-madera-texto:#2F2015;--uso-ambar-texto:#6E4300;--uso-rojo-texto:#8E2316;--barra-pista:#FFF7E4;--barra-borde:#A98658;--tarjeta-boton-hover:transparent;position:absolute;display:block;color:var(--texto);overflow:hidden;padding:calc(2*var(--px) + 3px) calc(2*var(--px) + 5px) 0;text-align:left}
+[data-theme=dark] .cartel{--texto:#F8EEDD;--texto-suave:#D2C0AB;--texto-tenue:#B7A48F;--sesion-trabajando:#FFA583;--sesion-antigravity:#A9C3FF;--sesion-espera:#FFD36B;--sesion-espera-texto:#FFE08A;--uso-madera-texto:#F8EEDD;--uso-madera-alto:#C9AC88;--uso-madera-medio:#A98B69;--uso-madera-bajo:#7E644B;--uso-ambar-texto:#FFCB6B;--uso-rojo-texto:#FFA799;--barra-pista:#1C1314;--barra-borde:#0D0809}
+.cartel .nom{display:block;height:20px;font:var(--fuente-nombre);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cartel .ses{height:18px;min-height:18px;align-content:start;grid-auto-rows:16px} .cartel .ses .c i{font-style:normal;font-weight:400;color:var(--texto-suave);margin-left:4px} .bajo .ses{column-gap:3px}
+.est{display:inline-flex;align-items:center;gap:5px;height:20px;white-space:nowrap;color:var(--texto-suave)} .est.trab{color:var(--sesion-trabajando);font-weight:600} .est.trab.antigravity{color:var(--sesion-antigravity)}
+.lado .fe{display:block;height:24px} .lado .cartel .ses{height:34px;grid-template-rows:18px 16px} .lado .cartel .ses.vacia{height:18px} .lado .otras{display:block;height:16px;padding-left:18px;color:var(--texto-suave)} .ses .t.dos{grid-column:2/-1} .ses .mas .c{color:var(--texto-suave)} .ses.espera .mas .c{color:var(--sesion-espera-texto)}
+.ses.vacia{grid-template-columns:1fr;color:var(--texto-suave)}
+.lado .usos{margin-top:6px} .cartel .usos .fila{height:18px} .cartel .usos{row-gap:0}
+.graf{display:block;margin-top:8px} .graf .pie{display:flex;justify-content:space-between;color:var(--texto-suave);height:16px}
+.bajo .fn{display:flex;align-items:center;justify-content:space-between;gap:6px;height:21px} .bajo .fn .ficha,.bajo .fn .est{flex:none}
+.bajo:not(.amplio) .usos{grid-template-columns:auto minmax(24px,1fr) auto auto minmax(24px,1fr) auto} .bajo:not(.amplio) .usos .fila{grid-column:span 3} .bajo:not(.amplio) .usos .fila+.fila .e{padding-left:6px}
+/* Aviso de que la aldea sigue más abajo (ventana pequeña con muchas cuentas) */
+.mas-casas{position:absolute;bottom:8px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:7px;height:28px;padding:0 12px;font-weight:600;color:var(--texto);background:linear-gradient(var(--tarjeta-fondo),var(--tarjeta-fondo)) 2px 2px/calc(100% - 4px) calc(100% - 4px) no-repeat,linear-gradient(var(--escena-marco),var(--escena-marco)) 2px 0/calc(100% - 4px) 100% no-repeat,linear-gradient(var(--escena-marco),var(--escena-marco)) 0 2px/100% calc(100% - 4px) no-repeat} .mas-casas[hidden]{display:none} .mas-casas.sube .glifo{transform:scaleY(-1)}
+/* El tablón y sus papeles */
+.tablon{position:absolute;top:0;bottom:0} .dentro{position:absolute;left:calc(5*var(--px));right:calc(5*var(--px));top:calc(17*var(--px));bottom:calc(19*var(--px));padding:9px 4px 4px;display:flex;flex-direction:column;gap:11px;overflow:hidden auto;scrollbar-width:none}
+.papel{--m:var(--escena-marco);--f:var(--tarjeta-fondo);--s:var(--pu);flex:none;display:block;width:100%;position:relative;padding:12px 14px 10px;color:var(--texto);
+  background:linear-gradient(var(--f),var(--f)) 2px 2px/calc(100% - 4px) calc(100% - 4px) no-repeat,linear-gradient(var(--m),var(--m)) 2px 0/calc(100% - 4px) 100% no-repeat,linear-gradient(var(--m),var(--m)) 0 2px/100% calc(100% - 4px) no-repeat}
+.papel h2{font:var(--fuente-titulo);margin-bottom:4px} .papel h3{font-weight:600;color:var(--texto-suave);margin:9px 0 3px} .chincheta{position:absolute;left:50%;top:-7px;margin-left:-5px}
+.papel.crece{flex:1 1 180px;min-height:120px;display:flex;flex-direction:column} .papel.crece .bit{flex:1;min-height:0;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:var(--tarjeta-marco) transparent;margin-right:-8px;padding-right:8px}
+.aviso{--m:var(--espera-marco);--f:var(--tarjeta-espera-fondo);cursor:pointer} .aviso:hover{--f:var(--tarjeta-espera-hover)} .aviso.limite{--m:var(--uso-rojo-medio);--f:var(--tarjeta-fondo)} .aviso .q{display:flex;align-items:center;gap:8px;font-weight:600} .aviso .de{display:block;margin-top:5px;color:var(--texto)}
+.papel.una.espera{--m:var(--espera-marco)} .volver{display:flex;align-items:center;gap:7px;height:22px;margin:-2px 0 4px -4px;padding:0 6px 0 4px;color:var(--texto-suave)} .volver .glifo{transform:rotate(90deg)} .volver:hover{background:var(--tarjeta-boton-hover);color:var(--texto)}
+.plan{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px;color:var(--texto-suave)} .suave{color:var(--texto-suave)} .lista .ses{padding:2px 0} .lista .ses:has(.mas){min-height:36px}
+.abrir{display:block;width:100%;height:28px;margin-top:9px;text-align:center;font-weight:600;color:var(--boton-primario-texto);--c:var(--boton-primario-fondo);background:linear-gradient(var(--c),var(--c)) 2px 0/calc(100% - 4px) 100% no-repeat,linear-gradient(var(--c),var(--c)) 0 2px/100% calc(100% - 4px) no-repeat} .abrir:hover{--c:var(--boton-primario-hover)}
+.gr{margin-top:11px} .gr .cab{display:flex;justify-content:space-between;margin-bottom:4px} .gr .cab b{font:var(--fuente-cifra)} .eje{display:flex;justify-content:space-between;color:var(--texto-suave);margin-top:2px}
+.mini{display:grid;gap:1px} .mf{display:grid;grid-template-columns:74px 1fr 36px;align-items:center;gap:6px;height:22px} .mf:hover{background:var(--tarjeta-boton-hover)} .mf b{font:var(--fuente-cifra);text-align:right} .mf b.ambar{color:var(--uso-ambar-texto)} .mf b.rojo{color:var(--uso-rojo-texto)} .mf b.nada{color:var(--texto-suave);font-weight:400} .papel.dia h2{font:var(--fuente-ficha);color:var(--texto-suave)}
+.papel.corta{flex:1 1 90px;min-height:84px} .bit.propia b{display:none}
+.mini.alta{gap:5px} .mini.alta .mf{align-items:end}
+.mini.baja .mf{height:18px}
+.bit li{column-gap:4px}
+
+/* Cartel alto (una fila de casas): sesiones arriba; uso y gráfica, siempre a la misma altura abajo */
+.una .cartel{display:flex;flex-direction:column;padding-bottom:calc(2*var(--px) + 2px)} .una .cartel>*{flex:none} .una .fn{display:flex;align-items:center;justify-content:space-between;gap:6px;height:22px} .una .fn .nom{min-width:0} .una .fn .ficha,.una .fn .est{flex:none}
+.una .cartel .ses{height:34px;grid-template-rows:18px 16px} .una .cartel .ses.vacia,.una .cartel .ses.pasado{height:18px;grid-template-rows:18px} .ses.pasado,.ses.pasado .c{color:var(--texto-suave)} .una .otras{height:16px;padding-left:18px;color:var(--texto-suave)} .una .cartel .usos{margin-top:auto;padding-top:4px} .una .graf{margin-top:7px} .una .graf .pie{height:16px}
+/* Clawd de guardia y su letrero */
+.guarda{position:absolute;z-index:1} .letrero{position:absolute;z-index:1;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;white-space:nowrap;color:#2F2015} .letrero[hidden]{display:none} .letrero.espera{color:#6A4100} [data-theme=dark] .letrero{color:#F8EEDD} [data-theme=dark] .letrero.espera{color:#FFE08A} .letrero:hover span{text-decoration:underline;text-underline-offset:2px}
+.guarda,.letrero,.casa{cursor:pointer}
+/* Solo en el boceto: dice qué haría la app */
+.aviso-demo{position:absolute;left:40%;bottom:14px;transform:translate(-50%,20px);z-index:5;padding:7px 14px;font-weight:600;color:#F8EEDD;background:#2A2238;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s} .aviso-demo.ve{opacity:1;transform:translate(-50%,0)}

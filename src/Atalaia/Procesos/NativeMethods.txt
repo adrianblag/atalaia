@@ -1,0 +1,18 @@
+// Procesos. Una función, constante o estructura por línea; CsWin32 genera PInvoke.<Función>.
+// La lista de procesos de una vez, en un búfer propio (nombre, PID, padre, sesión y hora de inicio de cada uno).
+NtQuerySystemInformation
+ProcessIdToSessionId
+// Leer un candidato con permisos limitados: ruta y línea de órdenes.
+OpenProcess
+CloseHandle
+QueryFullProcessImageName
+GetProcessTimes
+NtQueryInformationProcess
+UNICODE_STRING
+// Ventanas a la vista de cada proceso.
+EnumWindows
+GetWindowThreadProcessId
+IsWindowVisible
+GetClassName
+GetWindowRect
+DwmGetWindowAttribute

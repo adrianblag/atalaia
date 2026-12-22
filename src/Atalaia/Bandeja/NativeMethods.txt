@@ -1,0 +1,70 @@
+// Bandeja. Una función, constante o estructura por línea; CsWin32 genera PInvoke.<Nombre>.
+
+// El icono. Shell_NotifyIcon y sus estructuras dependen de la arquitectura: se generan para x64
+// (CsWin32PlatformTarget en el csproj).
+Shell_NotifyIcon
+Shell_NotifyIconGetRect
+NOTIFYICONDATAW
+NOTIFYICONIDENTIFIER
+NOTIFYICON_VERSION_4
+NIN_SELECT
+NINF_KEY
+WM_CONTEXTMENU
+WM_LBUTTONDBLCLK
+RECT
+WM_APP
+
+// La ventana de mensajes: lo que se difunde (TaskbarCreated, ajustes, pantallas) y lo que se pide al registrarse.
+RegisterWindowMessage
+SendMessage
+WM_SETTINGCHANGE
+WM_DISPLAYCHANGE
+WM_DPICHANGED
+WM_HOTKEY
+GetMessageTime
+WM_WTSSESSION_CHANGE
+WM_POWERBROADCAST
+PBT_POWERSETTINGCHANGE
+POWERBROADCAST_SETTING
+GUID_SESSION_DISPLAY_STATUS
+RegisterPowerSettingNotification
+UnregisterPowerSettingNotification
+WTSRegisterSessionNotification
+WTSUnRegisterSessionNotification
+WTS_SESSION_LOCK
+WTS_SESSION_UNLOCK
+// Cómo está la sesión al arrancar (WTS solo avisa de cambios).
+WTSQuerySessionInformation
+WTSFreeMemory
+WTSINFOEXW
+
+// El atajo.
+RegisterHotKey
+UnregisterHotKey
+
+// HICON desde BGRA, sin fugas.
+CreateDIBSection
+CreateBitmap
+CreateIconIndirect
+DestroyIcon
+DeleteObject
+GetIconInfo
+GetObject
+BITMAP
+
+// Tamaño del icono: SM_CXSMICON a los ppp del monitor de la barra.
+FindWindow
+MonitorFromWindow
+GetDpiForMonitor
+GetSystemMetricsForDpi
+
+// Ruta larga del exe (el GUID no puede depender de cómo se escribió la ruta al lanzarlo).
+GetLongPathName
+
+// Para las pruebas y el diagnóstico: objetos GDI y USER del proceso, y el puntero.
+GetGuiResources
+GetCursorPos
+GetShortPathName
+
+// Los iconos de las otras apps (IconosDeOtrasApps): avisar cuando aparece una entrada nueva en NotifyIconSettings.
+RegNotifyChangeKeyValue

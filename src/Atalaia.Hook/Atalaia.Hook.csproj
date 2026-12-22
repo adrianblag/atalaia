@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- El hook de Antigravity: lo lanza el agente en cada evento (cmd /c), así que arranca y sale en milisegundos. Sin
+       ventana propia: hereda la consola oculta del cmd del agente. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Atalaia.Hook</RootNamespace>
+    <AssemblyName>Atalaia.Hook</AssemblyName>
+    <Product>Atalaia</Product>
+    
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Arranque mínimo: sin culturas, sin textos de recursos, sin reflexión en JSON -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+    <SatelliteResourceLanguages>none</SatelliteResourceLanguages>
+    <TieredPGO>false</TieredPGO>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- El formato del archivo y la regla de cada evento, los mismos que lee la app -->
+    <Compile Include="..\Atalaia\Comun\Identidad.cs" Link="Identidad.cs" />
+    <Compile Include="..\Atalaia\Conversaciones\ArchivoDeConversacion.cs" Link="ArchivoDeConversacion.cs" />
+  </ItemGroup>
+
+</Project>

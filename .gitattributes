@@ -1,0 +1,16 @@
+* text=auto
+*.cs text diff=csharp
+*.xaml text
+*.csproj text
+*.slnx text
+# Una entrada por línea: al juntar dos ramas, se quedan las de las dos
+*.resx text merge=union
+*.png binary
+*.ico binary
+
+# El diorama se genera byte a byte (gen.js --check compara bytes): siempre LF
+design/diorama/**/*.js text eol=lf
+design/diorama/**/*.json text eol=lf
+design/diorama/**/*.html text eol=lf
+design/diorama/**/*.css text eol=lf
+design/diorama/**/*.md text eol=lf

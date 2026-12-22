@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- English. Same keys as Textos.resx -->
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Comun_Cancelar" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Comun_Reintentar" xml:space="preserve"><value>Try again</value></data>
+  <data name="Comun_AbrirClaude" xml:space="preserve"><value>Open Claude</value></data>
+  <data name="Cuota_CausaError" xml:space="preserve"><value>{0} returned an error</value></data>
+  <data name="Cuota_CausaErrorCon" xml:space="preserve"><value>{0} returned an error ({1})</value></data>
+  <data name="Cuota_CausaInesperada" xml:space="preserve"><value>unexpected error</value></data>
+  <data name="Cuota_CausaNoArranca" xml:space="preserve"><value>{0} couldn't be started</value></data>
+  <data name="Cuota_CausaServicio" xml:space="preserve"><value>the usage service isn't responding</value></data>
+  <data name="Cuota_CausaSinRed" xml:space="preserve"><value>the service can't be reached: check your connection, or the proxy if you're on a company network</value></data>
+  <data name="Cuota_CausaSinRespuesta" xml:space="preserve"><value>{0} didn't respond within {1} s</value></data>
+  <data name="Cuota_CausaSinUso" xml:space="preserve"><value>the response from {0} doesn't include usage</value></data>
+  <data name="Cuota_Desactualizado" xml:space="preserve"><value>Usage not updated</value></data>
+  <data name="Cuota_EntrasteConOtra" xml:space="preserve"><value>You signed in with another account</value></data>
+  <data name="Cuota_EntrasteConOtraMotivo" xml:space="preserve"><value>The permission has to be for the account you use in this Claude window. Try again and switch accounts in the browser.</value></data>
+  <data name="Cuota_FalloMotivo" xml:space="preserve"><value>Usage couldn't be read: {0}</value></data>
+  <data name="Cuota_InicioEnAntigravity" xml:space="preserve"><value>That's done in Antigravity.</value></data>
+  <data name="Cuota_InicioFallido" xml:space="preserve"><value>Permission couldn't be given</value></data>
+  <data name="Cuota_InicioNoArranca" xml:space="preserve"><value>Claude Code couldn't be started</value></data>
+  <data name="Cuota_InicioSinCuenta" xml:space="preserve"><value>That account is no longer here</value></data>
+  <data name="Cuota_InicioSinPrograma" xml:space="preserve"><value>Claude Code is missing. Open Claude and give it a few minutes to download it.</value></data>
+  <data name="Cuota_InicioSinRespuesta" xml:space="preserve"><value>No browser sign-in after {0} minutes</value></data>
+  <data name="Cuota_NoDisponible" xml:space="preserve"><value>Usage unavailable</value></data>
+  <data name="Cuota_OtraCuenta" xml:space="preserve"><value>The permission is for another account</value></data>
+  <data name="Cuota_OtraCuentaMotivo" xml:space="preserve"><value>Permission to read usage was given with another account, not the one in this Claude window. Allow it again and sign in with the right one in the browser.</value></data>
+  <data name="Cuota_Caducado" xml:space="preserve"><value>Permission expired: it's renewed every month</value></data>
+  <data name="Cuota_CaducadoMotivo" xml:space="preserve"><value>To renew it, sign in again in your browser.</value></data>
+  <data name="Cuota_PlanSinUso" xml:space="preserve"><value>Your plan doesn't report usage</value></data>
+  <data name="Cuota_PlanSinUsoMotivo" xml:space="preserve"><value>The service doesn't report usage limits for this account's plan. There's nothing to fix: sessions still show up as usual.</value></data>
+  <data name="Cuota_SinPrograma" xml:space="preserve"><value>Claude Code is missing</value></data>
+  <data name="Cuota_SinProgramaMotivo" xml:space="preserve"><value>Usage is read with Claude Code, which Claude downloads on its own. Open Claude and give it a few minutes.</value></data>
+  <data name="Cuota_SinProgramaGoogle" xml:space="preserve"><value>An Antigravity tool is missing</value></data>
+  <data name="Cuota_SinProgramaGoogleMotivo" xml:space="preserve"><value>Usage is read with Antigravity's command-line tool, which isn't on this PC. You can get it from the Antigravity website.</value></data>
+  <data name="Cuota_SinSesion" xml:space="preserve"><value>Needs your permission to read usage</value></data>
+  <data name="Cuota_SinSesionMotivo" xml:space="preserve"><value>Sign in once in the browser with this account. It's only used to read how much usage you have left.</value></data>
+  <data name="Cuota_SinSesionGoogle" xml:space="preserve"><value>Antigravity isn't signed in</value></data>
+  <data name="Cuota_SinSesionGoogleMotivo" xml:space="preserve"><value>This account's usage is read with Antigravity's command-line tool, which isn't signed in. Open it from Antigravity and sign in.</value></data>
+  <data name="Cuota_5hDe" xml:space="preserve"><value>{0} 5 h</value></data>
+  <data name="Cuota_SemanaDe" xml:space="preserve"><value>{0} week</value></data>
+  <data name="Cuota_SinUsar" xml:space="preserve"><value>{0}: not used</value></data>
+  <data name="Cuota_ClaudeYGpt" xml:space="preserve"><value>Claude and GPT</value></data>
+  <data name="Cuota_Otros" xml:space="preserve"><value>Other</value></data>
+  <data name="Cuenta_Lista" xml:space="preserve"><value>All set</value></data>
+  <data name="Cuenta_Leyendo" xml:space="preserve"><value>Reading usage…</value></data>
+  <data name="Cuenta_NoInstalada" xml:space="preserve"><value>Not on this PC</value></data>
+  <data name="Cuenta_SinEstrenar" xml:space="preserve"><value>You haven't opened it yet</value></data>
+  <data name="Cuenta_SinEstrenarMotivo" xml:space="preserve"><value>Claude is installed, but you haven't opened it yet. Open it and sign in.</value></data>
+  <data name="Cuenta_SinEntrar" xml:space="preserve"><value>Sign in to Claude</value></data>
+  <data name="Cuenta_SinEntrarMotivo" xml:space="preserve"><value>No account is signed in to this Claude window. Sign in and come back here.</value></data>
+  <data name="Cuenta_Esperando" xml:space="preserve"><value>Waiting for your browser sign-in…</value></data>
+  <data name="Cuenta_EsperandoMotivo" xml:space="preserve"><value>Sign in on the page that opened. You can close this window: Atalaia keeps waiting.</value></data>
+  <data name="Cuenta_SinConexion" xml:space="preserve"><value>Usage unavailable: you're offline</value></data>
+  <data name="Cuenta_SinUso" xml:space="preserve"><value>Usage unavailable: {0}</value></data>
+  <data name="Cuenta_DarPermiso" xml:space="preserve"><value>Allow</value></data>
+  <data name="Cuenta_Renovar" xml:space="preserve"><value>Renew</value></data>
+  <data name="Cuenta_Descargar" xml:space="preserve"><value>Download</value></data>
+  <data name="Cuenta_BotonDe" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Equipo_Buscando" xml:space="preserve"><value>Looking for your accounts…</value></data>
+  <data name="Equipo_BuscandoTexto" xml:space="preserve"><value>This only takes a moment.</value></data>
+  <data name="Equipo_Nada" xml:space="preserve"><value>Can't find Claude or Antigravity</value></data>
+  <data name="Equipo_NadaTexto" xml:space="preserve"><value>Atalaia shows the accounts of those two apps. Install the one you use and open it: it'll show up here on its own.</value></data>
+  <data name="Equipo_SoloGemini" xml:space="preserve"><value>Gemini is here, but it doesn't say what it's doing or how much usage you have left. Atalaia shows Claude and Antigravity accounts.</value></data>
+  <data name="Equipo_ClaudeAntiguo" xml:space="preserve"><value>Your Claude is an old version</value></data>
+  <data name="Equipo_ClaudeAntiguoTexto" xml:space="preserve"><value>Atalaia needs the current version. Download and install it: your account and chats stay the same.</value></data>
+  <data name="Equipo_Ocultas" xml:space="preserve"><value>All your accounts are hidden</value></data>
+  <data name="Equipo_OcultasTexto" xml:space="preserve"><value>Show one again in Settings.</value></data>
+  <data name="Equipo_AbrirAjustes" xml:space="preserve"><value>Open Settings</value></data>
+  <data name="Equipo_DescargarClaude" xml:space="preserve"><value>Download Claude</value></data>
+  <data name="Equipo_DescargarAntigravity" xml:space="preserve"><value>Download Antigravity</value></data>
+  <data name="Equipo_VolverABuscar" xml:space="preserve"><value>Look again</value></data>
+  <data name="Equipo_SigueSinNada" xml:space="preserve"><value>Nothing new yet.</value></data>
+  <data name="Permiso_Titulo" xml:space="preserve"><value>Permission to read usage</value></data>
+  <data name="Permiso_Antes" xml:space="preserve"><value>One step first</value></data>
+  <data name="Permiso_SeAbrira" xml:space="preserve"><value>Your browser will open.</value></data>
+  <data name="Permiso_EntraCon" xml:space="preserve"><value>Sign in with {0}.</value></data>
+  <data name="Permiso_EntraConLaDeSiempre" xml:space="preserve"><value>Sign in with the same account you use in this Claude window.</value></data>
+  <data name="Permiso_SoloPara" xml:space="preserve"><value>It's only used to read how much usage you have left.</value></data>
+  <data name="Permiso_AbrirNavegador" xml:space="preserve"><value>Open browser</value></data>
+  <data name="Permiso_PuedesCerrar" xml:space="preserve"><value>You can close the panel: Atalaia keeps waiting.</value></data>
+  <data name="Permiso_NoSeHaAbierto" xml:space="preserve"><value>Didn't open?</value></data>
+  <data name="Permiso_CopiarEnlace" xml:space="preserve"><value>Copy the link</value></data>
+  <data name="Permiso_Copiado" xml:space="preserve"><value>Link copied: paste it in your browser.</value></data>
+  <data name="Permiso_EnlaceAunNo" xml:space="preserve"><value>The link isn't ready yet. Try again in a few seconds.</value></data>
+  <data name="Permiso_NoSeCopia" xml:space="preserve"><value>Couldn't copy it. Try again.</value></data>
+  <data name="Permiso_Codigo" xml:space="preserve"><value>Did the page give you a code?</value></data>
+  <data name="Permiso_CodigoNombre" xml:space="preserve"><value>Code from the page</value></data>
+  <data name="Permiso_CodigoEjemplo" xml:space="preserve"><value>Paste it here</value></data>
+  <data name="Permiso_Enviar" xml:space="preserve"><value>Send</value></data>
+  <data name="Permiso_CodigoEnviado" xml:space="preserve"><value>Code sent. One moment…</value></data>
+  <data name="Permiso_CodigoNoVale" xml:space="preserve"><value>That doesn't look like the code. Copy all of it from the page.</value></data>
+  <data name="Nueva_Titulo" xml:space="preserve"><value>Add another Claude account</value></data>
+  <data name="Nueva_Nombre" xml:space="preserve"><value>Name</value></data>
+  <data name="Nueva_Ejemplo" xml:space="preserve"><value>Work</value></data>
+  <data name="Nueva_Texto" xml:space="preserve"><value>Another Claude window will open, separate from the one you use, so you can sign in with the other account.</value></data>
+  <data name="Nueva_Consejo" xml:space="preserve"><value>A tip: if your usual account opens when you come back from the browser, sign in with your email and the code.</value></data>
+  <data name="Nueva_Crear" xml:space="preserve"><value>Create and open Claude</value></data>
+  <data name="Nueva_FaltaElNombre" xml:space="preserve"><value>Give it a name so you can tell them apart.</value></data>
+  <data name="Nueva_Abriendo" xml:space="preserve"><value>Opening Claude…</value></data>
+  <data name="Nueva_NoSeAbre" xml:space="preserve"><value>The account was created, but Claude didn't open ({0}).</value></data>
+  <data name="Fallo_NoSeAbre" xml:space="preserve"><value>Couldn't open {0}</value></data>
+  <data name="Fallo_Terminal" xml:space="preserve"><value>the terminal</value></data>
+  <data name="Fallo_Navegador" xml:space="preserve"><value>the browser</value></data>
+  <data name="Fallo_Configuracion" xml:space="preserve"><value>Windows Settings</value></data>
+  <data name="Fallo_AlgoVaMal" xml:space="preserve"><value>Something's wrong</value></data>
+  <data name="Fallo_Cerrar" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="Pasos_Titulo" xml:space="preserve"><value>Getting started</value></data>
+  <data name="Pasos_Saltar" xml:space="preserve"><value>Skip</value></data>
+  <data name="Pasos_SaltarNombre" xml:space="preserve"><value>Skip getting started</value></data>
+  <data name="Pasos_Atras" xml:space="preserve"><value>Back</value></data>
+  <data name="Pasos_Siguiente" xml:space="preserve"><value>Next</value></data>
+  <data name="Pasos_Listo" xml:space="preserve"><value>Done</value></data>
+  <data name="Pasos_PasoDe" xml:space="preserve"><value>Step {0} of {1}</value></data>
+  <data name="Pasos_Icono" xml:space="preserve"><value>Atalaia lives next to the clock</value></data>
+  <data name="Pasos_IconoTexto" xml:space="preserve"><value>Click its icon to open this panel; right-click it for the menu.</value></data>
+  <data name="Pasos_IconoOAtajo" xml:space="preserve"><value>Or with the shortcut</value></data>
+  <data name="Pasos_AtajoOcupado" xml:space="preserve"><value>Another app is using it</value></data>
+  <data name="Pasos_ElegirOtro" xml:space="preserve"><value>Pick another</value></data>
+  <data name="Pasos_ElegirOtroNombre" xml:space="preserve"><value>Pick another shortcut to open the panel</value></data>
+  <data name="Pasos_EnLaFlecha" xml:space="preserve"><value>Can't see it? It's under the ^ arrow: drag it next to the clock.</value></data>
+  <data name="Pasos_DejarALaVista" xml:space="preserve"><value>Keep it in view</value></data>
+  <data name="Pasos_AjustesDeLaBarra" xml:space="preserve"><value>Taskbar settings</value></data>
+  <data name="Pasos_NoSeDeja" xml:space="preserve"><value>Windows didn't allow it. Drag it yourself from the ^ arrow.</value></data>
+  <data name="Pasos_Cuentas" xml:space="preserve"><value>Your accounts</value></data>
+  <data name="Pasos_CuentasTexto" xml:space="preserve"><value>Name them however you like. To see how much usage they have left, Atalaia needs your permission for each one.</value></data>
+  <data name="Pasos_NombreDe" xml:space="preserve"><value>Name of {0}</value></data>
+  <data name="Pasos_OtraCuenta" xml:space="preserve"><value>More than one Claude account?</value></data>
+  <data name="Pasos_AnadirOtra" xml:space="preserve"><value>Add another</value></data>
+  <data name="Pasos_Arranque" xml:space="preserve"><value>Always on watch</value></data>
+  <data name="Pasos_ArranqueTexto" xml:space="preserve"><value>Atalaia can start with Windows and stay next to the clock. In Settings you choose which accounts it opens too.</value></data>
+  <data name="Pasos_Segundo" xml:space="preserve"><value>Claude in the background</value></data>
+  <data name="Pasos_SegundoTexto" xml:space="preserve"><value>When you close its window, Claude can stay next to the clock: its sessions keep going and you still see them here.</value></data>
+  <data name="Pasos_SegundoDe" xml:space="preserve"><value>Keep running in the background when closing {0}</value></data>
+  <data name="Pasos_SeGuardaAlCerrarlas" xml:space="preserve"><value>It's saved when you close each one.</value></data>
+  <data name="Pasos_Iconos" xml:space="preserve"><value>Fewer icons next to the clock</value></data>
+  <data name="Pasos_IconosTexto" xml:space="preserve"><value>Claude, Antigravity, and Gemini each have their own icon. Atalaia can move them under the ^ arrow: you already have them all here.</value></data>
+  <data name="Pasos_OcultarIconos" xml:space="preserve"><value>Hide their icons</value></data>
+  <data name="Informe_ParaClaude" xml:space="preserve"><value>Something is wrong with Atalaia. Read CLAUDE.md in the folder {0} and follow its steps: try to fix it with me and, if you can't, write the report.</value></data>
+  <data name="Informe_Titulo" xml:space="preserve"><value>Something is wrong with Atalaia</value></data>
+  <data name="Informe_Nota" xml:space="preserve"><value>No names, emails, or folders: where there was one, it says something like &lt;cuenta 1&gt;.</value></data>
+  <data name="Informe_QueHaPasado" xml:space="preserve"><value>What happened</value></data>
+  <data name="Informe_SinExplicacion" xml:space="preserve"><value>No description.</value></data>
+  <data name="Informe_UltimoCierre" xml:space="preserve"><value>Last crash</value></data>
+  <data name="Informe_EsteEquipo" xml:space="preserve"><value>This computer</value></data>
+  <data name="Informe_Cuentas" xml:space="preserve"><value>Accounts</value></data>
+  <data name="Informe_SinCuentas" xml:space="preserve"><value>None that we know of.</value></data>
+  <data name="Informe_UltimosErrores" xml:space="preserve"><value>Latest warnings in the log</value></data>
+  <data name="Informe_SinErrores" xml:space="preserve"><value>None.</value></data>
+  <data name="Informe_Resumen" xml:space="preserve"><value>Summary</value></data>
+  <data name="Informe_CausaProbable" xml:space="preserve"><value>Likely cause</value></data>
+  <data name="Informe_NoSeSabe" xml:space="preserve"><value>unknown</value></data>
+  <data name="Informe_Si" xml:space="preserve"><value>yes</value></data>
+  <data name="Informe_No" xml:space="preserve"><value>no</value></data>
+  <data name="Informe_Instalada" xml:space="preserve"><value>installed</value></data>
+  <data name="Informe_SinInstalar" xml:space="preserve"><value>not installed</value></data>
+  <data name="Informe_FilaEnMarcha" xml:space="preserve"><value>Running for {0} min · memory: {1} MB</value></data>
+  <data name="Informe_FilaIdioma" xml:space="preserve"><value>Atalaia language: {0} · Windows language: {1} · regional format: {2}</value></data>
+  <data name="Informe_FilaPantallas" xml:space="preserve"><value>Displays: {0}</value></data>
+  <data name="Informe_Pantalla" xml:space="preserve"><value>{0}×{1} at {2}%</value></data>
+  <data name="Informe_FilaEntorno" xml:space="preserve"><value>Remote Desktop: {0} · running as administrator: {1} · proxy: {2}</value></data>
+  <data name="Informe_FilaAspecto" xml:space="preserve"><value>High contrast: {0} · Windows animations: {1} · text size: {2}%</value></data>
+  <data name="Informe_NoEsta" xml:space="preserve"><value>not found</value></data>
+  <data name="Informe_DeLaAppDeClaude" xml:space="preserve"><value>from the Claude app</value></data>
+  <data name="Informe_InstaladoAparte" xml:space="preserve"><value>installed separately</value></data>
+  <data name="Informe_ClaudeAntiguo" xml:space="preserve"><value>old version, not supported by Atalaia</value></data>
+  <data name="Informe_Cuenta" xml:space="preserve"><value>Account {0}: {1}, {2}; {3}</value></data>
+  <data name="Informe_AppAbierta" xml:space="preserve"><value>open</value></data>
+  <data name="Informe_AppEnSegundoPlano" xml:space="preserve"><value>in the background</value></data>
+  <data name="Informe_AppCerrada" xml:space="preserve"><value>closed</value></data>
+  <data name="Informe_UsoSinLeer" xml:space="preserve"><value>usage not read yet</value></data>
+  <data name="Informe_UsoBien" xml:space="preserve"><value>usage up to date</value></data>
+  <data name="Informe_UsoViejo" xml:space="preserve"><value>usage out of date</value></data>
+  <data name="Informe_UsoNoDisponible" xml:space="preserve"><value>usage unavailable</value></data>
+  <data name="Informe_UsoSinSesion" xml:space="preserve"><value>sign-in needed to show usage</value></data>
+  <data name="Informe_Asunto" xml:space="preserve"><value>Atalaia {0}: {1}</value></data>
+  <data name="Informe_AsuntoSinMas" xml:space="preserve"><value>Something is wrong with Atalaia {0}</value></data>
+  <data name="Informe_PegaElZip" xml:space="preserve"><value>[ Press Ctrl+V here to attach the report, which is already copied, and delete this line ]</value></data>
+  <data name="Envio_Copiado" xml:space="preserve"><value>The report is copied: in the email, press Ctrl+V to attach it, then Send.</value></data>
+  <data name="Envio_SinCopiar" xml:space="preserve"><value>The email is open, but another app is using the clipboard. Attach {0} yourself: it's in the report's folder.</value></data>
+  <data name="Envio_SinZip" xml:space="preserve"><value>The report file couldn't be created, but the email already has the essentials: just press Send.</value></data>
+  <data name="Envio_EnGitHub" xml:space="preserve"><value>The summary is filled in on GitHub: check it and submit it yourself.</value></data>
+  <data name="Envio_SinCorreo" xml:space="preserve"><value>Windows doesn't have an email app. Choose another option.</value></data>
+  <data name="Envio_NoSeAbre" xml:space="preserve"><value>Couldn't open it. Choose another option or write to {0}.</value></data>
+  <data name="Via_Correo" xml:space="preserve"><value>Email app</value></data>
+  <data name="Via_OutlookDeEmpresa" xml:space="preserve"><value>Outlook for work</value></data>
+  <data name="Via_GitHub" xml:space="preserve"><value>GitHub issue</value></data>
+  <data name="Cuadro_NoPuede" xml:space="preserve"><value>Atalaia can't stay open</value></data>
+  <data name="Cuadro_Texto" xml:space="preserve"><value>An error keeps it from working. You can send a report to its developer: it leaves out your name, email addresses, and folders, and you send it yourself from your email.</value></data>
+  <data name="Cuadro_Enviar" xml:space="preserve"><value>Send the report</value></data>
+  <data name="Cuadro_EnviaElInforme" xml:space="preserve"><value>Send the report</value></data>
+  <data name="Cuadro_Cerrar" xml:space="preserve"><value>Close</value></data>
+  <data name="Mal_QueHaPasado" xml:space="preserve"><value>What happened?</value></data>
+  <data name="Mal_Ejemplo" xml:space="preserve"><value>Tell us if you like. For example: I click Open Claude and nothing happens.</value></data>
+  <data name="Mal_QueLoMireClaude" xml:space="preserve"><value>Have Claude take a look</value></data>
+  <data name="Mal_ClaudeTexto" xml:space="preserve"><value>Opens your Claude with the logs, without your data. It tries to fix the problem with you and, if it can't, writes the report.</value></data>
+  <data name="Mal_Cuenta" xml:space="preserve"><value>Claude account: {0}</value></data>
+  <data name="Mal_Preparar" xml:space="preserve"><value>Prepare the report</value></data>
+  <data name="Mal_PrepararTexto" xml:space="preserve"><value>Without Claude: a summary of this computer and its latest errors.</value></data>
+  <data name="Mal_Preparando" xml:space="preserve"><value>Preparing…</value></data>
+  <data name="Mal_Privacidad" xml:space="preserve"><value>Without your name, email addresses, folders, or titles. You see all of it before sending.</value></data>
+  <data name="Mal_NoSePrepara" xml:space="preserve"><value>Couldn't prepare the report. Try again.</value></data>
+  <data name="Mal_SinCarpeta" xml:space="preserve"><value>Couldn't write the folder Claude would read. You can still send the report yourself.</value></data>
+  <data name="Mal_AhoraEnClaude" xml:space="preserve"><value>Now, in Claude</value></data>
+  <data name="Mal_PulsaIntro" xml:space="preserve"><value>In Claude, press Enter to start. When it writes the report, it will show up here.</value></data>
+  <data name="Mal_AbrirOtraVez" xml:space="preserve"><value>Open Claude again</value></data>
+  <data name="Mal_EnviarSinEsperar" xml:space="preserve"><value>Send without waiting</value></data>
+  <data name="Mal_YaArreglado" xml:space="preserve"><value>Is it fixed?</value></data>
+  <data name="Mal_SiCerrar" xml:space="preserve"><value>Yes, close</value></data>
+  <data name="Mal_ElInforme" xml:space="preserve"><value>The report</value></data>
+  <data name="Mal_ElInformeDeClaude" xml:space="preserve"><value>Claude's report</value></data>
+  <data name="Mal_VanTambien" xml:space="preserve"><value>The log and this computer's details go with it, cleaned the same way. They're in its folder.</value></data>
+  <data name="Mal_EnviarCon" xml:space="preserve"><value>Send with</value></data>
+  <data name="Mal_Copiar" xml:space="preserve"><value>Copy</value></data>
+  <data name="Mal_TextoCopiado" xml:space="preserve"><value>Copied. Paste it in an email to {0}.</value></data>
+  <data name="Mal_NoSeCopia" xml:space="preserve"><value>Another app is using the clipboard. Try again.</value></data>
+  <data name="Mal_CopiarOtraVez" xml:space="preserve"><value>Copy again</value></data>
+  <data name="Mal_AbrirLaCarpeta" xml:space="preserve"><value>Open the folder</value></data>
+  <data name="Mal_NoSeAbreLaCarpeta" xml:space="preserve"><value>Couldn't open the folder.</value></data>
+  <data name="Mal_HaCambiado" xml:space="preserve"><value>Claude changed the report. Check it and choose again how to send it.</value></data>
+  <data name="Mal_Listo" xml:space="preserve"><value>Done</value></data>
+  <data name="Mal_EmpezarDeNuevo" xml:space="preserve"><value>Start over</value></data>
+  <data name="Mal_EsPublica" xml:space="preserve"><value>The issue is public</value></data>
+  <data name="Mal_EsPublicaTexto" xml:space="preserve"><value>Anyone can read it, along with your GitHub username. It has a summary without your data: check it before you submit.</value></data>
+  <data name="Mal_SeguirEnGitHub" xml:space="preserve"><value>Continue on GitHub</value></data>
+  <data name="Reabierta_Texto" xml:space="preserve"><value>Atalaia crashed and has reopened</value></data>
+  <data name="Reabierta_Contarlo" xml:space="preserve"><value>Report it</value></data>
+  <data name="Reabierta_Descartar" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="Comun_AbrirAntigravity" xml:space="preserve"><value>Open Antigravity</value></data>
+  <data name="Fecha_HoyALas" xml:space="preserve"><value>today at {0}</value></data>
+  <data name="Fecha_MananaALas" xml:space="preserve"><value>tomorrow at {0}</value></data>
+  <data name="Fecha_ElDiaALas" xml:space="preserve"><value>on {0}, {2} {1} at {3}</value></data>
+  <data name="Fecha_ALas" xml:space="preserve"><value>at {0}</value></data>
+  <data name="Fecha_DiaYHora" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Fecha_DiaCorto" xml:space="preserve"><value>{1} {0}</value></data>
+  <data name="Fecha_DiaLargo" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Fecha_Ayer" xml:space="preserve"><value>Yesterday</value></data>
+  <data name="Fecha_AyerCorto" xml:space="preserve"><value>yest.</value></data>
+  <data name="Fecha_AyerHora" xml:space="preserve"><value>yest. {0}</value></data>
+  <data name="Fecha_Hoy" xml:space="preserve"><value>today</value></data>
+  <data name="Tiempo_Ahora" xml:space="preserve"><value>now</value></data>
+  <data name="Tiempo_Min" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Tiempo_HorasMin" xml:space="preserve"><value>{0} h {1:00} min</value></data>
+  <data name="Tiempo_HaceMin" xml:space="preserve"><value>{0}&#160;min</value></data>
+  <data name="Tiempo_HaceHorasMin" xml:space="preserve"><value>{0}&#160;h {1:00}&#160;min</value></data>
+  <data name="Sala_Estudio" xml:space="preserve"><value>Study</value></data>
+  <data name="Sala_Despacho" xml:space="preserve"><value>Office</value></data>
+  <data name="Sala_Dormitorio" xml:space="preserve"><value>Bedroom</value></data>
+  <data name="Sala_Espacio" xml:space="preserve"><value>Space</value></data>
+  <data name="Resumen_Cerrado" xml:space="preserve"><value>{0} closed</value></data>
+  <data name="Resumen_SegundoPlano" xml:space="preserve"><value>In background, no sessions</value></data>
+  <data name="Resumen_SinSesiones" xml:space="preserve"><value>No sessions</value></data>
+  <data name="Resumen_EnElLimiteHastaLas" xml:space="preserve"><value>at the limit until {0}</value></data>
+  <data name="Resumen_EnElLimiteHastaEl" xml:space="preserve"><value>at the limit until {0}</value></data>
+  <data name="Resumen_EsperaUna" xml:space="preserve"><value>{0} session is waiting for you</value></data>
+  <data name="Resumen_EsperaVarias" xml:space="preserve"><value>{0} sessions are waiting for you</value></data>
+  <data name="Resumen_Trabajando" xml:space="preserve"><value>{0} working</value></data>
+  <data name="Resumen_TerminadaUna" xml:space="preserve"><value>{0} done</value></data>
+  <data name="Resumen_TerminadaVarias" xml:space="preserve"><value>{0} done</value></data>
+  <data name="Resumen_LibreUna" xml:space="preserve"><value>{0} idle</value></data>
+  <data name="Resumen_LibreVarias" xml:space="preserve"><value>{0} idle</value></data>
+  <data name="Uso_ErrorDesconocido" xml:space="preserve"><value>unknown error</value></data>
+  <data name="Uso_MotivoNoLeido" xml:space="preserve"><value>Couldn't read usage: {0}. Next try {1}; if it keeps failing, tries get further apart (up to 10 min).</value></data>
+  <data name="Uso_Actualizado" xml:space="preserve"><value>Updated {0} ago</value></data>
+  <data name="Uso_ActualizadoAhora" xml:space="preserve"><value>Updated just now</value></data>
+  <data name="Uso_ViejoSinConexion" xml:space="preserve"><value>{0} · offline</value></data>
+  <data name="Uso_MotivoViejo" xml:space="preserve"><value>Last usage data {0} ({1}). Next try {2}.</value></data>
+  <data name="Uso_SinEmpezar" xml:space="preserve"><value>not started</value></data>
+  <data name="Uso_SinDatos" xml:space="preserve"><value>no data</value></data>
+  <data name="Uso_SeReinicia" xml:space="preserve"><value>resets {0}</value></data>
+  <data name="Uso_EmpiezaConElPrimerMensaje" xml:space="preserve"><value>the window starts with your first message</value></data>
+  <data name="Uso_Cifra" xml:space="preserve"><value>{0}%</value></data>
+  <data name="Uso_Valor" xml:space="preserve"><value>{0}%</value></data>
+  <data name="Uso_ValorAlto" xml:space="preserve"><value>{0}%, high</value></data>
+  <data name="Uso_ValorCritico" xml:space="preserve"><value>{0}%, critical</value></data>
+  <data name="Uso_Usado" xml:space="preserve"><value>{0}% used</value></data>
+  <data name="Uso_UsadoAlto" xml:space="preserve"><value>{0}% used, high</value></data>
+  <data name="Uso_UsadoCritico" xml:space="preserve"><value>{0}% used, critical</value></data>
+  <data name="Uso_5h" xml:space="preserve"><value>5 h</value></data>
+  <data name="Uso_Semana" xml:space="preserve"><value>Week</value></data>
+  <data name="Uso_SemanaCorta" xml:space="preserve"><value>Wk</value></data>
+  <data name="Tarjeta_SesionTrabajandoUna" xml:space="preserve"><value>{0} session working</value></data>
+  <data name="Tarjeta_SesionTrabajandoVarias" xml:space="preserve"><value>{0} sessions working</value></data>
+  <data name="Tarjeta_AgTrabajandoUna" xml:space="preserve"><value>{0} session working in Antigravity</value></data>
+  <data name="Tarjeta_AgTrabajandoVarias" xml:space="preserve"><value>{0} sessions working in Antigravity</value></data>
+  <data name="Tarjeta_SesionTerminadaUna" xml:space="preserve"><value>{0} session done</value></data>
+  <data name="Tarjeta_SesionTerminadaVarias" xml:space="preserve"><value>{0} sessions done</value></data>
+  <data name="Tarjeta_AppCerrada" xml:space="preserve"><value>{0} closed</value></data>
+  <data name="Tarjeta_SegundoPlano" xml:space="preserve"><value>In background · no sessions</value></data>
+  <data name="Tarjeta_SinSesiones" xml:space="preserve"><value>No sessions</value></data>
+  <data name="Tarjeta_TeEspera" xml:space="preserve"><value>Waiting for you</value></data>
+  <data name="Tarjeta_LimiteHastaLas" xml:space="preserve"><value>Limit until {0}</value></data>
+  <data name="Tarjeta_LimiteHastaEl" xml:space="preserve"><value>Limit until {0}</value></data>
+  <data name="Tarjeta_EnElLimite" xml:space="preserve"><value>At the limit: you can use it again {0}</value></data>
+  <data name="Tarjeta_EnTerminalSinCuenta" xml:space="preserve"><value>Claude Code in a terminal, unknown account</value></data>
+  <data name="Tarjeta_TrabajandoDesde" xml:space="preserve"><value>working for {0}</value></data>
+  <data name="Tarjeta_TrabajandoAhora" xml:space="preserve"><value>just started working</value></data>
+  <data name="Tarjeta_TePregunta" xml:space="preserve"><value>has a question</value></data>
+  <data name="Tarjeta_PidePermiso" xml:space="preserve"><value>needs permission</value></data>
+  <data name="Tarjeta_Libre" xml:space="preserve"><value>idle</value></data>
+  <data name="Tarjeta_Termino" xml:space="preserve"><value>done</value></data>
+  <data name="Tarjeta_TerminoHace" xml:space="preserve"><value>finished {0} ago</value></data>
+  <data name="Tarjeta_TerminoAhora" xml:space="preserve"><value>just finished</value></data>
+  <data name="Tarjeta_SinEstado" xml:space="preserve"><value>no status</value></data>
+  <data name="Tarjeta_VersionSinEstado" xml:space="preserve"><value>{0} (this version of Claude Code doesn't report its status)</value></data>
+  <data name="Tarjeta_TraerTerminal" xml:space="preserve"><value>Bring up its terminal</value></data>
+  <data name="Tarjeta_AbrirSesionEn" xml:space="preserve"><value>Open this session in {0}</value></data>
+  <data name="Tarjeta_AbrirSesion" xml:space="preserve"><value>Open this session</value></data>
+  <data name="Tarjeta_AbrirGemini" xml:space="preserve"><value>Open Gemini</value></data>
+  <data name="Tarjeta_MasAcciones" xml:space="preserve"><value>More actions</value></data>
+  <data name="Tarjeta_MasAccionesDe" xml:space="preserve"><value>More actions for {0}</value></data>
+  <data name="Tarjeta_SesionesSinInstalar" xml:space="preserve"><value>Sessions not installed</value></data>
+  <data name="Tarjeta_Instalar" xml:space="preserve"><value>Install…</value></data>
+  <data name="Tarjeta_InstalarNombre" xml:space="preserve"><value>Install the add-on that shows Antigravity sessions</value></data>
+  <data name="Tarjeta_InstalarAyuda" xml:space="preserve"><value>See in Settings how to show Antigravity sessions here</value></data>
+  <data name="Menu_AbrirPanel" xml:space="preserve"><value>&amp;Open panel</value></data>
+  <data name="Menu_AbrirVentana" xml:space="preserve"><value>Open &amp;big window</value></data>
+  <data name="Menu_Ajustes" xml:space="preserve"><value>Se&amp;ttings</value></data>
+  <data name="Menu_Salir" xml:space="preserve"><value>E&amp;xit</value></data>
+  <data name="Menu_AlgoVaMal" xml:space="preserve"><value>Something's &amp;wrong…</value></data>
+  <data name="Menu_Abrir" xml:space="preserve"><value>&amp;Open</value></data>
+  <data name="Menu_AbrirAntigravity" xml:space="preserve"><value>&amp;Open Antigravity</value></data>
+  <data name="Menu_AbrirGemini" xml:space="preserve"><value>Open &amp;Gemini</value></data>
+  <data name="Menu_SegundoPlano" xml:space="preserve"><value>Open in &amp;background</value></data>
+  <data name="Menu_YaLoEsta" xml:space="preserve"><value>already is</value></data>
+  <data name="Menu_YaAbierta" xml:space="preserve"><value>already open</value></data>
+  <data name="Menu_CerrarDelTodo" xml:space="preserve"><value>&amp;Close completely</value></data>
+  <data name="Menu_YaCerrada" xml:space="preserve"><value>already closed</value></data>
+  <data name="Menu_IniciarUso" xml:space="preserve"><value>Allow &amp;reading usage…</value></data>
+  <data name="Menu_Falta" xml:space="preserve"><value>needed</value></data>
+  <data name="Menu_Caducado" xml:space="preserve"><value>expired</value></data>
+  <data name="Menu_AjustesDeCuenta" xml:space="preserve"><value>Account se&amp;ttings</value></data>
+  <data name="Menu_EnTerminal" xml:space="preserve"><value>In Terminal</value></data>
+  <data name="Menu_Actualizar" xml:space="preserve"><value>&amp;Update to {0}</value></data>
+  <data name="Menu_Mas" xml:space="preserve"><value>&amp;More</value></data>
+  <data name="Cierre_Titulo" xml:space="preserve"><value>Close {0} completely?</value></data>
+  <data name="Cierre_Nombre" xml:space="preserve"><value>Close {0} completely</value></data>
+  <data name="Cierre_UnaSesion" xml:space="preserve"><value>This session will be interrupted:</value></data>
+  <data name="Cierre_VariasSesiones" xml:space="preserve"><value>These {0} sessions will be interrupted:</value></data>
+  <data name="Cierre_Trabajando" xml:space="preserve"><value>working</value></data>
+  <data name="Cierre_Boton" xml:space="preserve"><value>Close completely</value></data>
+  <data name="Panel_IrALaEspera" xml:space="preserve"><value>Go to the session waiting for you</value></data>
+  <data name="Panel_IrAlLimite" xml:space="preserve"><value>Go to the account at its limit</value></data>
+  <data name="Panel_Ajustes" xml:space="preserve"><value>Settings</value></data>
+  <data name="Panel_ExpandirAyuda" xml:space="preserve"><value>Expand: open the big window</value></data>
+  <data name="Panel_Expandir" xml:space="preserve"><value>Expand</value></data>
+  <data name="Panel_HayMas" xml:space="preserve"><value>More below</value></data>
+  <data name="Panel_Menu" xml:space="preserve"><value>Atalaia menu</value></data>
+  <data name="Panel_AccionesDe" xml:space="preserve"><value>Actions for {0}</value></data>
+  <data name="Panel_TeEsperaUna" xml:space="preserve"><value>{0}&#160;waiting</value></data>
+  <data name="Panel_TeEsperaVarias" xml:space="preserve"><value>{0}&#160;waiting</value></data>
+  <data name="Panel_EnElLimite" xml:space="preserve"><value>{0}&#160;at limit</value></data>
+  <data name="Ajustes_Titulo" xml:space="preserve"><value>Settings</value></data>
+  <data name="Ajustes_AnadirCuenta" xml:space="preserve"><value>Add Claude account…</value></data>
+  <data name="Ajustes_Siempre" xml:space="preserve"><value>Always</value></data>
+  <data name="Ajustes_ComoWindows" xml:space="preserve"><value>Like Windows</value></data>
+  <data name="Ajustes_Nunca" xml:space="preserve"><value>Never</value></data>
+  <data name="Ajustes_ArranqueApagado" xml:space="preserve"><value>It's turned off in Windows, under startup apps. Turn it on there.</value></data>
+  <data name="Ajustes_AbrirArranque" xml:space="preserve"><value>Open startup apps</value></data>
+  <data name="Ajustes_Buscar" xml:space="preserve"><value>Check</value></data>
+  <data name="Ajustes_Actualizar" xml:space="preserve"><value>Update</value></data>
+  <data name="Ajustes_ElPanel" xml:space="preserve"><value>Panel</value></data>
+  <data name="Ajustes_LosDos" xml:space="preserve"><value>Both</value></data>
+  <data name="Ajustes_LaVentana" xml:space="preserve"><value>Window</value></data>
+  <data name="Ajustes_NotaIconos" xml:space="preserve"><value>Claude, Antigravity and Gemini move under the ^ arrow, next to the clock.</value></data>
+  <data name="Ajustes_PrimerosPasos" xml:space="preserve"><value>See getting started</value></data>
+  <data name="Ajustes_Volver" xml:space="preserve"><value>Back</value></data>
+  <data name="Ajustes_VolverALasCuentas" xml:space="preserve"><value>Back to accounts</value></data>
+  <data name="Ajustes_Animaciones" xml:space="preserve"><value>Animations</value></data>
+  <data name="Ajustes_Arrancar" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="Ajustes_Atajo" xml:space="preserve"><value>Shortcut</value></data>
+  <data name="Ajustes_AtajoVentana" xml:space="preserve"><value>Window shortcut</value></data>
+  <data name="Ajustes_QueAbreElAtajo" xml:space="preserve"><value>What the shortcut opens</value></data>
+  <data name="Ajustes_QueAbre" xml:space="preserve"><value>Opens</value></data>
+  <data name="Ajustes_Temporada" xml:space="preserve"><value>Seasonal village</value></data>
+  <data name="Ajustes_MarcarTerminado" xml:space="preserve"><value>Mark done sessions on the icon</value></data>
+  <data name="Ajustes_NotaTerminado" xml:space="preserve"><value>When a session is done, the icon shows it until you open the panel.</value></data>
+  <data name="Ajustes_OcultarIconos" xml:space="preserve"><value>Hide Claude and Google icons</value></data>
+  <data name="Ajustes_NotaTemporada" xml:space="preserve"><value>Snow, Christmas lights, flowers or fallen leaves, depending on the date.</value></data>
+  <data name="Ajustes_VentanaGrande" xml:space="preserve"><value>Big window</value></data>
+  <data name="Ajustes_BuscarVersion" xml:space="preserve"><value>Check for a new version</value></data>
+  <data name="Ajustes_Cuentas" xml:space="preserve"><value>Accounts</value></data>
+  <data name="Ajustes_General" xml:space="preserve"><value>General</value></data>
+  <data name="Ajustes_AbrirAtalaia" xml:space="preserve"><value>Open Atalaia</value></data>
+  <data name="Ajustes_SeMoveran" xml:space="preserve"><value>Windows has animations on: things will move.</value></data>
+  <data name="Ajustes_NoSeMovera" xml:space="preserve"><value>Windows has animations off on this PC: nothing will move.</value></data>
+  <data name="Ajustes_SinMovimiento" xml:space="preserve"><value>Status is just as clear without motion.</value></data>
+  <data name="Ajustes_NotaQueAbrePanel" xml:space="preserve"><value>Open the big window with “Expand”, by double-clicking the icon or with its shortcut.</value></data>
+  <data name="Ajustes_NotaQueAbreLosDos" xml:space="preserve"><value>Once for the panel; twice in a row for the big window.</value></data>
+  <data name="Ajustes_NotaQueAbreVentana" xml:space="preserve"><value>Click the icon on the taskbar to open the panel.</value></data>
+  <data name="Ajustes_Version" xml:space="preserve"><value>Atalaia {0}</value></data>
+  <data name="Ajustes_AlgoVaMal" xml:space="preserve"><value>Something wrong?</value></data>
+  <data name="Ajustes_ContarUnProblema" xml:space="preserve"><value>Report a problem</value></data>
+  <data name="Ajustes_Idioma" xml:space="preserve"><value>Language</value></data>
+  <data name="Ajustes_NotaIdioma" xml:space="preserve"><value>When you change it, Atalaia closes and reopens.</value></data>
+  <data name="Ajustes_Espanol" xml:space="preserve"><value>Español</value></data>
+  <data name="Ajustes_Ingles" xml:space="preserve"><value>English</value></data>
+  <data name="Ajustes_VersionBuscando" xml:space="preserve"><value>Atalaia {0} · checking…</value></data>
+  <data name="Ajustes_VersionAlDia" xml:space="preserve"><value>Atalaia {0} · up to date</value></data>
+  <data name="Ajustes_VersionNueva" xml:space="preserve"><value>Atalaia {0} · {1} is available</value></data>
+  <data name="Ajustes_VersionDescargando" xml:space="preserve"><value>Atalaia {0} · downloading {1}, {2}%</value></data>
+  <data name="Ajustes_VersionNoBuscada" xml:space="preserve"><value>Atalaia {0} · couldn't check</value></data>
+  <data name="Ajustes_VersionNoActualizada" xml:space="preserve"><value>Atalaia {0} · couldn't update</value></data>
+  <data name="Ajustes_ActualizarA" xml:space="preserve"><value>Update to {0}</value></data>
+  <data name="Ajustes_NotaDescargando" xml:space="preserve"><value>When it's done, Atalaia closes and reopens. Your apps and sessions stay open.</value></data>
+  <data name="Ajustes_AtajoDeLaVentana" xml:space="preserve"><value>That's already the window shortcut. Pick another.</value></data>
+  <data name="Ajustes_AtajoDelOtro" xml:space="preserve"><value>The other shortcut already uses that. Pick another.</value></data>
+  <data name="Ajustes_FalloInstalar" xml:space="preserve"><value>The add-on couldn't be installed ({0}).</value></data>
+  <data name="Ajustes_FalloQuitar" xml:space="preserve"><value>The add-on couldn't be removed ({0}).</value></data>
+  <data name="Ajustes_Ninguno" xml:space="preserve"><value>None</value></data>
+  <data name="Ajustes_NingunoDicho" xml:space="preserve"><value>none</value></data>
+  <data name="Ajustes_PulsaLaCombinacion" xml:space="preserve"><value>Press the new keys…</value></data>
+  <data name="Ajustes_Cambiar" xml:space="preserve"><value>Change</value></data>
+  <data name="Ajustes_Elegir" xml:space="preserve"><value>Choose</value></data>
+  <data name="Ajustes_Quitar" xml:space="preserve"><value>Remove</value></data>
+  <data name="Ajustes_Cancelar" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Ajustes_AtajoOcupado" xml:space="preserve"><value>Another app already uses {0}. Close it or pick another.</value></data>
+  <data name="Ajustes_CambiarDe" xml:space="preserve"><value>Change: {0}</value></data>
+  <data name="Ajustes_ElegirDe" xml:space="preserve"><value>Choose: {0}</value></data>
+  <data name="Ajustes_QuitarDe" xml:space="preserve"><value>Remove: {0}</value></data>
+  <data name="Ajustes_Oculta" xml:space="preserve"><value>hidden</value></data>
+  <data name="Ajustes_SinInstalar" xml:space="preserve"><value>Not installed</value></data>
+  <data name="Ajustes_AltFlechas" xml:space="preserve"><value>Alt+Up arrow, Alt+Down arrow</value></data>
+  <data name="Ajustes_Nombre" xml:space="preserve"><value>Name</value></data>
+  <data name="Ajustes_Mostrar" xml:space="preserve"><value>Show in the panel</value></data>
+  <data name="Ajustes_Subir" xml:space="preserve"><value>Move up</value></data>
+  <data name="Ajustes_Bajar" xml:space="preserve"><value>Move down</value></data>
+  <data name="Ajustes_Orden" xml:space="preserve"><value>Order</value></data>
+  <data name="Ajustes_CerrarSesion" xml:space="preserve"><value>Remove</value></data>
+  <data name="Ajustes_SesionDeUso" xml:space="preserve"><value>Read usage</value></data>
+  <data name="Ajustes_Instalar" xml:space="preserve"><value>Install</value></data>
+  <data name="Ajustes_Instalado" xml:space="preserve"><value>Installed</value></data>
+  <data name="Ajustes_Sesiones" xml:space="preserve"><value>Sessions</value></data>
+  <data name="Ajustes_SeguirEnSegundoPlano" xml:space="preserve"><value>Keep running after closing</value></data>
+  <data name="Ajustes_AbrirConWindows" xml:space="preserve"><value>Open with Windows</value></data>
+  <data name="Ajustes_AbrirConWindowsOculta" xml:space="preserve"><value>Open with Windows, hidden</value></data>
+  <data name="Ajustes_OcultaEnElPanel" xml:space="preserve"><value>{0}, {1}, hidden from the panel</value></data>
+  <data name="Ajustes_Posicion" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="Ajustes_OrdenDe" xml:space="preserve"><value>Order, {0} of {1}</value></data>
+  <data name="Ajustes_SubirCuenta" xml:space="preserve"><value>Move {0} up</value></data>
+  <data name="Ajustes_BajarCuenta" xml:space="preserve"><value>Move {0} down</value></data>
+  <data name="Ajustes_SeGuardaAlCerrar" xml:space="preserve"><value>Saved when you close {0}.</value></data>
+  <data name="Ajustes_NotaComplementoPuesto" xml:space="preserve"><value>Tells Atalaia when each conversation is working, in the app and in the terminal. It lives in ~/.gemini/config/plugins/atalaia; “Remove” deletes it.</value></data>
+  <data name="Ajustes_NotaComplementoFalta" xml:space="preserve"><value>To show Antigravity conversations here, Atalaia installs an add-on in ~/.gemini/config/plugins/atalaia that tells it when each one is working. You can remove it here.</value></data>
+  <data name="Ajustes_InstalarComplemento" xml:space="preserve"><value>Install the Antigravity sessions add-on</value></data>
+  <data name="Ajustes_QuitarComplemento" xml:space="preserve"><value>Remove the Antigravity sessions add-on</value></data>
+  <data name="Ajustes_UsoIniciada" xml:space="preserve"><value>Allowed</value></data>
+  <data name="Ajustes_UsoConAgy" xml:space="preserve"><value>Using your Antigravity sign-in</value></data>
+  <data name="Ajustes_CerrarUsoDe" xml:space="preserve"><value>Remove permission to read usage for {0}</value></data>
+  <data name="Ajustes_ArranqueBloqueado" xml:space="preserve"><value>This PC doesn't let Atalaia start with Windows. If your company manages it, ask them.</value></data>
+  <data name="Tecla_Mayus" xml:space="preserve"><value>Shift</value></data>
+  <data name="Tecla_Retroceso" xml:space="preserve"><value>Backspace</value></data>
+  <data name="Tecla_Intro" xml:space="preserve"><value>Enter</value></data>
+  <data name="Tecla_Pausa" xml:space="preserve"><value>Pause</value></data>
+  <data name="Tecla_Espacio" xml:space="preserve"><value>Space</value></data>
+  <data name="Tecla_RePag" xml:space="preserve"><value>PgUp</value></data>
+  <data name="Tecla_AvPag" xml:space="preserve"><value>PgDn</value></data>
+  <data name="Tecla_Fin" xml:space="preserve"><value>End</value></data>
+  <data name="Tecla_Inicio" xml:space="preserve"><value>Home</value></data>
+  <data name="Tecla_ImpPnt" xml:space="preserve"><value>PrtSc</value></data>
+  <data name="Tecla_Supr" xml:space="preserve"><value>Del</value></data>
+  <data name="Icono_TeEspera" xml:space="preserve"><value>Waiting for you: {0}</value></data>
+  <data name="Icono_EnElLimite" xml:space="preserve"><value>At the limit: {0}</value></data>
+  <data name="Icono_Trabajando" xml:space="preserve"><value>Working: {0}</value></data>
+  <data name="Icono_Terminado" xml:space="preserve"><value>Done: {0}</value></data>
+  <data name="Icono_SinActividad" xml:space="preserve"><value>{0} · no activity</value></data>
+  <data name="Icono_DosCuentas" xml:space="preserve"><value>{0} and {1}</value></data>
+  <data name="Icono_MasCuentas" xml:space="preserve"><value>{0}, {1} and {2} more</value></data>
+  <data name="Barra_VolverAlPanel" xml:space="preserve"><value>Back to panel</value></data>
+  <data name="Barra_VolverAlPanelAyuda" xml:space="preserve"><value>Closes this window and opens the small panel</value></data>
+  <data name="Barra_Ajustes" xml:space="preserve"><value>Settings</value></data>
+  <data name="Barra_Minimizar" xml:space="preserve"><value>Minimize</value></data>
+  <data name="Barra_Maximizar" xml:space="preserve"><value>Maximize</value></data>
+  <data name="Barra_Restaurar" xml:space="preserve"><value>Restore</value></data>
+  <data name="Barra_Cerrar" xml:space="preserve"><value>Close</value></data>
+  <data name="Barra_Nombre" xml:space="preserve"><value>Title bar</value></data>
+  <data name="Barra_AgenteTrabajandoUno" xml:space="preserve"><value>{0} agent working</value></data>
+  <data name="Barra_AgenteTrabajandoVarios" xml:space="preserve"><value>{0} agents working</value></data>
+  <data name="Barra_NadieTrabajando" xml:space="preserve"><value>Nobody working</value></data>
+  <data name="Barra_TeEsperaUno" xml:space="preserve"><value>{0} waiting for you</value></data>
+  <data name="Barra_TeEsperaVarios" xml:space="preserve"><value>{0} waiting for you</value></data>
+  <data name="Aldea_Nombre" xml:space="preserve"><value>The village</value></data>
+  <data name="Aldea_TeEsperan" xml:space="preserve"><value>{0} waiting</value></data>
+  <data name="Aldea_TeEspera" xml:space="preserve"><value>Waiting</value></data>
+  <data name="Aldea_LimiteCorto" xml:space="preserve"><value>Limit {0}</value></data>
+  <data name="Aldea_Trabajando" xml:space="preserve"><value>Working</value></data>
+  <data name="Aldea_TrabajandoVarias" xml:space="preserve"><value>{0} working</value></data>
+  <data name="Aldea_Libre" xml:space="preserve"><value>Idle</value></data>
+  <data name="Aldea_SegundoPlano" xml:space="preserve"><value>In background</value></data>
+  <data name="Aldea_Abierta" xml:space="preserve"><value>Open</value></data>
+  <data name="Aldea_Cerrada" xml:space="preserve"><value>Closed</value></data>
+  <data name="Aldea_DichoEsperanVarias" xml:space="preserve"><value>{0} sessions are waiting for you</value></data>
+  <data name="Aldea_DichoTeEspera" xml:space="preserve"><value>is waiting for you</value></data>
+  <data name="Aldea_DichoLibre" xml:space="preserve"><value>idle</value></data>
+  <data name="Aldea_DichoSegundoPlano" xml:space="preserve"><value>in background</value></data>
+  <data name="Aldea_DichoAbierta" xml:space="preserve"><value>open, no sessions</value></data>
+  <data name="Aldea_DichoCerrada" xml:space="preserve"><value>closed</value></data>
+  <data name="Aldea_DesdeLas" xml:space="preserve"><value>since {0}</value></data>
+  <data name="Aldea_DesdeEl" xml:space="preserve"><value>since {0}</value></data>
+  <data name="Aldea_EnTerminal" xml:space="preserve"><value>In a terminal</value></data>
+  <data name="Aldea_EnAntigravity" xml:space="preserve"><value>In Antigravity</value></data>
+  <data name="Aldea_EnClaude" xml:space="preserve"><value>In Claude</value></data>
+  <data name="Aldea_Durmiendo" xml:space="preserve"><value>No sessions: asleep</value></data>
+  <data name="Aldea_SinSesiones" xml:space="preserve"><value>No sessions</value></data>
+  <data name="Aldea_UnaSesionMas" xml:space="preserve"><value>+{0} more session</value></data>
+  <data name="Aldea_SesionesMas" xml:space="preserve"><value>+{0} more sessions</value></data>
+  <data name="Aldea_Ultimas24h" xml:space="preserve"><value>Last 24 h</value></data>
+  <data name="Aldea_Abriendo" xml:space="preserve"><value>Opening {0} with {1}…</value></data>
+  <data name="Aldea_LetreroTeEspera" xml:space="preserve"><value>{0} is waiting for you</value></data>
+  <data name="Aldea_LetreroTermino" xml:space="preserve"><value>{0} is done</value></data>
+  <data name="Aldea_GuardaSinNovedad" xml:space="preserve"><value>On watch: all quiet</value></data>
+  <data name="Aldea_GuardaTeEspera" xml:space="preserve"><value>{0} is waiting for you. Open the account</value></data>
+  <data name="Aldea_GuardaTermino" xml:space="preserve"><value>{0} is done with a session. Open the account</value></data>
+  <data name="Aldea_SinNovedad" xml:space="preserve"><value>All quiet</value></data>
+  <data name="Aldea_Letrero" xml:space="preserve"><value>Watchtower sign: {0}</value></data>
+  <data name="Aldea_Abrir" xml:space="preserve"><value>Open {0}</value></data>
+  <data name="Aldea_MasCasas" xml:space="preserve"><value>More houses below</value></data>
+  <data name="Aldea_VolverALaTorre" xml:space="preserve"><value>Back to the tower</value></data>
+  <data name="Aldea_FichaAbierta" xml:space="preserve"><value>Details open</value></data>
+  <data name="Aldea_CasaAyuda" xml:space="preserve"><value>See its details. Double-click to open the app</value></data>
+  <data name="Tablon_Nombre" xml:space="preserve"><value>Board</value></data>
+  <data name="Tablon_NadieTitulo" xml:space="preserve"><value>Nobody lives here yet</value></data>
+  <data name="Tablon_Nadie" xml:space="preserve"><value>Each Claude or Antigravity account has a house here. As soon as there's one, it'll show up in the village.</value></data>
+  <data name="Tablon_TePregunta" xml:space="preserve"><value>“{0}” has a question</value></data>
+  <data name="Tablon_PidePermiso" xml:space="preserve"><value>“{0}” needs permission</value></data>
+  <data name="Tablon_Tope" xml:space="preserve"><value>Hit the limit. Resumes {0}</value></data>
+  <data name="Tablon_Tope5h" xml:space="preserve"><value>Hit the 5&#160;h limit. Resumes {0}</value></data>
+  <data name="Tablon_TopeSemana" xml:space="preserve"><value>Hit the weekly limit. Resumes {0}</value></data>
+  <data name="Tablon_AvisoNombre" xml:space="preserve"><value>{0}, {1}. {2}. See its details</value></data>
+  <data name="Tablon_EnTerminal" xml:space="preserve"><value>In a terminal</value></data>
+  <data name="Tablon_Bitacora" xml:space="preserve"><value>Log</value></data>
+  <data name="Tablon_BitacoraDeTodas" xml:space="preserve"><value>Log for all accounts</value></data>
+  <data name="Tablon_BitacoraVaciaAldea" xml:space="preserve"><value>What happens in the village will show up here.</value></data>
+  <data name="Tablon_BitacoraVacia" xml:space="preserve"><value>Nothing yet: what your sessions do will show up here.</value></data>
+  <data name="Tablon_Ventana24h" xml:space="preserve"><value>5 h window, last 24 h</value></data>
+  <data name="Tablon_Semana14" xml:space="preserve"><value>Week, last 14 days</value></data>
+  <data name="Tablon_GraficaNombre" xml:space="preserve"><value>{0}, {1}: {2}. See its details</value></data>
+  <data name="Tablon_Ventana24hDicha" xml:space="preserve"><value>5 h window, last 24 h</value></data>
+  <data name="Tablon_Semana14Dicha" xml:space="preserve"><value>week, last 14 days</value></data>
+  <data name="Tablon_VolverTodas" xml:space="preserve"><value>All accounts' log</value></data>
+  <data name="Tablon_VolverTodasNombre" xml:space="preserve"><value>Back to the log for all accounts</value></data>
+  <data name="Tablon_SesionUna" xml:space="preserve"><value>{0} session</value></data>
+  <data name="Tablon_SesionVarias" xml:space="preserve"><value>{0} sessions</value></data>
+  <data name="Tablon_Sesiones" xml:space="preserve"><value>Sessions</value></data>
+  <data name="Tablon_AppCerrada" xml:space="preserve"><value>The app is closed. No sessions.</value></data>
+  <data name="Tablon_AppSegundoPlano" xml:space="preserve"><value>The app is running in the background, with no open sessions.</value></data>
+  <data name="Tablon_AppSinSesiones" xml:space="preserve"><value>The app is open, with no sessions.</value></data>
+  <data name="Tablon_AbrirConEstaCuenta" xml:space="preserve"><value>Open {0} with this account</value></data>
+  <data name="Tablon_Uso" xml:space="preserve"><value>Usage</value></data>
+  <data name="Tablon_Uso24h" xml:space="preserve"><value>5 h window usage over the last 24 h, {0}</value></data>
+  <data name="Tablon_UsoSemanal" xml:space="preserve"><value>Weekly usage over the last 14 days, {0}</value></data>
+  <data name="Tablon_LoUltimo" xml:space="preserve"><value>Latest here</value></data>
+  <data name="Tablon_LoUltimoDe" xml:space="preserve"><value>Latest from {0}</value></data>
+  <data name="Bitacora_Cita" xml:space="preserve"><value>“{0}”</value></data>
+  <data name="Bitacora_UnaSesion" xml:space="preserve"><value>a session</value></data>
+  <data name="Bitacora_Empezo" xml:space="preserve"><value>started {0}</value></data>
+  <data name="Bitacora_TePregunta" xml:space="preserve"><value>has a question in {0}</value></data>
+  <data name="Bitacora_PidePermiso" xml:space="preserve"><value>needs permission in {0}</value></data>
+  <data name="Bitacora_Respondiste" xml:space="preserve"><value>you replied in {0}</value></data>
+  <data name="Bitacora_Termino" xml:space="preserve"><value>finished {0}</value></data>
+  <data name="Bitacora_QuedoLibre" xml:space="preserve"><value>{0} is now idle</value></data>
+  <data name="Bitacora_UnaQuedoLibre" xml:space="preserve"><value>A session is now idle</value></data>
+  <data name="Bitacora_Limite" xml:space="preserve"><value>hit the limit</value></data>
+  <data name="Bitacora_Limite5h" xml:space="preserve"><value>hit the 5&#160;h limit</value></data>
+  <data name="Bitacora_LimiteSemana" xml:space="preserve"><value>hit the weekly limit</value></data>
+  <data name="Bitacora_SigueALas" xml:space="preserve"><value>{0}: resumes at {1}</value></data>
+  <data name="Bitacora_SigueEl" xml:space="preserve"><value>{0}: resumes {1}</value></data>
+  <data name="Bitacora_Uso5h" xml:space="preserve"><value>passed {0}% of the 5 h window</value></data>
+  <data name="Bitacora_UsoSemana" xml:space="preserve"><value>passed {0}% of the week</value></data>
+  <data name="Bitacora_Reinicio5h" xml:space="preserve"><value>5 h window reset</value></data>
+  <data name="Bitacora_ReinicioSemana" xml:space="preserve"><value>week reset</value></data>
+  <data name="Bitacora_SegundoPlano" xml:space="preserve"><value>went to the background</value></data>
+  <data name="Bitacora_Cerrada" xml:space="preserve"><value>closed</value></data>
+  <data name="Demo_Revision" xml:space="preserve"><value>Article review</value></data>
+  <data name="Demo_TablaResultados" xml:space="preserve"><value>Results table</value></data>
+  <data name="Demo_Robustez" xml:space="preserve"><value>Robustness section</value></data>
+  <data name="Demo_BotonDestacado" xml:space="preserve"><value>Highlighted button</value></data>
+  <data name="Demo_Reservas" xml:space="preserve"><value>Booking page</value></data>
+  <data name="Demo_Refactor" xml:space="preserve"><value>Data reader refactor</value></data>
+  <data name="Demo_Limpieza" xml:space="preserve"><value>Data cleanup</value></data>
+  <data name="Demo_Graficas" xml:space="preserve"><value>Poster charts</value></data>
+  <data name="Demo_Calibrado" xml:space="preserve"><value>Calibration script</value></data>
+  <data name="Demo_Inventario" xml:space="preserve"><value>Sample inventory</value></data>
+  <data name="Demo_Practicas" xml:space="preserve"><value>Week 12 lab work</value></data>
+  <data name="Demo_Sensores" xml:space="preserve"><value>Sensor dashboard</value></data>
+  <data name="Demo_Carga" xml:space="preserve"><value>Load tests</value></data>
+  <data name="Demo_Mudanza" xml:space="preserve"><value>Moving checklist</value></data>
+  <data name="Demo_Video" xml:space="preserve"><value>Video summary</value></data>
+  <data name="Demo_Trabajo1" xml:space="preserve"><value>Claude · Work 1</value></data>
+  <data name="Demo_Trabajo2" xml:space="preserve"><value>Claude · Work 2</value></data>
+  <data name="Demo_Laboratorio" xml:space="preserve"><value>Claude · Lab</value></data>
+  <data name="Demo_Docencia" xml:space="preserve"><value>Claude · Teaching</value></data>
+  <data name="Demo_Proyectos" xml:space="preserve"><value>Claude · Projects</value></data>
+  <data name="Demo_Equipo" xml:space="preserve"><value>Google · Team</value></data>
+  <data name="Demo_AbrirPerfilTrabajo1" xml:space="preserve"><value>Open Claude as Work 1</value></data>
+  <data name="Demo_AbrirPerfilTrabajo2" xml:space="preserve"><value>Open Claude as Work 2</value></data>
+  <data name="Demo_AbrirPerfilPersonal" xml:space="preserve"><value>Open Claude as Personal</value></data>
+  <data name="Demo_AbrirClaude" xml:space="preserve"><value>Open Claude with this account</value></data>
+  <data name="Demo_GeminiSemana" xml:space="preserve"><value>Gemini week</value></data>
+  <data name="Demo_SinUsar" xml:space="preserve"><value>Claude and GPT: unused</value></data>
+  <data name="Demo_Error503" xml:space="preserve"><value>Couldn't read usage: the service isn't responding (error 503). Next try at 12:42; if it keeps failing, tries get further apart (up to 10 min).</value></data>
+  <data name="Demo_SeReintenta" xml:space="preserve"><value>Usage unavailable · retry in 1 min</value></data>
+  <data name="Demo_Actualizado" xml:space="preserve"><value>Updated 25 min ago</value></data>
+  <data name="Demo_UltimoDato" xml:space="preserve"><value>Last usage data at 12:16. Next try at 12:46.</value></data>
+  <data name="Demo_IniciaSesion" xml:space="preserve"><value>Needs your permission to read usage</value></data>
+  <data name="Demo_MotivoLogin" xml:space="preserve"><value>Sign in once in the browser with this account. It's only used to read how much usage you have left.</value></data>
+  <data name="Demo_CarpetaArticulo" xml:space="preserve"><value>article</value></data>
+  <data name="Demo_CarpetaArticuloTex" xml:space="preserve"><value>article\tex</value></data>
+  <data name="Demo_CarpetaWeb" xml:space="preserve"><value>group-website</value></data>
+  <data name="Demo_CarpetaLector" xml:space="preserve"><value>data-reader</value></data>
+  <data name="Demo_CarpetaReservas" xml:space="preserve"><value>booking</value></data>
+  <data name="Demo_CarpetaEncuesta" xml:space="preserve"><value>survey</value></data>
+  <data name="Demo_CarpetaPoster" xml:space="preserve"><value>january-poster</value></data>
+  <data name="Demo_CarpetaCalibrado" xml:space="preserve"><value>calibration</value></data>
+  <data name="Demo_CarpetaInventario" xml:space="preserve"><value>inventory</value></data>
+  <data name="Demo_CarpetaClase" xml:space="preserve"><value>class-2</value></data>
+  <data name="Demo_CarpetaSensores" xml:space="preserve"><value>sensors-web</value></data>
+  <data name="Cuentas_Principal" xml:space="preserve"><value>Claude · Main</value></data>
+  <data name="Cuentas_AbrirClaude" xml:space="preserve"><value>Open Claude as {0}</value></data>
+  <data name="Cuentas_TraerTerminal" xml:space="preserve"><value>Bring up the terminal</value></data>
+  <data name="Cuentas_SinReales" xml:space="preserve"><value>Accounts can't be added without the real ones.</value></data>
+  <data name="Cuentas_NoSeCrea" xml:space="preserve"><value>The account couldn't be created ({0}).</value></data>
+  <data name="Cuentas_NombreNoVale" xml:space="preserve"><value>That name won't work: use letters or numbers.</value></data>
+  <data name="Abrir_SinCuenta" xml:space="preserve"><value>This account isn't on this PC</value></data>
+  <data name="Abrir_SinVentana" xml:space="preserve"><value>There's no window in sight</value></data>
+  <data name="Abrir_NoArranca" xml:space="preserve"><value>Claude didn't start</value></data>
+  <data name="Abrir_NoInstalada" xml:space="preserve"><value>The app isn't installed</value></data>
+  <data name="Abrir_NoSePuede" xml:space="preserve"><value>{0} couldn't be opened: {1}</value></data>
+  <data name="Antigravity_SinConfiguracion" xml:space="preserve"><value>Antigravity's settings (~/.gemini) weren't found. Open Antigravity once and try again.</value></data>
+  <data name="Antigravity_FaltaHook" xml:space="preserve"><value>One of Atalaia's files is missing (“hook” folder). Reinstall Atalaia.</value></data>
+  <data name="Antigravity_HookBloqueado" xml:space="preserve"><value>Windows or your antivirus is blocking Atalaia.Hook.exe, which sends the updates. Allow it (or ask whoever manages your PC) and try again.</value></data>
+  <data name="Antigravity_NoSeEscribe" xml:space="preserve"><value>Couldn't write to {0}.</value></data>
+  <data name="Antigravity_NoSeBorra" xml:space="preserve"><value>Couldn't delete {0}. Close it in Antigravity and try again.</value></data>
+  <data name="Antigravity_Descripcion" xml:space="preserve"><value>Tells Atalaia when each conversation is working, to show it in the notification area. Atalaia installs and removes it from Settings.</value></data>
+</root>

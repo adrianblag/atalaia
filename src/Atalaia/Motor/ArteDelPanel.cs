@@ -1,0 +1,82 @@
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using Atalaia.Diorama;
+using Atalaia.Estado;
+
+namespace Atalaia.Motor;
+
+/// <summary>
+/// Lo que el panel (interfaz) pide al motor: las salas vivas, el mini Clawd y los glifos, todo a la escala P de su
+/// ventana. La implementación de la app es <see cref="MotorDelDiorama"/>; en las pruebas de la interfaz, un doble.
+/// Todo en el hilo de la interfaz.
+/// </summary>
+public interface IArteDelPanel
+{
+    /// <summary>
+    /// La sala de una cuenta a la escala de la ventana (<paramref name="escala"/> = ppp / 96). Con
+    /// <paramref name="p"/>, otra P (las miniaturas de Ajustes usan <see cref="EscalaPixel.MediaP"/>). Sigue el tema del
+    /// motor y el cielo de la hora. Hay que desecharla al quitarla de la vista.
+    /// </summary>
+    ISalaViva CrearSala(string sala, double escala, int? p = null);
+
+    /// <summary>El mini Clawd de la cabecera (<c>mini.parpadeo</c>, en bucle) a la escala de la ventana.</summary>
+    IArteVivo CrearMiniClawd(double escala);
+
+    /// <summary>
+    /// Un glifo de color (<c>claude</c>, <c>antigravity</c>, <c>gemini</c>, <c>ficha-espera</c>, <c>ficha-limite</c>)
+    /// a P píxeles físicos por píxel, con la paleta del tema. Congelado y en caché; mide <see cref="TamanoDeGlifo"/>.
+    /// </summary>
+    BitmapSource Glifo(string id, double escala, Tema tema);
+
+    /// <summary>Un glifo monocromo pintado de <paramref name="color"/> (para cuando no vale la geometría). Congelado y en caché.</summary>
+    BitmapSource Glifo(string id, double escala, Color color);
+
+    /// <summary>
+    /// Un glifo monocromo como geometría en DIP (un rectángulo por tramo, en múltiplos de P / escala), para rellenarla
+    /// con el <c>Foreground</c> heredado: un <c>Path</c> con <c>Fill</c> enlazado y <c>RenderOptions.EdgeMode=Aliased</c>,
+    /// colocado en píxel físico entero. Congelada y en caché.
+    /// </summary>
+    Geometry GeometriaDeGlifo(string id, double escala);
+
+    /// <summary>Lo que mide un glifo en DIP a esa escala: caja × P / escala.</summary>
+    System.Windows.Size TamanoDeGlifo(string id, double escala);
+}
+
+/// <summary>
+/// Pixel art vivo: una sola <see cref="ImageSource"/> que el motor repinta en su sitio al cambiar de fotograma. Se
+/// enseña en una sola <c>Image</c> de <see cref="AnchoDip"/> × <see cref="AltoDip"/> (o con <see cref="ArteVivo.Mostrar"/>).
+/// </summary>
+public interface IArteVivo : IDisposable
+{
+    /// <summary>
+    /// Un mapa de bits de P × arte píxeles físicos, a 96 ppp: su tamaño natural no cuenta, la Image va de
+    /// <see cref="AnchoDip"/> × <see cref="AltoDip"/> (así cada píxel cae en uno físico). Es siempre el mismo objeto.
+    /// Si la ventana cambia de escala (<c>DpiChanged</c>), se desecha el arte y se crea otro.
+    /// </summary>
+    ImageSource Imagen { get; }
+
+    /// <summary>Ancho en DIP: píxeles de arte × P / escala (una sala, 112 DIP a 100 %, 134,4 a 125 %).</summary>
+    double AnchoDip { get; }
+
+    double AltoDip { get; }
+
+    /// <summary>
+    /// Si está a la vista. Lo que no se ve no se anima: el reloj ni lo cuenta ni lo repinta, y al volver a verse se
+    /// repinta al momento. <see cref="ArteVivo.Mostrar"/> lo sigue solo con <c>IsVisibleChanged</c> de la Image.
+    /// Empieza en true.
+    /// </summary>
+    bool Visible { get; set; }
+}
+
+/// <summary>Una sala viva: la habitación de una cuenta, compuesta según su estado (ESQUEMA §9).</summary>
+public interface ISalaViva : IArteVivo
+{
+    /// <summary>El id de la habitación.</summary>
+    string Sala { get; }
+
+    /// <summary>El estado de la sala sacado de la cuenta (<see cref="EstadoDeSala.De"/>). Si no cambia nada, no repinta.</summary>
+    void Cambiar(Cuenta cuenta);
+
+    /// <summary>El estado de la sala, ya calculado (los <c>desde</c> en ms del reloj del motor).</summary>
+    void Cambiar(EstadoDeSala estado);
+}

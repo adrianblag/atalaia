@@ -1,0 +1,29 @@
+/* Dueño: personajes.
+ * Vista «personajes»: tarjetas por pose (×8 con rejilla y tamaño real, en claro y oscuro, en su
+ * habitación y la tira de fotogramas con el still marcado), paletas iluminadas y efectos. */
+/* solo página: vista de la página, no es de la app */
+.pers-hoja{display:flex;flex-direction:column;gap:28px}
+.pers-grupo h3{font:600 16px/1.2 var(--pag-fuente-d);margin:0 0 4px}
+.pers-grupo>.pers-nota{margin:0 0 12px;max-width:880px}
+.pers-rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr));gap:16px}
+.pers-tarjeta{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--pag-hoja-linea);border-radius:10px;background:var(--pag-fondo);min-width:0}
+.pers-cab{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pers-cab h4{font:600 15px/1.2 var(--pag-fuente-d);margin:0}
+.pers-cab code{font:12px/1 var(--pag-mono);color:var(--pag-suave)}
+.pers-meta{margin:0;font:12px/1.45 var(--pag-mono);color:var(--pag-suave)}
+.pers-nota{margin:0;font-size:12px;color:var(--pag-suave)}
+.pers-fila{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.pers-caja{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border:1px solid var(--pag-hoja-linea);border-radius:6px}
+.pers-caja figcaption{font-size:12px;line-height:1.2;color:var(--pag-suave);white-space:nowrap}
+.pers-caja[data-tema="light"] figcaption{color:#6C5B50}
+.pers-caja[data-tema="dark"] figcaption{color:#B6A89B}
+.pers-sala{background:var(--pag-hoja)}
+.pers-otra{align-self:center}
+.pers-tira{display:flex;flex-wrap:wrap;gap:6px}
+.pers-foto{background:var(--pag-hoja);padding:4px}
+.pers-still{outline:2px solid #D77757;outline-offset:-1px}
+.pers-still figcaption{color:var(--pag-tinta);font-weight:600}
+.pers-efecto{margin:0;display:flex;flex-direction:column;gap:4px;padding:6px;border:1px solid var(--pag-hoja-linea);border-radius:6px;background:var(--pag-hoja)}
+.pers-efecto figcaption{font:12px/1.2 var(--pag-mono);color:var(--pag-suave)}
+.pers-par{display:flex;align-items:flex-end;gap:10px;padding:6px;border-radius:4px}
+/* fin solo página */

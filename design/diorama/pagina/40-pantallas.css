@@ -1,0 +1,260 @@
+/* Dueño: pantallas.
+ * Menús, cajas flotantes, Ajustes y primera ejecución (40-pantallas.js). Solo tokens: colores,
+ * fuentes, medidas (--medida-*) y píxeles (--pixel-* × --p), sin valores por defecto (gen.js lo
+ * comprueba). Las medidas propias están en tokens.sizes (cada una se redondea a píxeles físicos con
+ * los medios hacia arriba): menu-*, flotante-*, ajuste-hueco, campo-*, tecla-alto, miniatura-hueco,
+ * primera-alto, espaciado-*, marca-alto, salita-nombre-alto, lista-fila y muestra-barra-*; y en
+ * tokens.pixels: control-marco, interruptor-*, raya, punto y punto-actual. Lo que solo sirve a la
+ * página (sombras de DWM, avisos de lo que haría la app, escenas) va entre «solo página».
+ * Formas escalonadas: uniones de rectángulos de fondo, como .bprim y .marco del panel (sin clip-path).
+ * La sombra de menús y cajas es la del sistema (DWM), como la de la ventana: no es token. */
+/* solo página */
+/* Borde y sombra de menús y cajas: en Windows los pone DWM (ESQUEMA §13); aquí, una imitación */
+:root{--pantalla-sombra:0 6px 20px rgba(60,35,15,.22),0 1px 4px rgba(60,35,15,.12)}
+:root[data-theme="dark"]{--pantalla-sombra:0 8px 24px rgba(0,0,0,.5),0 1px 4px rgba(0,0,0,.32)}
+.pantalla-menu,.pantalla-flotante{box-shadow:0 0 0 1px var(--panel-borde),var(--pantalla-sombra)}
+/* fin solo página */
+
+/* ── Formas escalonadas ── */
+/* Relleno con un escalón en cada esquina (--c), como .bprim */
+.pantalla-item,.pantalla-segmento,.pantalla-aviso,.pantalla-marca{--f:calc(var(--pixel-ficha-escalon) * var(--p));--c:transparent;
+  background:linear-gradient(var(--c),var(--c)) var(--f) 0/calc(100% - 2 * var(--f)) 100% no-repeat,
+    linear-gradient(var(--c),var(--c)) 0 var(--f)/100% calc(100% - 2 * var(--f)) no-repeat}
+/* Marco de un píxel de arte (--c-marco) con el fondo dentro (--c-fondo: la superficie de debajo) */
+.pantalla-boton,.pantalla-campo,.pantalla-segmentos,.pantalla-interruptor,.pantalla-grabando,.pantalla-barra-icono.pantalla-resalta,.pantalla-ocultos-caja{
+  --f:calc(var(--pixel-ficha-escalon) * var(--p));--b:calc(var(--pixel-control-marco) * var(--p));
+  --c-marco:var(--texto-tenue);--c-fondo:var(--pantalla-superficie,var(--panel-fondo));
+  background:linear-gradient(var(--c-fondo),var(--c-fondo)) var(--b) var(--b)/calc(100% - 2 * var(--b)) calc(100% - 2 * var(--b)) no-repeat,
+    linear-gradient(var(--c-marco),var(--c-marco)) var(--f) 0/calc(100% - 2 * var(--f)) 100% no-repeat,
+    linear-gradient(var(--c-marco),var(--c-marco)) 0 var(--f)/100% calc(100% - 2 * var(--f)) no-repeat}
+/* Tarjeta: marco con dos escalones, como las del panel (la de la cuenta lleva además repisa) */
+.pantalla-cuenta,.pantalla-lista,.pantalla-sesiones{--s:calc(var(--pixel-tarjeta-escalon) * var(--p));--c-marco:var(--tarjeta-marco);--c-fondo:var(--tarjeta-fondo)}
+.pantalla-marco,.pantalla-lista,.pantalla-sesiones{--b:calc(var(--pixel-tarjeta-marco) * var(--p));--pantalla-superficie:var(--c-fondo);
+  background:linear-gradient(var(--c-fondo),var(--c-fondo)) calc(var(--b) + var(--s)) var(--b)/calc(100% - 2 * var(--b) - 2 * var(--s)) calc(100% - 2 * var(--b)) no-repeat,
+    linear-gradient(var(--c-fondo),var(--c-fondo)) var(--b) calc(var(--b) + var(--s))/calc(100% - 2 * var(--b)) calc(100% - 2 * var(--b) - 2 * var(--s)) no-repeat,
+    linear-gradient(var(--c-marco),var(--c-marco)) calc(2 * var(--s)) 0/calc(100% - 4 * var(--s)) 100% no-repeat,
+    linear-gradient(var(--c-marco),var(--c-marco)) var(--s) var(--s)/calc(100% - 2 * var(--s)) calc(100% - 2 * var(--s)) no-repeat,
+    linear-gradient(var(--c-marco),var(--c-marco)) 0 calc(2 * var(--s))/100% calc(100% - 4 * var(--s)) no-repeat}
+
+/* ── Capas: en el panel van en panel.capa; en el escritorio de muestra, aquí ── */
+/* solo página */
+/* Capa de los menús del icono sobre el escritorio de muestra (en la app, cada menú es su propia ventana emergente) */
+.pantalla-capa{position:absolute;inset:0;z-index:6;pointer-events:none}
+/* fin solo página */
+.pantalla-capa>*{pointer-events:auto}
+.pantalla-velo{position:absolute;inset:0}
+.pantalla-flota{position:absolute;margin:0}
+/* solo página */
+/* Aviso de lo que haría la app (en la app, la acción ocurre) */
+.pantalla-aviso{position:absolute;right:var(--medida-panel-margen);bottom:calc(48px + var(--medida-panel-margen));z-index:7;max-width:320px;
+  min-height:var(--medida-aviso-alto);padding:0 var(--medida-aviso-relleno);display:flex;align-items:center;
+  --c:var(--texto);color:var(--panel-fondo);font:var(--fuente-ficha)}
+/* fin solo página */
+
+/* ── Menús ── */
+.pantalla-menu{display:flex;flex-direction:column;min-width:var(--medida-menu-ancho-min);padding:var(--medida-menu-relleno);box-sizing:border-box;
+  background:var(--panel-fondo);border-radius:var(--medida-panel-radio);
+  color:var(--texto);font:var(--fuente-texto);text-align:left;white-space:nowrap;user-select:none;outline:none}
+.pantalla-item{display:flex;align-items:center;gap:var(--medida-menu-hueco);height:var(--medida-menu-fila);padding:0 var(--medida-menu-relleno-fila);
+  cursor:default;outline:none}
+.pantalla-item.pantalla-sel,.pantalla-item[aria-expanded="true"]{--c:var(--boton-hover)}
+.pantalla-item.pantalla-sel:active:not([aria-disabled="true"]){--c:var(--boton-pulsado)}
+.pantalla-item[aria-disabled="true"]{color:var(--texto-tenue)}
+.pantalla-rotulo{display:flex;align-items:center;gap:var(--medida-menu-hueco);height:var(--medida-menu-fila);padding:0 var(--medida-menu-relleno-fila);
+  color:var(--texto-suave);cursor:default}
+.pantalla-item[aria-disabled="true"].pantalla-sel{--c:transparent}
+.panel .pantalla-menu:focus-visible,.pantalla-menu .pantalla-item:focus-visible{outline:none}
+/* Con el teclado, la fila elegida lleva el marco escalonado del foco, como la tarjeta */
+.pantalla-menu.pantalla-tecleando .pantalla-item.pantalla-sel:not([aria-expanded="true"]){--b:var(--p);
+  background:linear-gradient(var(--c),var(--c)) var(--b) var(--b)/calc(100% - 2 * var(--b)) calc(100% - 2 * var(--b)) no-repeat,
+    linear-gradient(var(--foco),var(--foco)) var(--f) 0/calc(100% - 2 * var(--f)) 100% no-repeat,
+    linear-gradient(var(--foco),var(--foco)) 0 var(--f)/100% calc(100% - 2 * var(--f)) no-repeat}
+.pantalla-texto{flex:none}
+.pantalla-item.pantalla-defecto .pantalla-texto{font:var(--fuente-ficha)}
+.pantalla-texto u{text-decoration:none}
+.pantalla-menu.pantalla-teclas .pantalla-texto u{text-decoration:underline;text-underline-offset:var(--medida-espaciado-1)}
+.pantalla-ico{flex:none;width:var(--medida-menu-icono);display:grid;place-items:center}
+.pantalla-atajo,.pantalla-flecha{flex:none;margin-left:auto;padding-left:var(--medida-menu-pista);color:var(--texto-suave)}
+.pantalla-flecha{display:grid}
+.pantalla-item[aria-disabled="true"] .pantalla-atajo{color:inherit}
+.pantalla-atajo.pantalla-alerta{color:var(--uso-ambar-texto);font:var(--fuente-ficha)}
+.pantalla-sep{flex:none;margin:var(--medida-menu-separador) calc(-1 * var(--medida-menu-relleno));border-top:calc(var(--pixel-raya) * var(--p)) solid var(--panel-borde)}
+
+/* ── Cajas flotantes: confirmación e inicio de sesión ── */
+.pantalla-flotante{display:flex;flex-direction:column;gap:var(--medida-flotante-hueco);width:var(--medida-flotante-ancho);box-sizing:border-box;
+  padding:var(--medida-flotante-relleno);background:var(--panel-fondo);border-radius:var(--medida-panel-radio);
+  color:var(--texto);font:var(--fuente-texto);outline:none}
+.pantalla-flotante p{margin:0}
+.pantalla-g{flex:none;display:grid;place-items:center;height:1lh}
+.pantalla-titulo{display:flex;align-items:flex-start;gap:var(--medida-nombre-hueco);font:var(--fuente-nombre)}
+.pantalla-titulo .pantalla-g{color:var(--uso-ambar-texto)}
+.pantalla-cuenta-linea{display:flex;align-items:flex-start;gap:var(--medida-nombre-hueco);margin-top:calc(-1 * var(--medida-espaciado-3));color:var(--texto-suave)}
+.pantalla-desc{display:flex;flex-direction:column;gap:var(--medida-espaciado-3)}
+.pantalla-sesiones{list-style:none;margin:0;padding:calc(var(--b) + var(--medida-espaciado-2)) calc(var(--b) + var(--medida-espaciado-4));display:flex;flex-direction:column;gap:var(--medida-sesion-hueco)}
+.pantalla-ses{display:flex;align-items:center;gap:var(--medida-nombre-hueco);min-height:var(--medida-sesion-alto)}
+.pantalla-ses-g{flex:none;width:var(--medida-sesion-marcador);display:grid;place-items:center}
+.pantalla-ses-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pantalla-ses-e{flex:none;font:var(--fuente-ficha)}
+.pantalla-ses.pantalla-ses-trabaja .pantalla-ses-g,.pantalla-ses.pantalla-ses-trabaja .pantalla-ses-e{color:var(--sesion-trabajando)}
+.pantalla-ses.pantalla-ses-ag .pantalla-ses-g,.pantalla-ses.pantalla-ses-ag .pantalla-ses-e{color:var(--sesion-antigravity)}
+.pantalla-ses.pantalla-ses-espera .pantalla-ses-g{color:var(--sesion-espera)}
+.pantalla-ses.pantalla-ses-espera .pantalla-ses-e{color:var(--sesion-espera-texto)}
+.pantalla-botones{display:flex;justify-content:flex-end;gap:var(--medida-cabecera-hueco);margin-top:var(--medida-espaciado-2)}
+.pantalla-boton{flex:none;height:var(--medida-boton-primario-alto);padding:0 var(--medida-boton-primario-relleno);font:var(--fuente-ficha);white-space:nowrap;color:var(--texto)}
+.pantalla-boton:hover{--c-fondo:var(--boton-hover)}
+.pantalla-boton:active{--c-fondo:var(--boton-pulsado)}
+.pantalla-esperando{display:flex;align-items:center;gap:var(--medida-cabecera-hueco);min-height:var(--medida-menu-fila);color:var(--texto-suave)}
+.pantalla-nota{margin:0;display:flex;align-items:flex-start;gap:var(--medida-indicador-hueco);color:var(--texto-suave)}
+.pantalla-nota.pantalla-alerta{color:var(--uso-ambar-texto)}
+.pantalla-nota>span:last-child,.pantalla-titulo>span:last-child,.pantalla-cuenta-linea>span:last-child{flex:1 1 0;min-width:0}
+
+/* ── Controles ── */
+.pantalla-enlace{flex:none;height:var(--medida-boton-primario-alto);padding:0 var(--medida-espaciado-2);
+  font:var(--fuente-ficha);color:var(--boton-primario-fondo);white-space:nowrap}
+.pantalla-enlace:hover{text-decoration:underline;text-underline-offset:var(--medida-espaciado-1)}
+.pantalla-enlace:active{color:var(--boton-primario-hover)}
+/* Interruptor: 16 × 8 píxeles de arte; el mando, de 4 × 4, salta a saltos */
+.pantalla-interruptor{flex:none;position:relative;width:calc(var(--pixel-interruptor-ancho) * var(--p));height:calc(var(--pixel-interruptor-alto) * var(--p));
+  --k:var(--texto-suave);--x:calc((var(--pixel-interruptor-alto) - var(--pixel-interruptor-mando)) / 2 * var(--p))}
+.pantalla-interruptor::after{content:"";position:absolute;left:var(--x);top:calc((var(--pixel-interruptor-alto) - var(--pixel-interruptor-mando)) / 2 * var(--p));
+  width:calc(var(--pixel-interruptor-mando) * var(--p));height:calc(var(--pixel-interruptor-mando) * var(--p));transition:left var(--movimiento-interruptor);
+  background:var(--k)}
+.pantalla-interruptor:hover{--c-fondo:var(--boton-hover);--k:var(--texto)}
+.pantalla-interruptor[aria-checked="true"]{--c-marco:var(--boton-primario-fondo);--c-fondo:var(--boton-primario-fondo);--k:var(--boton-primario-texto);
+  --x:calc((var(--pixel-interruptor-ancho) - var(--pixel-interruptor-mando) - 2) * var(--p))}
+.pantalla-interruptor[aria-checked="true"]:hover{--c-marco:var(--boton-primario-hover);--c-fondo:var(--boton-primario-hover)}
+/* Opciones en segmentos (radio): la elegida, como el botón principal */
+.pantalla-segmentos{flex:none;display:flex;height:var(--medida-campo-alto);padding:var(--b);box-sizing:border-box}
+.pantalla-segmento{padding:0 var(--medida-espaciado-4);font:var(--fuente-ficha);color:var(--texto-suave);white-space:nowrap}
+.pantalla-segmento:hover{--c:var(--boton-hover);color:var(--texto)}
+.pantalla-segmento[aria-checked="true"]{--c:var(--boton-primario-fondo);color:var(--boton-primario-texto)}
+/* Campo de texto: hundido (fondo del panel) y con el marco del foco al escribir */
+.pantalla-campo{flex:0 1 var(--medida-campo-ancho);min-width:0;height:var(--medida-campo-alto);box-sizing:border-box;margin:0;border:0;
+  padding:0 calc(var(--b) + var(--medida-espaciado-3));font:var(--fuente-texto);color:var(--texto);--c-fondo:var(--panel-fondo)}
+.pantalla-campo:hover{--c-marco:var(--texto-suave)}
+.pantalla-campo:focus{--c-marco:var(--foco)}
+.panel .pantalla-campo:focus-visible{outline:none}
+.pantalla-campo::selection{background:var(--boton-primario-fondo);color:var(--boton-primario-texto)}
+/* Teclas del atajo: tecla de píxel con repisa */
+.pantalla-tecla{--f:calc(var(--pixel-ficha-escalon) * var(--p));--b:var(--p);--h:calc(100% - var(--p));display:inline-grid;place-items:center;
+  min-width:var(--medida-tecla-alto);height:calc(var(--medida-tecla-alto) + var(--p));box-sizing:border-box;padding:0 calc(var(--p) + var(--medida-espaciado-2)) var(--p);
+  font:var(--fuente-ficha);color:var(--texto);
+  background:linear-gradient(var(--tarjeta-fondo),var(--tarjeta-fondo)) var(--b) var(--b)/calc(100% - 2 * var(--b)) calc(var(--h) - 2 * var(--b)) no-repeat,
+    linear-gradient(var(--tarjeta-marco),var(--tarjeta-marco)) var(--f) 0/calc(100% - 2 * var(--f)) var(--h) no-repeat,
+    linear-gradient(var(--tarjeta-marco),var(--tarjeta-marco)) 0 var(--f)/100% calc(var(--h) - 2 * var(--f)) no-repeat,
+    linear-gradient(var(--tarjeta-repisa),var(--tarjeta-repisa)) var(--f) var(--p)/calc(100% - 2 * var(--f)) var(--h) no-repeat,
+    linear-gradient(var(--tarjeta-repisa),var(--tarjeta-repisa)) 0 calc(var(--f) + var(--p))/100% calc(var(--h) - 2 * var(--f)) no-repeat}
+.pantalla-atajo-caja{display:flex;align-items:center;gap:var(--medida-espaciado-2)}
+.pantalla-atajo-caja .pantalla-enlace{margin-left:var(--medida-espaciado-2)}
+.pantalla-grabando{display:inline-flex;align-items:center;height:var(--medida-campo-alto);padding:0 calc(var(--b) + var(--medida-espaciado-3));--c-marco:var(--foco);--c-fondo:var(--panel-fondo)}
+.pantalla-hecho{display:inline-flex;align-items:center;gap:var(--medida-espaciado-2);color:var(--texto-suave)}
+.pantalla-falta{color:var(--uso-ambar-texto);font:var(--fuente-ficha)}
+.pantalla-espejo{display:grid;transform:scaleX(-1)}
+.pantalla-volteo{display:grid;transform:scaleY(-1)}
+.pantalla-invisible{visibility:hidden}
+.pantalla-sp{flex:1}
+
+/* ── Vistas dentro del panel: cabecera con volver ── */
+.pantalla-ajustes,.pantalla-primera{display:flex;flex-direction:column}
+.pantalla-vista-cab{display:flex;align-items:center;gap:var(--medida-espaciado-2);min-height:var(--medida-boton-icono);margin-bottom:var(--medida-espaciado-1)}
+.pantalla-vista-titulo{margin:0;font:var(--fuente-nombre)}
+.pantalla-seccion{display:flex;flex-direction:column;gap:var(--medida-tarjeta-hueco)}
+.pantalla-seccion h5{margin:var(--medida-espaciado-4) 0 0;padding:0 calc(var(--p) + var(--medida-espaciado-4));font:var(--fuente-ficha);color:var(--texto-suave)}
+
+/* ── Ajustes: una tarjeta por cuenta y otra para lo general ── */
+.pantalla-cuentas{display:flex;flex-direction:column;gap:var(--medida-tarjeta-hueco)}
+.pantalla-cuenta{position:relative;--r:calc(var(--pixel-tarjeta-repisa) * var(--p));margin-bottom:var(--r)}
+.pantalla-cuenta:not(.pantalla-abierta):has(.pantalla-cuenta-cab:hover){--c-fondo:var(--tarjeta-hover)}
+.pantalla-cuenta:has(>.pantalla-marco>.pantalla-cuenta-cab:focus-visible){--c-marco:var(--foco)}
+.pantalla-repisa{position:absolute;inset:0;transform:translateY(var(--r));
+  background:linear-gradient(var(--tarjeta-repisa),var(--tarjeta-repisa)) calc(2 * var(--s)) 0/calc(100% - 4 * var(--s)) 100% no-repeat,
+    linear-gradient(var(--tarjeta-repisa),var(--tarjeta-repisa)) var(--s) var(--s)/calc(100% - 2 * var(--s)) calc(100% - 2 * var(--s)) no-repeat,
+    linear-gradient(var(--tarjeta-repisa),var(--tarjeta-repisa)) 0 calc(2 * var(--s))/100% calc(100% - 4 * var(--s)) no-repeat}
+.pantalla-marco{position:relative;padding:var(--b)}
+.pantalla-cuenta-cab{display:flex;align-items:center;gap:var(--medida-nombre-hueco);width:100%;height:var(--medida-menu-fila);box-sizing:border-box;padding:0 var(--medida-espaciado-4)}
+.panel .pantalla-cuenta-cab:focus-visible{outline:none}
+.pantalla-app{flex:none;display:grid;place-items:center;width:var(--medida-sesion-marcador)}
+.pantalla-nombre{flex:0 1 auto;min-width:0;font:var(--fuente-nombre);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pantalla-marca{flex:none;display:inline-flex;align-items:center;height:var(--medida-marca-alto);padding:0 var(--medida-espaciado-2);font:var(--fuente-etiqueta);color:var(--texto-suave);--c:var(--boton-hover)}
+.pantalla-sala{flex:none;margin-left:auto;color:var(--texto-suave)}
+.pantalla-chevron{flex:none;display:grid;color:var(--texto-tenue)}
+.pantalla-cuenta-cab:hover .pantalla-chevron{color:var(--texto)}
+.pantalla-cuenta.pantalla-abierta .pantalla-chevron{transform:scaleY(-1)}
+.pantalla-cuenta.pantalla-oculta .pantalla-nombre{color:var(--texto-suave)}
+.pantalla-cuenta-cuerpo{display:flex;flex-direction:column;padding:var(--medida-espaciado-1) var(--medida-espaciado-4) var(--medida-espaciado-3);border-top:calc(var(--pixel-raya) * var(--p)) solid var(--panel-borde)}
+.pantalla-cuenta-cuerpo.pantalla-solo{border-top:0}
+.pantalla-fila{display:flex;align-items:center;justify-content:space-between;gap:var(--medida-ajuste-hueco);min-height:var(--medida-menu-fila)}
+.pantalla-fila.pantalla-alta{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:var(--medida-espaciado-2);padding:var(--medida-espaciado-2) 0 var(--medida-espaciado-3)}
+.pantalla-lab{flex:1 1 auto;min-width:0}
+.pantalla-fila.pantalla-alta .pantalla-lab{flex:none}
+.pantalla-fila+.pantalla-nota{margin:calc(-1 * var(--medida-espaciado-2)) 0 var(--medida-espaciado-3)}
+.pantalla-sola{color:var(--texto-suave)}
+.pantalla-orden{display:flex;align-items:center;gap:var(--medida-espaciado-1)}
+.pantalla-posicion{margin-right:var(--medida-espaciado-3);color:var(--texto-suave);font-variant-numeric:tabular-nums}
+.pantalla-orden .tbtn:disabled{color:var(--texto-desactivado);cursor:default;background:none}
+.pantalla-uso{display:flex;align-items:center;gap:var(--medida-espaciado-4)}
+/* Habitación: miniaturas de las salas de su ocupante, con el marco del diorama */
+.pantalla-salas{display:flex;gap:var(--medida-miniatura-hueco)}
+.pantalla-salita{display:flex;flex-direction:column;align-items:center;gap:var(--medida-espaciado-1);padding:var(--medida-espaciado-1);color:var(--texto-suave)}
+.pantalla-miniatura{--e:calc(var(--pixel-escena-marco) * var(--p));display:block;padding:var(--e);--c-marco:var(--escena-marco);
+  background:linear-gradient(var(--c-marco),var(--c-marco)) var(--e) 0/calc(100% - 2 * var(--e)) 100% no-repeat,
+    linear-gradient(var(--c-marco),var(--c-marco)) 0 var(--e)/100% calc(100% - 2 * var(--e)) no-repeat}
+.pantalla-salita:hover .pantalla-miniatura{--c-marco:var(--texto-tenue)}
+.pantalla-salita[aria-checked="true"]{color:var(--texto)}
+.pantalla-salita[aria-checked="true"] .pantalla-miniatura{--c-marco:var(--boton-primario-fondo)}
+.pantalla-salita-nombre{display:flex;align-items:center;gap:var(--medida-espaciado-1);min-height:var(--medida-salita-nombre-alto)}
+.pantalla-salita[aria-checked="true"] .pantalla-salita-nombre{font:var(--fuente-ficha)}
+.pantalla-version{display:flex;align-items:center;gap:var(--medida-espaciado-4);min-height:var(--medida-menu-fila);margin-top:var(--medida-espaciado-4);padding:0 calc(var(--p) + var(--medida-espaciado-4));color:var(--texto-suave)}
+.pantalla-version-texto{flex:1;min-width:0}
+.pantalla-ajustes>.pantalla-nota{padding:0 calc(var(--p) + var(--medida-espaciado-4))}
+.pantalla-ajustes>.pantalla-fila{padding:0 calc(var(--p) + var(--medida-espaciado-2))}
+
+/* ── Primera ejecución ── */
+.pantalla-primera{min-height:var(--medida-primera-alto)}
+.pantalla-primera .pantalla-vista-cab{padding-left:calc(var(--p) + var(--medida-espaciado-4))}
+.pantalla-paso{flex:1;display:flex;flex-direction:column;gap:var(--medida-espaciado-4);padding:var(--medida-espaciado-2) calc(var(--p) + var(--medida-espaciado-4)) var(--medida-espaciado-6)}
+.pantalla-paso p{margin:0}
+.pantalla-paso-titulo{margin:var(--medida-espaciado-2) 0 0;font:var(--fuente-titulo)}
+.panel .pantalla-paso-titulo:focus-visible{outline:none}
+.pantalla-paso .pantalla-nota{margin-top:auto}
+/* Paso 1: el desplegable de iconos ocultos (marco escalonado, como un flotante), una flecha y la barra con el Clawd */
+.pantalla-ocultos{display:flex;align-items:center;gap:var(--medida-cabecera-hueco)}
+.pantalla-ocultos-caja{display:grid;place-items:center;padding:var(--medida-flotante-relleno)}
+.pantalla-ocultos-flecha{flex:none;color:var(--texto-suave)}
+.pantalla-ocultos .pantalla-barra{flex:1}
+.pantalla-paso .pantalla-ocultos + .pantalla-nota{margin-top:0}
+.pantalla-ocultos-ajustes{align-self:flex-start}
+.pantalla-lista{list-style:none;margin:var(--medida-espaciado-2) 0 0;padding:var(--b);display:flex;flex-direction:column}
+.pantalla-lista li{display:flex;align-items:center;gap:var(--medida-cabecera-hueco);min-height:var(--medida-lista-fila);padding:0 var(--medida-espaciado-4)}
+.pantalla-lista li+li{border-top:calc(var(--pixel-raya) * var(--p)) solid var(--panel-borde)}
+.pantalla-lista .pantalla-lab{font:var(--fuente-nombre)}
+.pantalla-pie{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--medida-espaciado-4);padding:var(--medida-espaciado-4) 0 0;border-top:calc(var(--pixel-raya) * var(--p)) solid var(--panel-borde)}
+.pantalla-pie>:first-child{justify-self:start}
+.pantalla-pie>:last-child{justify-self:end}
+.pantalla-puntos{display:flex;gap:var(--p)}
+.pantalla-puntos i{display:block;width:calc(var(--pixel-punto) * var(--p));height:calc(var(--pixel-punto) * var(--p));background:var(--texto-tenue)}
+.pantalla-puntos i.pantalla-punto-hecho{background:var(--texto-suave)}
+.pantalla-puntos i.pantalla-punto-actual{width:calc(var(--pixel-punto-actual) * var(--p));background:var(--boton-primario-fondo)}
+/* Barra de tareas de muestra (la del sistema, con los colores de tray.barColors) */
+.pantalla-barra{display:flex;align-items:center;justify-content:flex-end;gap:var(--medida-espaciado-1);height:var(--medida-muestra-barra-alto);padding:0 var(--medida-espaciado-2);
+  background:var(--bandeja-barra-claro);color:var(--escritorio-texto);font:var(--fuente-texto)}
+:root[data-theme="dark"] .pantalla-barra{background:var(--bandeja-barra-oscuro)}
+.pantalla-barra>span{flex:none;height:var(--medida-muestra-barra-boton-alto);min-width:var(--medida-muestra-barra-boton-ancho-min);box-sizing:border-box;padding:0 var(--medida-espaciado-2);display:grid;place-items:center;border-radius:var(--medida-muestra-barra-radio)}
+.pantalla-barra>.pantalla-barra-hora{padding:0 var(--medida-espaciado-3)}
+.pantalla-barra-icono.pantalla-resalta{--c-marco:var(--foco);--c-fondo:var(--bandeja-barra-claro);padding:0 calc(var(--b) + var(--medida-espaciado-2));border-radius:0}
+:root[data-theme="dark"] .pantalla-barra-icono.pantalla-resalta{--c-fondo:var(--bandeja-barra-oscuro)}
+
+/* «Cerrar del todo» en la confirmación: secundario y en rojo; el foco y el acento van a «Cancelar» */
+.pantalla-boton.pantalla-peligro{color:var(--uso-rojo-texto)}
+
+/* solo página */
+/* ── Escenas de la página ── */
+.pantalla-escenas{display:flex;flex-wrap:wrap;gap:36px 28px;align-items:flex-start}
+.pantalla-escena{margin:0;display:flex;flex-direction:column;gap:10px;width:min-content}
+.pantalla-escena.pantalla-ancha{width:auto;max-width:100%}
+.pantalla-cap{max-width:560px;font:12px/1.45 var(--pag-fuente);color:var(--pag-suave)}
+.pantalla-cap b{display:block;margin-bottom:2px;font-size:13px;font-weight:600;color:var(--pag-tinta)}
+.pantalla-galeria{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.pantalla-variante{margin:0;display:flex;flex-direction:column;gap:8px}
+.pantalla-variante figcaption{font:12px/1.4 var(--pag-fuente);color:var(--pag-suave)}
+/* fin solo página */

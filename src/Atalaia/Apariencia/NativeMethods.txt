@@ -1,0 +1,9 @@
+// Apariencia. Una función, constante o estructura por línea (ver LEEME.md).
+SystemParametersInfo
+HIGHCONTRASTW
+GetSysColor
+WM_SETTINGCHANGE
+WM_SYSCOLORCHANGE
+WM_THEMECHANGED
+WM_TIMECHANGE
+WINDOW_EX_STYLE

@@ -1,0 +1,14 @@
+/* Dueño: panel.
+ * Vista «escalas»: las cuatro copias del panel (dos por fila a 1440 px), con lo medido encima. Todo es de la página. */
+/* solo página */
+.escalas-fila{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;padding-bottom:12px}
+.escalas-prueba{position:absolute;left:-10000px;top:0;visibility:hidden}
+.escalas-col{flex:none;display:flex;flex-direction:column;gap:10px}
+.escalas-cab{margin:0;color:var(--pag-suave);font-size:13px}
+.escalas-cab b{color:var(--pag-tinta)}
+.escalas-medidas{list-style:none;margin:0;padding:8px 10px;background:var(--pag-hoja);border:1px solid var(--pag-hoja-linea);border-radius:8px;font-size:12px;max-width:392px}
+.escalas-medidas li{display:flex;gap:10px;justify-content:space-between;padding:1px 0}
+.escalas-medidas span{color:var(--pag-suave)}
+.escalas-medidas b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.escalas-medidas.mal{border-color:var(--pag-tinta);border-width:2px}
+/* fin solo página */

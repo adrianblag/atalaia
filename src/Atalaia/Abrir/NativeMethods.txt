@@ -1,0 +1,28 @@
+// Abrir. Una función, interfaz o constante por línea; CsWin32 genera PInvoke.<Función> (ver LEEME.md).
+// Activar Claude Desktop (MSIX) con argumentos.
+IApplicationActivationManager
+ApplicationActivationManager
+// Ceder el primer plano a la app que se abre: sin esto, Windows solo haría parpadear su botón.
+AllowSetForegroundWindow
+ASFW_ANY
+// Traer la ventana de la terminal de una sesión de Claude Code (VentanaDeTerminal): padre de cada proceso y ventanas.
+OpenProcess
+CloseHandle
+GetProcessTimes
+NtQueryInformationProcess
+QueryFullProcessImageName
+EnumWindows
+GetWindowThreadProcessId
+IsWindowVisible
+GetWindow
+GetWindowRect
+DwmGetWindowAttribute
+IsIconic
+ShowWindow
+SetForegroundWindow
+// Cerrar del todo una instancia de Claude Desktop (CerradorDeApps): el mensaje de fin de sesión a su ventana.
+GetClassName
+SendMessageTimeout
+WM_QUERYENDSESSION
+WM_ENDSESSION
+ENDSESSION_CLOSEAPP

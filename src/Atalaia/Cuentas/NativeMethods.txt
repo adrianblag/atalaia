@@ -1,0 +1,5 @@
+// Cuentas. Una función por línea; CsWin32 genera PInvoke.<Función> (ver LEEME.md).
+// Rutas 8.3 («ANAPRE~1») a largas, para comparar perfiles.
+GetLongPathName
+// Si el paquete de Claude Desktop está instalado.
+GetPackagesByPackageFamily

@@ -1,0 +1,515 @@
+{
+  "nombres": [
+    [
+      "normal",
+      "Normal"
+    ],
+    [
+      "limite",
+      "Límite"
+    ],
+    [
+      "cerrado",
+      "Todo cerrado"
+    ]
+  ],
+  "escenarios": {
+    "normal": [
+      {
+        "id": "trabajo1",
+        "nombre": "Claude · Trabajo 1",
+        "plan": "Claude Team",
+        "app": "claude",
+        "sala": "estudio",
+        "abrir": "Abrir Claude Desktop con el perfil Trabajo 1",
+        "estadoApp": "abierta",
+        "sesiones": [
+          {
+            "titulo": "Revisión del artículo",
+            "estado": "trabajando",
+            "hace": 12
+          },
+          {
+            "titulo": "Tabla de resultados",
+            "estado": "terminado",
+            "hace": 1
+          },
+          {
+            "titulo": "Sección de robustez",
+            "estado": "trabajando",
+            "hace": 3
+          }
+        ],
+        "uso": [
+          {
+            "etiqueta": "5 h",
+            "v": 62,
+            "reinicio": {
+              "corto": "1 h 40 min",
+              "exacto": "hoy a las 14:21"
+            }
+          },
+          {
+            "etiqueta": "Semana",
+            "v": 34,
+            "reinicio": {
+              "corto": "jue 07:59",
+              "exacto": "el jueves 10 de diciembre a las 07:59"
+            }
+          }
+        ]
+      },
+      {
+        "id": "trabajo2",
+        "nombre": "Claude · Trabajo 2",
+        "plan": "Claude Team",
+        "app": "claude",
+        "sala": "despacho",
+        "abrir": "Abrir Claude Desktop con el perfil Trabajo 2",
+        "estadoApp": "abierta",
+        "sesiones": [
+          {
+            "titulo": "Botón destacado",
+            "estado": "libre",
+            "hace": 7
+          },
+          {
+            "titulo": "Página de reservas",
+            "estado": "espera",
+            "hace": 2,
+            "pide": "permiso"
+          }
+        ],
+        "uso": [
+          {
+            "etiqueta": "5 h",
+            "v": 18,
+            "reinicio": {
+              "corto": "3 h 05 min",
+              "exacto": "hoy a las 15:46"
+            }
+          },
+          {
+            "etiqueta": "Semana",
+            "v": 9,
+            "reinicio": {
+              "corto": "lun 10:00",
+              "exacto": "el lunes 7 de diciembre a las 10:00"
+            }
+          }
+        ]
+      },
+      {
+        "id": "personal",
+        "nombre": "Claude · Personal",
+        "plan": "Claude Pro",
+        "app": "claude",
+        "sala": "dormitorio",
+        "abrir": "Abrir Claude Desktop con el perfil Personal",
+        "estadoApp": "segundo",
+        "sesiones": [],
+        "uso": [
+          {
+            "etiqueta": "5 h",
+            "v": null,
+            "sinEmpezar": true
+          },
+          {
+            "etiqueta": "Semana",
+            "v": 41,
+            "reinicio": {
+              "corto": "lun 10:00",
+              "exacto": "el lunes 7 de diciembre a las 10:00"
+            }
+          }
+        ]
+      },
+      {
+        "id": "google",
+        "nombre": "Google AI Pro",
+        "plan": "Google AI Pro",
+        "app": "antigravity",
+        "sala": "espacio",
+        "abrir": "Abrir Antigravity",
+        "gemini": true,
+        "estadoApp": "abierta",
+        "sesiones": [
+          {
+            "titulo": "Refactor del lector de datos",
+            "estado": "trabajando",
+            "hace": 5
+          }
+        ],
+        "uso": [
+          {
+            "etiqueta": "Gemini 5 h",
+            "v": 2,
+            "reinicio": {
+              "corto": "3 h 14 min",
+              "exacto": "hoy a las 15:55"
+            }
+          },
+          {
+            "etiqueta": "Gemini semana",
+            "v": 9,
+            "reinicio": {
+              "corto": "mar 09:00",
+              "exacto": "el martes 8 de diciembre a las 09:00"
+            }
+          }
+        ],
+        "notaUso": "Claude y GPT: sin usar"
+      }
+    ],
+    "limite": [
+      {
+        "id": "trabajo1",
+        "nombre": "Claude · Trabajo 1",
+        "plan": "Claude Team",
+        "app": "claude",
+        "sala": "estudio",
+        "abrir": "Abrir Claude Desktop con el perfil Trabajo 1",
+        "estadoApp": "abierta",
+        "limite": {
+          "corto": "14:21",
+          "exacto": "hoy a las 14:21"
+        },
+        "sesiones": [
+          {
+            "titulo": "Revisión del artículo",
+            "estado": "libre",
+            "hace": 4
+          },
+          {
+            "titulo": "Sección de robustez",
+            "estado": "libre",
+            "hace": 4
+          }
+        ],
+        "uso": [
+          {
+            "etiqueta": "5 h",
+            "v": 100,
+            "reinicio": {
+              "corto": "1 h 40 min",
+              "exacto": "hoy a las 14:21"
+            }
+          },
+          {
+            "etiqueta": "Semana",
+            "v": 81,
+            "reinicio": {
+              "corto": "jue 07:59",
+              "exacto": "el jueves 10 de diciembre a las 07:59"
+            }
+          }
+        ]
+      },
+      {
+        "id": "trabajo2",
+        "nombre": "Claude · Trabajo 2",
+        "plan": "Claude Team",
+        "app": "claude",
+        "sala": "despacho",
+        "abrir": "Abrir Claude Desktop con el perfil Trabajo 2",
+        "estadoApp": "abierta",
+        "sesiones": [
+          {
+            "titulo": "Botón destacado",
+            "estado": "trabajando",
+            "hace": 6
+          },
+          {
+            "titulo": "Página de reservas",
+            "estado": "espera",
+            "hace": 1,
+            "pide": "pregunta"
+          }
+        ],
+        "uso": [
+          {
+            "etiqueta": "5 h",
+            "v": 92,
+            "reinicio": {
+              "corto": "3 h 05 min",
+              "exacto": "hoy a las 15:46"
+            }
+          },
+          {
+            "etiqueta": "Semana",
+            "v": 78,
+            "reinicio": {
+              "corto": "lun 10:00",
+              "exacto": "el lunes 7 de diciembre a las 10:00"
+            }
+          }
+        ]
+      },
+      {
+        "id": "personal",
+        "nombre": "Claude · Personal",
+        "plan": "Claude Pro",
+        "app": "claude",
+        "sala": "dormitorio",
+        "abrir": "Abrir Claude Desktop con el perfil Personal",
+        "estadoApp": "segundo",
+        "sesiones": [],
+        "uso": [
+          {
+            "etiqueta": "5 h",
+            "v": 12,
+            "reinicio": {
+              "corto": "4 h 12 min",
+              "exacto": "hoy a las 16:53"
+            }
+          },
+          {
+            "etiqueta": "Semana",
+            "v": 96,
+            "reinicio": {
+              "corto": "lun 10:00",
+              "exacto": "el lunes 7 de diciembre a las 10:00"
+            }
+          }
+        ]
+      },
+      {
+        "id": "google",
+        "nombre": "Google AI Pro",
+        "plan": "Google AI Pro",
+        "app": "antigravity",
+        "sala": "espacio",
+        "abrir": "Abrir Antigravity",
+        "gemini": true,
+        "estadoApp": "abierta",
+        "sesiones": [
+          {
+            "titulo": "Refactor del lector de datos",
+            "estado": "trabajando",
+            "hace": 9
+          }
+        ],
+        "uso": [
+          {
+            "etiqueta": "Gemini 5 h",
+            "v": 76,
+            "reinicio": {
+              "corto": "3 h 14 min",
+              "exacto": "hoy a las 15:55"
+            }
+          },
+          {
+            "etiqueta": "Gemini semana",
+            "v": 40,
+            "reinicio": {
+              "corto": "mar 09:00",
+              "exacto": "el martes 8 de diciembre a las 09:00"
+            }
+          }
+        ],
+        "notaUso": "Claude y GPT: sin usar"
+      }
+    ],
+    "cerrado": [
+      {
+        "id": "trabajo1",
+        "nombre": "Claude · Trabajo 1",
+        "plan": "Claude Team",
+        "app": "claude",
+        "sala": "estudio",
+        "abrir": "Abrir Claude Desktop con el perfil Trabajo 1",
+        "estadoApp": "cerrada",
+        "sesiones": [],
+        "uso": [
+          {
+            "etiqueta": "5 h",
+            "v": 62,
+            "reinicio": {
+              "corto": "1 h 40 min",
+              "exacto": "hoy a las 14:21"
+            }
+          },
+          {
+            "etiqueta": "Semana",
+            "v": 34,
+            "reinicio": {
+              "corto": "jue 07:59",
+              "exacto": "el jueves 10 de diciembre a las 07:59"
+            }
+          }
+        ]
+      },
+      {
+        "id": "trabajo2",
+        "nombre": "Claude · Trabajo 2",
+        "plan": "Claude Team",
+        "app": "claude",
+        "sala": "despacho",
+        "abrir": "Abrir Claude Desktop con el perfil Trabajo 2",
+        "estadoApp": "cerrada",
+        "sesiones": [],
+        "uso": [
+          {
+            "etiqueta": "5 h",
+            "v": 18,
+            "reinicio": {
+              "corto": "3 h 05 min",
+              "exacto": "hoy a las 15:46"
+            }
+          },
+          {
+            "etiqueta": "Semana",
+            "v": 9,
+            "reinicio": {
+              "corto": "lun 10:00",
+              "exacto": "el lunes 7 de diciembre a las 10:00"
+            }
+          }
+        ]
+      },
+      {
+        "id": "personal",
+        "nombre": "Claude · Personal",
+        "plan": "Claude Pro",
+        "app": "claude",
+        "sala": "dormitorio",
+        "abrir": "Abrir Claude Desktop con el perfil Personal",
+        "estadoApp": "cerrada",
+        "sesiones": [],
+        "uso": [
+          {
+            "etiqueta": "5 h",
+            "v": null,
+            "sinEmpezar": true
+          },
+          {
+            "etiqueta": "Semana",
+            "v": 41,
+            "reinicio": {
+              "corto": "lun 10:00",
+              "exacto": "el lunes 7 de diciembre a las 10:00"
+            }
+          }
+        ]
+      },
+      {
+        "id": "google",
+        "nombre": "Google AI Pro",
+        "plan": "Google AI Pro",
+        "app": "antigravity",
+        "sala": "espacio",
+        "abrir": "Abrir Antigravity",
+        "gemini": true,
+        "estadoApp": "cerrada",
+        "sesiones": [],
+        "uso": [
+          {
+            "etiqueta": "Gemini 5 h",
+            "v": 2,
+            "reinicio": {
+              "corto": "3 h 14 min",
+              "exacto": "hoy a las 15:55"
+            }
+          },
+          {
+            "etiqueta": "Gemini semana",
+            "v": 9,
+            "reinicio": {
+              "corto": "mar 09:00",
+              "exacto": "el martes 8 de diciembre a las 09:00"
+            }
+          }
+        ],
+        "notaUso": "Claude y GPT: sin usar"
+      }
+    ],
+    "errores": [
+      {
+        "id": "trabajo1",
+        "nombre": "Claude · Trabajo 1",
+        "plan": "Claude Team",
+        "app": "claude",
+        "sala": "estudio",
+        "abrir": "Abrir Claude Desktop con el perfil Trabajo 1",
+        "estadoApp": "abierta",
+        "sesiones": [
+          {
+            "titulo": "Revisión del artículo",
+            "estado": "trabajando",
+            "hace": 12
+          }
+        ],
+        "uso": [
+          {
+            "etiqueta": "5 h",
+            "v": null
+          },
+          {
+            "etiqueta": "Semana",
+            "v": null
+          }
+        ],
+        "error": {
+          "tipo": "uso",
+          "texto": "Uso no disponible · se reintenta en 1 min",
+          "motivo": "No se ha podido leer el uso: el servicio no responde (error 503). Próximo intento a las 12:42; si sigue fallando, cada vez más espaciado (hasta 10 min)."
+        }
+      },
+      {
+        "id": "trabajo2",
+        "nombre": "Claude · Trabajo 2",
+        "plan": "Claude Team",
+        "app": "claude",
+        "sala": "despacho",
+        "abrir": "Abrir Claude Desktop con el perfil Trabajo 2",
+        "estadoApp": "abierta",
+        "sesiones": [
+          {
+            "titulo": "Botón destacado",
+            "estado": "libre",
+            "hace": 7
+          }
+        ],
+        "uso": [
+          {
+            "etiqueta": "5 h",
+            "v": 18,
+            "reinicio": {
+              "corto": "3 h 05 min",
+              "exacto": "hoy a las 15:46"
+            }
+          },
+          {
+            "etiqueta": "Semana",
+            "v": 9,
+            "reinicio": {
+              "corto": "lun 10:00",
+              "exacto": "el lunes 7 de diciembre a las 10:00"
+            }
+          }
+        ],
+        "error": {
+          "tipo": "viejo",
+          "texto": "Actualizado hace 25 min",
+          "motivo": "Último dato de uso a las 12:16. Próximo intento a las 12:46."
+        }
+      },
+      {
+        "id": "personal",
+        "nombre": "Claude · Personal",
+        "plan": "Claude Pro",
+        "app": "claude",
+        "sala": "dormitorio",
+        "abrir": "Abrir Claude Desktop con el perfil Personal",
+        "estadoApp": "segundo",
+        "sesiones": [],
+        "uso": [],
+        "error": {
+          "tipo": "login",
+          "texto": "Inicia sesión para ver el uso",
+          "motivo": "El widget lee el uso con su propio inicio de sesión de Claude Code, que falta o ha caducado."
+        }
+      }
+    ]
+  }
+}

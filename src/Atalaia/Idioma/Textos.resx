@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Los textos de la app en español. Cada clave tiene la suya en Textos.en.resx; la clase T (generada al compilar) los da por su nombre -->
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Comun_Cancelar" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Comun_Reintentar" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="Comun_AbrirClaude" xml:space="preserve"><value>Abrir Claude</value></data>
+  <data name="Cuota_CausaError" xml:space="preserve"><value>{0} ha contestado con un error</value></data>
+  <data name="Cuota_CausaErrorCon" xml:space="preserve"><value>{0} ha contestado con un error ({1})</value></data>
+  <data name="Cuota_CausaInesperada" xml:space="preserve"><value>error inesperado</value></data>
+  <data name="Cuota_CausaNoArranca" xml:space="preserve"><value>no se ha podido lanzar {0}</value></data>
+  <data name="Cuota_CausaServicio" xml:space="preserve"><value>el servicio de uso no responde</value></data>
+  <data name="Cuota_CausaSinRed" xml:space="preserve"><value>no se llega al servicio: mira tu conexión, o el proxy si estás en una empresa</value></data>
+  <data name="Cuota_CausaSinRespuesta" xml:space="preserve"><value>{0} no ha contestado en {1} s</value></data>
+  <data name="Cuota_CausaSinUso" xml:space="preserve"><value>la respuesta de {0} no trae el uso</value></data>
+  <data name="Cuota_Desactualizado" xml:space="preserve"><value>Uso sin actualizar</value></data>
+  <data name="Cuota_EntrasteConOtra" xml:space="preserve"><value>Has entrado con otra cuenta</value></data>
+  <data name="Cuota_EntrasteConOtraMotivo" xml:space="preserve"><value>El permiso tiene que ser de la cuenta que usas en esta ventana de Claude. Vuelve a intentarlo y, en el navegador, cambia de cuenta.</value></data>
+  <data name="Cuota_FalloMotivo" xml:space="preserve"><value>No se ha podido leer el uso: {0}</value></data>
+  <data name="Cuota_InicioEnAntigravity" xml:space="preserve"><value>Eso se hace en Antigravity.</value></data>
+  <data name="Cuota_InicioFallido" xml:space="preserve"><value>No se ha podido dar el permiso</value></data>
+  <data name="Cuota_InicioNoArranca" xml:space="preserve"><value>No se ha podido abrir Claude Code</value></data>
+  <data name="Cuota_InicioSinCuenta" xml:space="preserve"><value>Esa cuenta ya no está</value></data>
+  <data name="Cuota_InicioSinPrograma" xml:space="preserve"><value>Falta Claude Code. Abre Claude y espera unos minutos a que lo descargue.</value></data>
+  <data name="Cuota_InicioSinRespuesta" xml:space="preserve"><value>No has entrado en el navegador en {0} minutos</value></data>
+  <data name="Cuota_NoDisponible" xml:space="preserve"><value>Uso no disponible</value></data>
+  <data name="Cuota_OtraCuenta" xml:space="preserve"><value>El permiso es de otra cuenta</value></data>
+  <data name="Cuota_OtraCuentaMotivo" xml:space="preserve"><value>El permiso para leer el uso se dio con otra cuenta, no con la de esta ventana de Claude. Dalo otra vez y, en el navegador, entra con la buena.</value></data>
+  <data name="Cuota_Caducado" xml:space="preserve"><value>El permiso ha caducado: se renueva cada mes</value></data>
+  <data name="Cuota_CaducadoMotivo" xml:space="preserve"><value>Para renovarlo, entra otra vez en el navegador.</value></data>
+  <data name="Cuota_PlanSinUso" xml:space="preserve"><value>Tu plan no da datos de uso</value></data>
+  <data name="Cuota_PlanSinUsoMotivo" xml:space="preserve"><value>El servicio no da límites de uso para el plan de esta cuenta. No hay nada que arreglar: las sesiones se ven igual.</value></data>
+  <data name="Cuota_SinPrograma" xml:space="preserve"><value>Falta Claude Code</value></data>
+  <data name="Cuota_SinProgramaMotivo" xml:space="preserve"><value>El uso se lee con Claude Code, que Claude descarga solo. Abre Claude y espera unos minutos.</value></data>
+  <data name="Cuota_SinProgramaGoogle" xml:space="preserve"><value>Falta una herramienta de Antigravity</value></data>
+  <data name="Cuota_SinProgramaGoogleMotivo" xml:space="preserve"><value>El uso se lee con la herramienta de terminal de Antigravity, que no está en este equipo. Se descarga de la web de Antigravity.</value></data>
+  <data name="Cuota_SinSesion" xml:space="preserve"><value>Falta tu permiso para leer el uso</value></data>
+  <data name="Cuota_SinSesionMotivo" xml:space="preserve"><value>Entra una vez en el navegador con esta cuenta. Solo se usa para leer cuánto uso te queda.</value></data>
+  <data name="Cuota_SinSesionGoogle" xml:space="preserve"><value>Antigravity no tiene sesión</value></data>
+  <data name="Cuota_SinSesionGoogleMotivo" xml:space="preserve"><value>El uso de esta cuenta se lee con la herramienta de terminal de Antigravity, que no ha iniciado sesión. Ábrela desde Antigravity y entra con tu cuenta.</value></data>
+  <data name="Cuota_5hDe" xml:space="preserve"><value>{0} 5 h</value></data>
+  <data name="Cuota_SemanaDe" xml:space="preserve"><value>{0} semana</value></data>
+  <data name="Cuota_SinUsar" xml:space="preserve"><value>{0}: sin usar</value></data>
+  <data name="Cuota_ClaudeYGpt" xml:space="preserve"><value>Claude y GPT</value></data>
+  <data name="Cuota_Otros" xml:space="preserve"><value>Otros</value></data>
+  <data name="Cuenta_Lista" xml:space="preserve"><value>Todo listo</value></data>
+  <data name="Cuenta_Leyendo" xml:space="preserve"><value>Leyendo el uso…</value></data>
+  <data name="Cuenta_NoInstalada" xml:space="preserve"><value>No está en este equipo</value></data>
+  <data name="Cuenta_SinEstrenar" xml:space="preserve"><value>Aún no lo has abierto</value></data>
+  <data name="Cuenta_SinEstrenarMotivo" xml:space="preserve"><value>Claude está instalado, pero aún no lo has abierto. Ábrelo y entra con tu cuenta.</value></data>
+  <data name="Cuenta_SinEntrar" xml:space="preserve"><value>Entra con tu cuenta en Claude</value></data>
+  <data name="Cuenta_SinEntrarMotivo" xml:space="preserve"><value>En esta ventana de Claude no ha entrado ninguna cuenta. Entra y vuelve aquí.</value></data>
+  <data name="Cuenta_Esperando" xml:space="preserve"><value>Esperando a que entres en el navegador…</value></data>
+  <data name="Cuenta_EsperandoMotivo" xml:space="preserve"><value>Entra en la página que se ha abierto. Puedes cerrar esta ventana: Atalaia sigue esperando.</value></data>
+  <data name="Cuenta_SinConexion" xml:space="preserve"><value>Uso no disponible: sin conexión</value></data>
+  <data name="Cuenta_SinUso" xml:space="preserve"><value>Uso no disponible: {0}</value></data>
+  <data name="Cuenta_DarPermiso" xml:space="preserve"><value>Dar permiso</value></data>
+  <data name="Cuenta_Renovar" xml:space="preserve"><value>Renovar</value></data>
+  <data name="Cuenta_Descargar" xml:space="preserve"><value>Descargar</value></data>
+  <data name="Cuenta_BotonDe" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Equipo_Buscando" xml:space="preserve"><value>Buscando tus cuentas…</value></data>
+  <data name="Equipo_BuscandoTexto" xml:space="preserve"><value>Es solo un momento.</value></data>
+  <data name="Equipo_Nada" xml:space="preserve"><value>No encuentro Claude ni Antigravity</value></data>
+  <data name="Equipo_NadaTexto" xml:space="preserve"><value>Atalaia enseña las cuentas de esas dos apps. Instala la que uses y ábrela: aparecerá aquí sola.</value></data>
+  <data name="Equipo_SoloGemini" xml:space="preserve"><value>Gemini sí está, pero no dice qué hace ni cuánto uso te queda. Atalaia enseña las cuentas de Claude y Antigravity.</value></data>
+  <data name="Equipo_ClaudeAntiguo" xml:space="preserve"><value>Tu Claude es de una versión antigua</value></data>
+  <data name="Equipo_ClaudeAntiguoTexto" xml:space="preserve"><value>Atalaia necesita la versión actual. Descárgala e instálala: tu cuenta y tus chats siguen igual.</value></data>
+  <data name="Equipo_Ocultas" xml:space="preserve"><value>Tienes ocultas todas las cuentas</value></data>
+  <data name="Equipo_OcultasTexto" xml:space="preserve"><value>Vuelve a mostrar alguna en Ajustes.</value></data>
+  <data name="Equipo_AbrirAjustes" xml:space="preserve"><value>Abrir Ajustes</value></data>
+  <data name="Equipo_DescargarClaude" xml:space="preserve"><value>Descargar Claude</value></data>
+  <data name="Equipo_DescargarAntigravity" xml:space="preserve"><value>Descargar Antigravity</value></data>
+  <data name="Equipo_VolverABuscar" xml:space="preserve"><value>Volver a buscar</value></data>
+  <data name="Equipo_SigueSinNada" xml:space="preserve"><value>Todavía no hay nada nuevo.</value></data>
+  <data name="Permiso_Titulo" xml:space="preserve"><value>Permiso para leer el uso</value></data>
+  <data name="Permiso_Antes" xml:space="preserve"><value>Antes falta un paso</value></data>
+  <data name="Permiso_SeAbrira" xml:space="preserve"><value>Se abrirá el navegador.</value></data>
+  <data name="Permiso_EntraCon" xml:space="preserve"><value>Entra con {0}.</value></data>
+  <data name="Permiso_EntraConLaDeSiempre" xml:space="preserve"><value>Entra con la misma cuenta que usas en esta ventana de Claude.</value></data>
+  <data name="Permiso_SoloPara" xml:space="preserve"><value>Solo se usa para leer cuánto uso te queda.</value></data>
+  <data name="Permiso_AbrirNavegador" xml:space="preserve"><value>Abrir el navegador</value></data>
+  <data name="Permiso_PuedesCerrar" xml:space="preserve"><value>Puedes cerrar el panel: Atalaia sigue esperando.</value></data>
+  <data name="Permiso_NoSeHaAbierto" xml:space="preserve"><value>¿No se ha abierto?</value></data>
+  <data name="Permiso_CopiarEnlace" xml:space="preserve"><value>Copiar el enlace</value></data>
+  <data name="Permiso_Copiado" xml:space="preserve"><value>Enlace copiado: pégalo en el navegador.</value></data>
+  <data name="Permiso_EnlaceAunNo" xml:space="preserve"><value>El enlace aún no está listo. Prueba en unos segundos.</value></data>
+  <data name="Permiso_NoSeCopia" xml:space="preserve"><value>No se ha podido copiar. Prueba otra vez.</value></data>
+  <data name="Permiso_Codigo" xml:space="preserve"><value>¿La página te da un código?</value></data>
+  <data name="Permiso_CodigoNombre" xml:space="preserve"><value>Código de la página</value></data>
+  <data name="Permiso_CodigoEjemplo" xml:space="preserve"><value>Pégalo aquí</value></data>
+  <data name="Permiso_Enviar" xml:space="preserve"><value>Enviar</value></data>
+  <data name="Permiso_CodigoEnviado" xml:space="preserve"><value>Código enviado. Un momento…</value></data>
+  <data name="Permiso_CodigoNoVale" xml:space="preserve"><value>Eso no parece el código. Cópialo entero de la página.</value></data>
+  <data name="Nueva_Titulo" xml:space="preserve"><value>Añadir otra cuenta de Claude</value></data>
+  <data name="Nueva_Nombre" xml:space="preserve"><value>Nombre</value></data>
+  <data name="Nueva_Ejemplo" xml:space="preserve"><value>Trabajo</value></data>
+  <data name="Nueva_Texto" xml:space="preserve"><value>Se abrirá otra ventana de Claude, separada de la que ya usas, para que entres con la otra cuenta.</value></data>
+  <data name="Nueva_Consejo" xml:space="preserve"><value>Un consejo: si al volver del navegador se abre la cuenta de siempre, entra con el correo y el código.</value></data>
+  <data name="Nueva_Crear" xml:space="preserve"><value>Crear y abrir Claude</value></data>
+  <data name="Nueva_FaltaElNombre" xml:space="preserve"><value>Ponle un nombre, para distinguirla.</value></data>
+  <data name="Nueva_Abriendo" xml:space="preserve"><value>Abriendo Claude…</value></data>
+  <data name="Nueva_NoSeAbre" xml:space="preserve"><value>La cuenta está creada, pero Claude no se ha abierto ({0}).</value></data>
+  <data name="Fallo_NoSeAbre" xml:space="preserve"><value>No se ha podido abrir {0}</value></data>
+  <data name="Fallo_Terminal" xml:space="preserve"><value>la terminal</value></data>
+  <data name="Fallo_Navegador" xml:space="preserve"><value>el navegador</value></data>
+  <data name="Fallo_Configuracion" xml:space="preserve"><value>la Configuración de Windows</value></data>
+  <data name="Fallo_AlgoVaMal" xml:space="preserve"><value>Algo va mal</value></data>
+  <data name="Fallo_Cerrar" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="Pasos_Titulo" xml:space="preserve"><value>Primeros pasos</value></data>
+  <data name="Pasos_Saltar" xml:space="preserve"><value>Saltar</value></data>
+  <data name="Pasos_SaltarNombre" xml:space="preserve"><value>Saltar los primeros pasos</value></data>
+  <data name="Pasos_Atras" xml:space="preserve"><value>Atrás</value></data>
+  <data name="Pasos_Siguiente" xml:space="preserve"><value>Siguiente</value></data>
+  <data name="Pasos_Listo" xml:space="preserve"><value>Listo</value></data>
+  <data name="Pasos_PasoDe" xml:space="preserve"><value>Paso {0} de {1}</value></data>
+  <data name="Pasos_Icono" xml:space="preserve"><value>Atalaia está junto al reloj</value></data>
+  <data name="Pasos_IconoTexto" xml:space="preserve"><value>Un clic en su icono abre este panel; con el botón derecho sale su menú.</value></data>
+  <data name="Pasos_IconoOAtajo" xml:space="preserve"><value>También con el atajo</value></data>
+  <data name="Pasos_AtajoOcupado" xml:space="preserve"><value>Lo usa otra app</value></data>
+  <data name="Pasos_ElegirOtro" xml:space="preserve"><value>Elegir otro</value></data>
+  <data name="Pasos_ElegirOtroNombre" xml:space="preserve"><value>Elegir otro atajo para abrir el panel</value></data>
+  <data name="Pasos_EnLaFlecha" xml:space="preserve"><value>¿No lo ves? Está en la flecha ^: arrástralo junto al reloj.</value></data>
+  <data name="Pasos_DejarALaVista" xml:space="preserve"><value>Dejarlo a la vista</value></data>
+  <data name="Pasos_AjustesDeLaBarra" xml:space="preserve"><value>Ajustes de la barra</value></data>
+  <data name="Pasos_NoSeDeja" xml:space="preserve"><value>Windows no ha dejado ponerlo. Arrástralo tú desde la flecha ^.</value></data>
+  <data name="Pasos_Cuentas" xml:space="preserve"><value>Tus cuentas</value></data>
+  <data name="Pasos_CuentasTexto" xml:space="preserve"><value>Ponles el nombre que quieras. Para ver cuánto uso les queda, Atalaia necesita tu permiso en cada una.</value></data>
+  <data name="Pasos_NombreDe" xml:space="preserve"><value>Nombre de {0}</value></data>
+  <data name="Pasos_OtraCuenta" xml:space="preserve"><value>¿Usas más de una cuenta de Claude?</value></data>
+  <data name="Pasos_AnadirOtra" xml:space="preserve"><value>Añadir otra</value></data>
+  <data name="Pasos_Arranque" xml:space="preserve"><value>Siempre de guardia</value></data>
+  <data name="Pasos_ArranqueTexto" xml:space="preserve"><value>Atalaia puede arrancar con Windows y quedarse junto al reloj. En Ajustes eliges qué cuentas abre también.</value></data>
+  <data name="Pasos_Segundo" xml:space="preserve"><value>Claude, en segundo plano</value></data>
+  <data name="Pasos_SegundoTexto" xml:space="preserve"><value>Al cerrar su ventana, Claude puede seguir junto al reloj: así sus sesiones no se cortan y las sigues viendo aquí.</value></data>
+  <data name="Pasos_SegundoDe" xml:space="preserve"><value>Seguir en segundo plano al cerrar {0}</value></data>
+  <data name="Pasos_SeGuardaAlCerrarlas" xml:space="preserve"><value>Se guarda cuando cierres cada una.</value></data>
+  <data name="Pasos_Iconos" xml:space="preserve"><value>Menos iconos junto al reloj</value></data>
+  <data name="Pasos_IconosTexto" xml:space="preserve"><value>Claude, Antigravity y Gemini tienen su propio icono. Atalaia puede llevarlos a la flecha ^: aquí ya los tienes todos.</value></data>
+  <data name="Pasos_OcultarIconos" xml:space="preserve"><value>Ocultar sus iconos</value></data>
+  <data name="Informe_ParaClaude" xml:space="preserve"><value>Algo va mal en Atalaia. Lee CLAUDE.md, en la carpeta {0}, y sigue sus pasos: intenta arreglarlo conmigo y, si no puedes, escribe el informe.</value></data>
+  <data name="Informe_Titulo" xml:space="preserve"><value>Algo va mal en Atalaia</value></data>
+  <data name="Informe_Nota" xml:space="preserve"><value>Sin nombres, correos ni carpetas: donde había uno pone algo como &lt;cuenta 1&gt;.</value></data>
+  <data name="Informe_QueHaPasado" xml:space="preserve"><value>Qué ha pasado</value></data>
+  <data name="Informe_SinExplicacion" xml:space="preserve"><value>Sin explicación.</value></data>
+  <data name="Informe_UltimoCierre" xml:space="preserve"><value>Último cierre por un fallo</value></data>
+  <data name="Informe_EsteEquipo" xml:space="preserve"><value>Este equipo</value></data>
+  <data name="Informe_Cuentas" xml:space="preserve"><value>Cuentas</value></data>
+  <data name="Informe_SinCuentas" xml:space="preserve"><value>Ninguna que se sepa.</value></data>
+  <data name="Informe_UltimosErrores" xml:space="preserve"><value>Últimos avisos del registro</value></data>
+  <data name="Informe_SinErrores" xml:space="preserve"><value>Ninguno.</value></data>
+  <data name="Informe_Resumen" xml:space="preserve"><value>Resumen</value></data>
+  <data name="Informe_CausaProbable" xml:space="preserve"><value>Causa probable</value></data>
+  <data name="Informe_NoSeSabe" xml:space="preserve"><value>no se sabe</value></data>
+  <data name="Informe_Si" xml:space="preserve"><value>sí</value></data>
+  <data name="Informe_No" xml:space="preserve"><value>no</value></data>
+  <data name="Informe_Instalada" xml:space="preserve"><value>instalada</value></data>
+  <data name="Informe_SinInstalar" xml:space="preserve"><value>sin instalar</value></data>
+  <data name="Informe_FilaEnMarcha" xml:space="preserve"><value>En marcha: {0} min · memoria: {1} MB</value></data>
+  <data name="Informe_FilaIdioma" xml:space="preserve"><value>Idioma de Atalaia: {0} · de Windows: {1} · formato regional: {2}</value></data>
+  <data name="Informe_FilaPantallas" xml:space="preserve"><value>Pantallas: {0}</value></data>
+  <data name="Informe_Pantalla" xml:space="preserve"><value>{0}×{1} al {2} %</value></data>
+  <data name="Informe_FilaEntorno" xml:space="preserve"><value>Escritorio remoto: {0} · como administrador: {1} · proxy: {2}</value></data>
+  <data name="Informe_FilaAspecto" xml:space="preserve"><value>Contraste alto: {0} · animaciones de Windows: {1} · tamaño del texto: {2} %</value></data>
+  <data name="Informe_NoEsta" xml:space="preserve"><value>no está</value></data>
+  <data name="Informe_DeLaAppDeClaude" xml:space="preserve"><value>de la app de Claude</value></data>
+  <data name="Informe_InstaladoAparte" xml:space="preserve"><value>instalado aparte</value></data>
+  <data name="Informe_ClaudeAntiguo" xml:space="preserve"><value>versión antigua, que Atalaia no admite</value></data>
+  <data name="Informe_Cuenta" xml:space="preserve"><value>Cuenta {0}: {1}, {2}; {3}</value></data>
+  <data name="Informe_AppAbierta" xml:space="preserve"><value>abierta</value></data>
+  <data name="Informe_AppEnSegundoPlano" xml:space="preserve"><value>en segundo plano</value></data>
+  <data name="Informe_AppCerrada" xml:space="preserve"><value>cerrada</value></data>
+  <data name="Informe_UsoSinLeer" xml:space="preserve"><value>uso sin leer todavía</value></data>
+  <data name="Informe_UsoBien" xml:space="preserve"><value>uso al día</value></data>
+  <data name="Informe_UsoViejo" xml:space="preserve"><value>uso sin actualizar</value></data>
+  <data name="Informe_UsoNoDisponible" xml:space="preserve"><value>uso no disponible</value></data>
+  <data name="Informe_UsoSinSesion" xml:space="preserve"><value>falta entrar para ver el uso</value></data>
+  <data name="Informe_Asunto" xml:space="preserve"><value>Atalaia {0}: {1}</value></data>
+  <data name="Informe_AsuntoSinMas" xml:space="preserve"><value>Algo va mal en Atalaia {0}</value></data>
+  <data name="Informe_PegaElZip" xml:space="preserve"><value>[ Pulsa aquí Ctrl+V para adjuntar el informe, que ya está copiado, y borra esta línea ]</value></data>
+  <data name="Envio_Copiado" xml:space="preserve"><value>El informe está copiado: en el correo, pulsa Ctrl+V para adjuntarlo y Enviar.</value></data>
+  <data name="Envio_SinCopiar" xml:space="preserve"><value>El correo está abierto, pero otra app tiene ocupado el portapapeles. Adjunta tú {0}, que está en la carpeta del informe.</value></data>
+  <data name="Envio_SinZip" xml:space="preserve"><value>No se ha podido hacer el archivo del informe, pero el correo ya lleva lo principal: pulsa Enviar.</value></data>
+  <data name="Envio_EnGitHub" xml:space="preserve"><value>El resumen ya está escrito en GitHub: repásalo y publícalo tú.</value></data>
+  <data name="Envio_SinCorreo" xml:space="preserve"><value>Windows no tiene programa de correo. Elige otra vía.</value></data>
+  <data name="Envio_NoSeAbre" xml:space="preserve"><value>No se ha podido abrir. Elige otra vía o escribe a {0}.</value></data>
+  <data name="Via_Correo" xml:space="preserve"><value>App de correo</value></data>
+  <data name="Via_OutlookDeEmpresa" xml:space="preserve"><value>Outlook de empresa</value></data>
+  <data name="Via_GitHub" xml:space="preserve"><value>Incidencia en GitHub</value></data>
+  <data name="Cuadro_NoPuede" xml:space="preserve"><value>Atalaia no puede seguir abierta</value></data>
+  <data name="Cuadro_Texto" xml:space="preserve"><value>Un fallo no la deja funcionar. Puedes enviar un informe a quien la hace: va sin tu nombre, correos ni carpetas, y lo envías tú desde tu correo.</value></data>
+  <data name="Cuadro_Enviar" xml:space="preserve"><value>Enviar el informe</value></data>
+  <data name="Cuadro_EnviaElInforme" xml:space="preserve"><value>Envía el informe</value></data>
+  <data name="Cuadro_Cerrar" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="Mal_QueHaPasado" xml:space="preserve"><value>¿Qué ha pasado?</value></data>
+  <data name="Mal_Ejemplo" xml:space="preserve"><value>Si quieres, cuéntalo. Por ejemplo: pulso Abrir Claude y no pasa nada.</value></data>
+  <data name="Mal_QueLoMireClaude" xml:space="preserve"><value>Que lo mire Claude</value></data>
+  <data name="Mal_ClaudeTexto" xml:space="preserve"><value>Abre tu Claude con los registros, sin tus datos. Intenta arreglarlo contigo y, si no puede, escribe el informe.</value></data>
+  <data name="Mal_Cuenta" xml:space="preserve"><value>Cuenta de Claude: {0}</value></data>
+  <data name="Mal_Preparar" xml:space="preserve"><value>Preparar el informe</value></data>
+  <data name="Mal_PrepararTexto" xml:space="preserve"><value>Sin Claude: un resumen de este equipo y de los últimos fallos.</value></data>
+  <data name="Mal_Preparando" xml:space="preserve"><value>Preparando…</value></data>
+  <data name="Mal_Privacidad" xml:space="preserve"><value>Sin tu nombre, correos, carpetas ni títulos. Lo ves entero antes de enviarlo.</value></data>
+  <data name="Mal_NoSePrepara" xml:space="preserve"><value>No se ha podido preparar el informe. Inténtalo otra vez.</value></data>
+  <data name="Mal_SinCarpeta" xml:space="preserve"><value>No se ha podido escribir la carpeta que leería Claude. Puedes enviar tú el informe.</value></data>
+  <data name="Mal_AhoraEnClaude" xml:space="preserve"><value>Ahora, en Claude</value></data>
+  <data name="Mal_PulsaIntro" xml:space="preserve"><value>En Claude, pulsa Intro para empezar. Cuando escriba el informe, aparecerá aquí.</value></data>
+  <data name="Mal_AbrirOtraVez" xml:space="preserve"><value>Abrir Claude otra vez</value></data>
+  <data name="Mal_EnviarSinEsperar" xml:space="preserve"><value>Enviar sin esperar</value></data>
+  <data name="Mal_YaArreglado" xml:space="preserve"><value>¿Ya está arreglado?</value></data>
+  <data name="Mal_SiCerrar" xml:space="preserve"><value>Sí, cerrar</value></data>
+  <data name="Mal_ElInforme" xml:space="preserve"><value>El informe</value></data>
+  <data name="Mal_ElInformeDeClaude" xml:space="preserve"><value>El informe de Claude</value></data>
+  <data name="Mal_VanTambien" xml:space="preserve"><value>Con él van el registro y los datos de este equipo, igual de limpios. Están en su carpeta.</value></data>
+  <data name="Mal_EnviarCon" xml:space="preserve"><value>Enviar con</value></data>
+  <data name="Mal_Copiar" xml:space="preserve"><value>Copiar</value></data>
+  <data name="Mal_TextoCopiado" xml:space="preserve"><value>Copiado. Pégalo en un correo a {0}.</value></data>
+  <data name="Mal_NoSeCopia" xml:space="preserve"><value>Otra app tiene ocupado el portapapeles. Inténtalo otra vez.</value></data>
+  <data name="Mal_CopiarOtraVez" xml:space="preserve"><value>Copiar otra vez</value></data>
+  <data name="Mal_AbrirLaCarpeta" xml:space="preserve"><value>Abrir la carpeta</value></data>
+  <data name="Mal_NoSeAbreLaCarpeta" xml:space="preserve"><value>No se ha podido abrir la carpeta.</value></data>
+  <data name="Mal_HaCambiado" xml:space="preserve"><value>Claude ha cambiado el informe. Míralo y elige otra vez con qué enviarlo.</value></data>
+  <data name="Mal_Listo" xml:space="preserve"><value>Listo</value></data>
+  <data name="Mal_EmpezarDeNuevo" xml:space="preserve"><value>Empezar de nuevo</value></data>
+  <data name="Mal_EsPublica" xml:space="preserve"><value>La incidencia es pública</value></data>
+  <data name="Mal_EsPublicaTexto" xml:space="preserve"><value>La puede leer cualquiera, con tu usuario de GitHub. Lleva un resumen sin tus datos: repásalo antes de publicarla.</value></data>
+  <data name="Mal_SeguirEnGitHub" xml:space="preserve"><value>Seguir en GitHub</value></data>
+  <data name="Reabierta_Texto" xml:space="preserve"><value>Atalaia se cerró por un fallo y se ha vuelto a abrir</value></data>
+  <data name="Reabierta_Contarlo" xml:space="preserve"><value>Contarlo</value></data>
+  <data name="Reabierta_Descartar" xml:space="preserve"><value>Descartar</value></data>
+  <data name="Comun_AbrirAntigravity" xml:space="preserve"><value>Abrir Antigravity</value></data>
+  <data name="Fecha_HoyALas" xml:space="preserve"><value>hoy a las {0}</value></data>
+  <data name="Fecha_MananaALas" xml:space="preserve"><value>mañana a las {0}</value></data>
+  <data name="Fecha_ElDiaALas" xml:space="preserve"><value>el {0} {1} de {2} a las {3}</value></data>
+  <data name="Fecha_ALas" xml:space="preserve"><value>a las {0}</value></data>
+  <data name="Fecha_DiaYHora" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Fecha_DiaCorto" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Fecha_DiaLargo" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Fecha_Ayer" xml:space="preserve"><value>Ayer</value></data>
+  <data name="Fecha_AyerCorto" xml:space="preserve"><value>ayer</value></data>
+  <data name="Fecha_AyerHora" xml:space="preserve"><value>ayer {0}</value></data>
+  <data name="Fecha_Hoy" xml:space="preserve"><value>hoy</value></data>
+  <data name="Tiempo_Ahora" xml:space="preserve"><value>ahora</value></data>
+  <data name="Tiempo_Min" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Tiempo_HorasMin" xml:space="preserve"><value>{0} h {1:00} min</value></data>
+  <data name="Tiempo_HaceMin" xml:space="preserve"><value>{0}&#160;min</value></data>
+  <data name="Tiempo_HaceHorasMin" xml:space="preserve"><value>{0}&#160;h {1:00}&#160;min</value></data>
+  <data name="Sala_Estudio" xml:space="preserve"><value>Estudio</value></data>
+  <data name="Sala_Despacho" xml:space="preserve"><value>Despacho</value></data>
+  <data name="Sala_Dormitorio" xml:space="preserve"><value>Dormitorio</value></data>
+  <data name="Sala_Espacio" xml:space="preserve"><value>Espacio</value></data>
+  <data name="Resumen_Cerrado" xml:space="preserve"><value>{0} cerrado</value></data>
+  <data name="Resumen_SegundoPlano" xml:space="preserve"><value>En segundo plano, sin sesiones</value></data>
+  <data name="Resumen_SinSesiones" xml:space="preserve"><value>Sin sesiones</value></data>
+  <data name="Resumen_EnElLimiteHastaLas" xml:space="preserve"><value>en el límite hasta las {0}</value></data>
+  <data name="Resumen_EnElLimiteHastaEl" xml:space="preserve"><value>en el límite hasta el {0}</value></data>
+  <data name="Resumen_EsperaUna" xml:space="preserve"><value>{0} sesión te espera</value></data>
+  <data name="Resumen_EsperaVarias" xml:space="preserve"><value>{0} sesiones te esperan</value></data>
+  <data name="Resumen_Trabajando" xml:space="preserve"><value>{0} trabajando</value></data>
+  <data name="Resumen_TerminadaUna" xml:space="preserve"><value>{0} terminada</value></data>
+  <data name="Resumen_TerminadaVarias" xml:space="preserve"><value>{0} terminadas</value></data>
+  <data name="Resumen_LibreUna" xml:space="preserve"><value>{0} libre</value></data>
+  <data name="Resumen_LibreVarias" xml:space="preserve"><value>{0} libres</value></data>
+  <data name="Uso_ErrorDesconocido" xml:space="preserve"><value>error desconocido</value></data>
+  <data name="Uso_MotivoNoLeido" xml:space="preserve"><value>No se ha podido leer el uso: {0}. Próximo intento {1}; si sigue fallando, cada vez más espaciado (hasta 10 min).</value></data>
+  <data name="Uso_Actualizado" xml:space="preserve"><value>Actualizado hace {0}</value></data>
+  <data name="Uso_ActualizadoAhora" xml:space="preserve"><value>Actualizado ahora mismo</value></data>
+  <data name="Uso_ViejoSinConexion" xml:space="preserve"><value>{0} · sin conexión</value></data>
+  <data name="Uso_MotivoViejo" xml:space="preserve"><value>Último dato de uso {0} ({1}). Próximo intento {2}.</value></data>
+  <data name="Uso_SinEmpezar" xml:space="preserve"><value>sin empezar</value></data>
+  <data name="Uso_SinDatos" xml:space="preserve"><value>sin datos</value></data>
+  <data name="Uso_SeReinicia" xml:space="preserve"><value>se reinicia {0}</value></data>
+  <data name="Uso_EmpiezaConElPrimerMensaje" xml:space="preserve"><value>la ventana empieza con el primer mensaje</value></data>
+  <data name="Uso_Cifra" xml:space="preserve"><value>{0}&#160;%</value></data>
+  <data name="Uso_Valor" xml:space="preserve"><value>{0} %</value></data>
+  <data name="Uso_ValorAlto" xml:space="preserve"><value>{0} %, alto</value></data>
+  <data name="Uso_ValorCritico" xml:space="preserve"><value>{0} %, crítico</value></data>
+  <data name="Uso_Usado" xml:space="preserve"><value>{0} % usado</value></data>
+  <data name="Uso_UsadoAlto" xml:space="preserve"><value>{0} % usado, alto</value></data>
+  <data name="Uso_UsadoCritico" xml:space="preserve"><value>{0} % usado, crítico</value></data>
+  <data name="Uso_5h" xml:space="preserve"><value>5 h</value></data>
+  <data name="Uso_Semana" xml:space="preserve"><value>Semana</value></data>
+  <data name="Uso_SemanaCorta" xml:space="preserve"><value>Sem.</value></data>
+  <data name="Tarjeta_SesionTrabajandoUna" xml:space="preserve"><value>{0} sesión trabajando</value></data>
+  <data name="Tarjeta_SesionTrabajandoVarias" xml:space="preserve"><value>{0} sesiones trabajando</value></data>
+  <data name="Tarjeta_AgTrabajandoUna" xml:space="preserve"><value>{0} sesión trabajando en Antigravity</value></data>
+  <data name="Tarjeta_AgTrabajandoVarias" xml:space="preserve"><value>{0} sesiones trabajando en Antigravity</value></data>
+  <data name="Tarjeta_SesionTerminadaUna" xml:space="preserve"><value>{0} sesión terminada</value></data>
+  <data name="Tarjeta_SesionTerminadaVarias" xml:space="preserve"><value>{0} sesiones terminadas</value></data>
+  <data name="Tarjeta_AppCerrada" xml:space="preserve"><value>{0} cerrado</value></data>
+  <data name="Tarjeta_SegundoPlano" xml:space="preserve"><value>En segundo plano · sin sesiones</value></data>
+  <data name="Tarjeta_SinSesiones" xml:space="preserve"><value>Sin sesiones</value></data>
+  <data name="Tarjeta_TeEspera" xml:space="preserve"><value>Te espera</value></data>
+  <data name="Tarjeta_LimiteHastaLas" xml:space="preserve"><value>Límite hasta las {0}</value></data>
+  <data name="Tarjeta_LimiteHastaEl" xml:space="preserve"><value>Límite hasta el {0}</value></data>
+  <data name="Tarjeta_EnElLimite" xml:space="preserve"><value>En el límite: se puede volver a usar {0}</value></data>
+  <data name="Tarjeta_EnTerminalSinCuenta" xml:space="preserve"><value>Claude Code en una terminal, sin cuenta conocida</value></data>
+  <data name="Tarjeta_TrabajandoDesde" xml:space="preserve"><value>trabajando desde hace {0}</value></data>
+  <data name="Tarjeta_TrabajandoAhora" xml:space="preserve"><value>acaba de empezar</value></data>
+  <data name="Tarjeta_TePregunta" xml:space="preserve"><value>te pregunta</value></data>
+  <data name="Tarjeta_PidePermiso" xml:space="preserve"><value>pide permiso</value></data>
+  <data name="Tarjeta_Libre" xml:space="preserve"><value>libre</value></data>
+  <data name="Tarjeta_Termino" xml:space="preserve"><value>terminó</value></data>
+  <data name="Tarjeta_TerminoHace" xml:space="preserve"><value>terminó hace {0}</value></data>
+  <data name="Tarjeta_TerminoAhora" xml:space="preserve"><value>acaba de terminar</value></data>
+  <data name="Tarjeta_SinEstado" xml:space="preserve"><value>sin estado</value></data>
+  <data name="Tarjeta_VersionSinEstado" xml:space="preserve"><value>{0} (esta versión de Claude Code no dice su estado)</value></data>
+  <data name="Tarjeta_TraerTerminal" xml:space="preserve"><value>Traer su terminal</value></data>
+  <data name="Tarjeta_AbrirSesionEn" xml:space="preserve"><value>Abrir esta sesión en {0}</value></data>
+  <data name="Tarjeta_AbrirSesion" xml:space="preserve"><value>Abrir esta sesión</value></data>
+  <data name="Tarjeta_AbrirGemini" xml:space="preserve"><value>Abrir Gemini</value></data>
+  <data name="Tarjeta_MasAcciones" xml:space="preserve"><value>Más acciones</value></data>
+  <data name="Tarjeta_MasAccionesDe" xml:space="preserve"><value>Más acciones de {0}</value></data>
+  <data name="Tarjeta_SesionesSinInstalar" xml:space="preserve"><value>Sesiones sin instalar</value></data>
+  <data name="Tarjeta_Instalar" xml:space="preserve"><value>Instalar…</value></data>
+  <data name="Tarjeta_InstalarNombre" xml:space="preserve"><value>Instalar el aviso que enseña las sesiones de Antigravity</value></data>
+  <data name="Tarjeta_InstalarAyuda" xml:space="preserve"><value>Ver en Ajustes cómo enseñar aquí las sesiones de Antigravity</value></data>
+  <data name="Menu_AbrirPanel" xml:space="preserve"><value>&amp;Abrir panel</value></data>
+  <data name="Menu_AbrirVentana" xml:space="preserve"><value>Abrir &amp;ventana grande</value></data>
+  <data name="Menu_Ajustes" xml:space="preserve"><value>A&amp;justes</value></data>
+  <data name="Menu_Salir" xml:space="preserve"><value>&amp;Salir</value></data>
+  <data name="Menu_AlgoVaMal" xml:space="preserve"><value>A&amp;lgo va mal…</value></data>
+  <data name="Menu_Abrir" xml:space="preserve"><value>&amp;Abrir</value></data>
+  <data name="Menu_AbrirAntigravity" xml:space="preserve"><value>&amp;Abrir Antigravity</value></data>
+  <data name="Menu_AbrirGemini" xml:space="preserve"><value>Abrir &amp;Gemini</value></data>
+  <data name="Menu_SegundoPlano" xml:space="preserve"><value>Abrir en &amp;segundo plano</value></data>
+  <data name="Menu_YaLoEsta" xml:space="preserve"><value>ya lo está</value></data>
+  <data name="Menu_YaAbierta" xml:space="preserve"><value>ya abierta</value></data>
+  <data name="Menu_CerrarDelTodo" xml:space="preserve"><value>&amp;Cerrar del todo</value></data>
+  <data name="Menu_YaCerrada" xml:space="preserve"><value>ya cerrada</value></data>
+  <data name="Menu_IniciarUso" xml:space="preserve"><value>Dar &amp;permiso para leer el uso…</value></data>
+  <data name="Menu_Falta" xml:space="preserve"><value>falta</value></data>
+  <data name="Menu_Caducado" xml:space="preserve"><value>caducado</value></data>
+  <data name="Menu_AjustesDeCuenta" xml:space="preserve"><value>A&amp;justes de la cuenta</value></data>
+  <data name="Menu_EnTerminal" xml:space="preserve"><value>En Terminal</value></data>
+  <data name="Menu_Actualizar" xml:space="preserve"><value>Ac&amp;tualizar a la {0}</value></data>
+  <data name="Menu_Mas" xml:space="preserve"><value>&amp;Más</value></data>
+  <data name="Cierre_Titulo" xml:space="preserve"><value>¿Cerrar {0} del todo?</value></data>
+  <data name="Cierre_Nombre" xml:space="preserve"><value>Cerrar {0} del todo</value></data>
+  <data name="Cierre_UnaSesion" xml:space="preserve"><value>Se interrumpirá esta sesión:</value></data>
+  <data name="Cierre_VariasSesiones" xml:space="preserve"><value>Se interrumpirán estas {0} sesiones:</value></data>
+  <data name="Cierre_Trabajando" xml:space="preserve"><value>trabajando</value></data>
+  <data name="Cierre_Boton" xml:space="preserve"><value>Cerrar del todo</value></data>
+  <data name="Panel_IrALaEspera" xml:space="preserve"><value>Ir a la sesión que te espera</value></data>
+  <data name="Panel_IrAlLimite" xml:space="preserve"><value>Ir a la cuenta en el límite</value></data>
+  <data name="Panel_Ajustes" xml:space="preserve"><value>Ajustes</value></data>
+  <data name="Panel_ExpandirAyuda" xml:space="preserve"><value>Expandir: abrir la ventana grande</value></data>
+  <data name="Panel_Expandir" xml:space="preserve"><value>Expandir</value></data>
+  <data name="Panel_HayMas" xml:space="preserve"><value>Hay más abajo</value></data>
+  <data name="Panel_Menu" xml:space="preserve"><value>Menú de Atalaia</value></data>
+  <data name="Panel_AccionesDe" xml:space="preserve"><value>Acciones de {0}</value></data>
+  <data name="Panel_TeEsperaUna" xml:space="preserve"><value>{0}&#160;te espera</value></data>
+  <data name="Panel_TeEsperaVarias" xml:space="preserve"><value>{0}&#160;te esperan</value></data>
+  <data name="Panel_EnElLimite" xml:space="preserve"><value>{0}&#160;en el límite</value></data>
+  <data name="Ajustes_Titulo" xml:space="preserve"><value>Ajustes</value></data>
+  <data name="Ajustes_AnadirCuenta" xml:space="preserve"><value>Añadir cuenta de Claude…</value></data>
+  <data name="Ajustes_Siempre" xml:space="preserve"><value>Siempre</value></data>
+  <data name="Ajustes_ComoWindows" xml:space="preserve"><value>Como Windows</value></data>
+  <data name="Ajustes_Nunca" xml:space="preserve"><value>Nunca</value></data>
+  <data name="Ajustes_ArranqueApagado" xml:space="preserve"><value>Está apagado en Windows, en las aplicaciones de inicio. Enciéndelo allí.</value></data>
+  <data name="Ajustes_AbrirArranque" xml:space="preserve"><value>Abrir las aplicaciones de inicio</value></data>
+  <data name="Ajustes_Buscar" xml:space="preserve"><value>Buscar</value></data>
+  <data name="Ajustes_Actualizar" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="Ajustes_ElPanel" xml:space="preserve"><value>El panel</value></data>
+  <data name="Ajustes_LosDos" xml:space="preserve"><value>Los dos</value></data>
+  <data name="Ajustes_LaVentana" xml:space="preserve"><value>La ventana</value></data>
+  <data name="Ajustes_NotaIconos" xml:space="preserve"><value>Claude, Antigravity y Gemini pasan a la flecha ^, junto al reloj.</value></data>
+  <data name="Ajustes_PrimerosPasos" xml:space="preserve"><value>Ver los primeros pasos</value></data>
+  <data name="Ajustes_Volver" xml:space="preserve"><value>Volver</value></data>
+  <data name="Ajustes_VolverALasCuentas" xml:space="preserve"><value>Volver a las cuentas</value></data>
+  <data name="Ajustes_Animaciones" xml:space="preserve"><value>Animaciones</value></data>
+  <data name="Ajustes_Arrancar" xml:space="preserve"><value>Arrancar con Windows</value></data>
+  <data name="Ajustes_Atajo" xml:space="preserve"><value>Atajo</value></data>
+  <data name="Ajustes_AtajoVentana" xml:space="preserve"><value>Atajo propio de la ventana</value></data>
+  <data name="Ajustes_QueAbreElAtajo" xml:space="preserve"><value>Qué abre el atajo</value></data>
+  <data name="Ajustes_QueAbre" xml:space="preserve"><value>Qué abre</value></data>
+  <data name="Ajustes_Temporada" xml:space="preserve"><value>Aldea de temporada</value></data>
+  <data name="Ajustes_MarcarTerminado" xml:space="preserve"><value>Marcar en el icono lo que termine</value></data>
+  <data name="Ajustes_NotaTerminado" xml:space="preserve"><value>Cuando una sesión acaba, el icono lo marca hasta que abres el panel.</value></data>
+  <data name="Ajustes_OcultarIconos" xml:space="preserve"><value>Ocultar los iconos de Claude y Google</value></data>
+  <data name="Ajustes_NotaTemporada" xml:space="preserve"><value>Nieve, luces de Navidad, flores u hojas secas, según la fecha.</value></data>
+  <data name="Ajustes_VentanaGrande" xml:space="preserve"><value>Ventana grande</value></data>
+  <data name="Ajustes_BuscarVersion" xml:space="preserve"><value>Buscar una versión nueva</value></data>
+  <data name="Ajustes_Cuentas" xml:space="preserve"><value>Cuentas</value></data>
+  <data name="Ajustes_General" xml:space="preserve"><value>General</value></data>
+  <data name="Ajustes_AbrirAtalaia" xml:space="preserve"><value>Abrir Atalaia</value></data>
+  <data name="Ajustes_SeMoveran" xml:space="preserve"><value>Windows tiene las animaciones activadas: se moverán.</value></data>
+  <data name="Ajustes_NoSeMovera" xml:space="preserve"><value>En este PC, Windows tiene las animaciones desactivadas: no se moverá nada.</value></data>
+  <data name="Ajustes_SinMovimiento" xml:space="preserve"><value>Sin movimiento, el estado se entiende igual.</value></data>
+  <data name="Ajustes_NotaQueAbrePanel" xml:space="preserve"><value>La ventana grande se abre con «Expandir», con dos clics en el icono o con su atajo.</value></data>
+  <data name="Ajustes_NotaQueAbreLosDos" xml:space="preserve"><value>Una vez, el panel; dos seguidas, la ventana grande.</value></data>
+  <data name="Ajustes_NotaQueAbreVentana" xml:space="preserve"><value>El panel sale con un clic en el icono de la barra de tareas.</value></data>
+  <data name="Ajustes_Version" xml:space="preserve"><value>Atalaia {0}</value></data>
+  <data name="Ajustes_AlgoVaMal" xml:space="preserve"><value>¿Algo va mal?</value></data>
+  <data name="Ajustes_ContarUnProblema" xml:space="preserve"><value>Contar un problema</value></data>
+  <data name="Ajustes_Idioma" xml:space="preserve"><value>Idioma</value></data>
+  <data name="Ajustes_NotaIdioma" xml:space="preserve"><value>Al cambiarlo, Atalaia se cierra y se vuelve a abrir.</value></data>
+  <data name="Ajustes_Espanol" xml:space="preserve"><value>Español</value></data>
+  <data name="Ajustes_Ingles" xml:space="preserve"><value>English</value></data>
+  <data name="Ajustes_VersionBuscando" xml:space="preserve"><value>Atalaia {0} · buscando…</value></data>
+  <data name="Ajustes_VersionAlDia" xml:space="preserve"><value>Atalaia {0} · al día</value></data>
+  <data name="Ajustes_VersionNueva" xml:space="preserve"><value>Atalaia {0} · hay una nueva, la {1}</value></data>
+  <data name="Ajustes_VersionDescargando" xml:space="preserve"><value>Atalaia {0} · descargando la {1}, {2}&#160;%</value></data>
+  <data name="Ajustes_VersionNoBuscada" xml:space="preserve"><value>Atalaia {0} · no se ha podido buscar</value></data>
+  <data name="Ajustes_VersionNoActualizada" xml:space="preserve"><value>Atalaia {0} · no se ha podido actualizar</value></data>
+  <data name="Ajustes_ActualizarA" xml:space="preserve"><value>Actualizar a la {0}</value></data>
+  <data name="Ajustes_NotaDescargando" xml:space="preserve"><value>Al acabar, Atalaia se cierra y se vuelve a abrir. Tus apps y sesiones siguen abiertas.</value></data>
+  <data name="Ajustes_AtajoDeLaVentana" xml:space="preserve"><value>Ese atajo ya es el de la ventana. Elige otro.</value></data>
+  <data name="Ajustes_AtajoDelOtro" xml:space="preserve"><value>Ese atajo ya lo usa el otro. Elige otro.</value></data>
+  <data name="Ajustes_FalloInstalar" xml:space="preserve"><value>No se ha podido instalar el aviso de sesiones ({0}).</value></data>
+  <data name="Ajustes_FalloQuitar" xml:space="preserve"><value>No se ha podido quitar el aviso de sesiones ({0}).</value></data>
+  <data name="Ajustes_Ninguno" xml:space="preserve"><value>Ninguno</value></data>
+  <data name="Ajustes_NingunoDicho" xml:space="preserve"><value>ninguno</value></data>
+  <data name="Ajustes_PulsaLaCombinacion" xml:space="preserve"><value>Pulsa la combinación nueva…</value></data>
+  <data name="Ajustes_Cambiar" xml:space="preserve"><value>Cambiar</value></data>
+  <data name="Ajustes_Elegir" xml:space="preserve"><value>Elegir</value></data>
+  <data name="Ajustes_Quitar" xml:space="preserve"><value>Quitar</value></data>
+  <data name="Ajustes_Cancelar" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Ajustes_AtajoOcupado" xml:space="preserve"><value>Otra app ya usa {0}. Ciérrala o elige otro.</value></data>
+  <data name="Ajustes_CambiarDe" xml:space="preserve"><value>Cambiar: {0}</value></data>
+  <data name="Ajustes_ElegirDe" xml:space="preserve"><value>Elegir: {0}</value></data>
+  <data name="Ajustes_QuitarDe" xml:space="preserve"><value>Quitar: {0}</value></data>
+  <data name="Ajustes_Oculta" xml:space="preserve"><value>oculta</value></data>
+  <data name="Ajustes_SinInstalar" xml:space="preserve"><value>Sin instalar</value></data>
+  <data name="Ajustes_AltFlechas" xml:space="preserve"><value>Alt+Flecha arriba, Alt+Flecha abajo</value></data>
+  <data name="Ajustes_Nombre" xml:space="preserve"><value>Nombre</value></data>
+  <data name="Ajustes_Mostrar" xml:space="preserve"><value>Mostrar en el panel</value></data>
+  <data name="Ajustes_Subir" xml:space="preserve"><value>Subir</value></data>
+  <data name="Ajustes_Bajar" xml:space="preserve"><value>Bajar</value></data>
+  <data name="Ajustes_Orden" xml:space="preserve"><value>Orden</value></data>
+  <data name="Ajustes_CerrarSesion" xml:space="preserve"><value>Retirar</value></data>
+  <data name="Ajustes_SesionDeUso" xml:space="preserve"><value>Leer el uso</value></data>
+  <data name="Ajustes_Instalar" xml:space="preserve"><value>Instalar</value></data>
+  <data name="Ajustes_Instalado" xml:space="preserve"><value>Instalado</value></data>
+  <data name="Ajustes_Sesiones" xml:space="preserve"><value>Sesiones</value></data>
+  <data name="Ajustes_SeguirEnSegundoPlano" xml:space="preserve"><value>Seguir en segundo plano al cerrar</value></data>
+  <data name="Ajustes_AbrirConWindows" xml:space="preserve"><value>Abrir con Windows</value></data>
+  <data name="Ajustes_AbrirConWindowsOculta" xml:space="preserve"><value>Abrir con Windows, en segundo plano</value></data>
+  <data name="Ajustes_OcultaEnElPanel" xml:space="preserve"><value>{0}, {1}, oculta en el panel</value></data>
+  <data name="Ajustes_Posicion" xml:space="preserve"><value>{0} de {1}</value></data>
+  <data name="Ajustes_OrdenDe" xml:space="preserve"><value>Orden, {0} de {1}</value></data>
+  <data name="Ajustes_SubirCuenta" xml:space="preserve"><value>Subir {0}</value></data>
+  <data name="Ajustes_BajarCuenta" xml:space="preserve"><value>Bajar {0}</value></data>
+  <data name="Ajustes_SeGuardaAlCerrar" xml:space="preserve"><value>Se guarda cuando cierres {0}.</value></data>
+  <data name="Ajustes_NotaComplementoPuesto" xml:space="preserve"><value>Avisa a Atalaia de cuándo trabaja cada conversación, en la app y en la terminal. Está en ~/.gemini/config/plugins/atalaia; «Quitar» lo borra.</value></data>
+  <data name="Ajustes_NotaComplementoFalta" xml:space="preserve"><value>Para ver aquí las conversaciones de Antigravity, Atalaia instala un aviso en ~/.gemini/config/plugins/atalaia que le dice cuándo trabaja cada una. Se quita desde aquí.</value></data>
+  <data name="Ajustes_InstalarComplemento" xml:space="preserve"><value>Instalar el aviso de sesiones de Antigravity</value></data>
+  <data name="Ajustes_QuitarComplemento" xml:space="preserve"><value>Quitar el aviso de sesiones de Antigravity</value></data>
+  <data name="Ajustes_UsoIniciada" xml:space="preserve"><value>Con tu permiso</value></data>
+  <data name="Ajustes_UsoConAgy" xml:space="preserve"><value>Con tu sesión de Antigravity</value></data>
+  <data name="Ajustes_CerrarUsoDe" xml:space="preserve"><value>Retirar el permiso para leer el uso de {0}</value></data>
+  <data name="Ajustes_ArranqueBloqueado" xml:space="preserve"><value>Este equipo no deja que Atalaia arranque con Windows. Si lo lleva tu empresa, pídeselo a ellos.</value></data>
+  <data name="Tecla_Mayus" xml:space="preserve"><value>Mayús</value></data>
+  <data name="Tecla_Retroceso" xml:space="preserve"><value>Retroceso</value></data>
+  <data name="Tecla_Intro" xml:space="preserve"><value>Intro</value></data>
+  <data name="Tecla_Pausa" xml:space="preserve"><value>Pausa</value></data>
+  <data name="Tecla_Espacio" xml:space="preserve"><value>Espacio</value></data>
+  <data name="Tecla_RePag" xml:space="preserve"><value>RePág</value></data>
+  <data name="Tecla_AvPag" xml:space="preserve"><value>AvPág</value></data>
+  <data name="Tecla_Fin" xml:space="preserve"><value>Fin</value></data>
+  <data name="Tecla_Inicio" xml:space="preserve"><value>Inicio</value></data>
+  <data name="Tecla_ImpPnt" xml:space="preserve"><value>ImpPnt</value></data>
+  <data name="Tecla_Supr" xml:space="preserve"><value>Supr</value></data>
+  <data name="Icono_TeEspera" xml:space="preserve"><value>Te espera: {0}</value></data>
+  <data name="Icono_EnElLimite" xml:space="preserve"><value>En el límite: {0}</value></data>
+  <data name="Icono_Trabajando" xml:space="preserve"><value>Trabajando: {0}</value></data>
+  <data name="Icono_Terminado" xml:space="preserve"><value>Terminado: {0}</value></data>
+  <data name="Icono_SinActividad" xml:space="preserve"><value>{0} · sin actividad</value></data>
+  <data name="Icono_DosCuentas" xml:space="preserve"><value>{0} y {1}</value></data>
+  <data name="Icono_MasCuentas" xml:space="preserve"><value>{0}, {1} y {2} más</value></data>
+  <data name="Barra_VolverAlPanel" xml:space="preserve"><value>Volver al panel</value></data>
+  <data name="Barra_VolverAlPanelAyuda" xml:space="preserve"><value>Cierra esta ventana y abre el panel pequeño</value></data>
+  <data name="Barra_Ajustes" xml:space="preserve"><value>Ajustes</value></data>
+  <data name="Barra_Minimizar" xml:space="preserve"><value>Minimizar</value></data>
+  <data name="Barra_Maximizar" xml:space="preserve"><value>Maximizar</value></data>
+  <data name="Barra_Restaurar" xml:space="preserve"><value>Restaurar</value></data>
+  <data name="Barra_Cerrar" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="Barra_Nombre" xml:space="preserve"><value>Barra de título</value></data>
+  <data name="Barra_AgenteTrabajandoUno" xml:space="preserve"><value>{0} agente trabajando</value></data>
+  <data name="Barra_AgenteTrabajandoVarios" xml:space="preserve"><value>{0} agentes trabajando</value></data>
+  <data name="Barra_NadieTrabajando" xml:space="preserve"><value>Nadie trabajando</value></data>
+  <data name="Barra_TeEsperaUno" xml:space="preserve"><value>{0} te espera</value></data>
+  <data name="Barra_TeEsperaVarios" xml:space="preserve"><value>{0} te esperan</value></data>
+  <data name="Aldea_Nombre" xml:space="preserve"><value>La aldea</value></data>
+  <data name="Aldea_TeEsperan" xml:space="preserve"><value>{0} te esperan</value></data>
+  <data name="Aldea_TeEspera" xml:space="preserve"><value>Te espera</value></data>
+  <data name="Aldea_LimiteCorto" xml:space="preserve"><value>Límite {0}</value></data>
+  <data name="Aldea_Trabajando" xml:space="preserve"><value>Trabajando</value></data>
+  <data name="Aldea_TrabajandoVarias" xml:space="preserve"><value>{0} trabajando</value></data>
+  <data name="Aldea_Libre" xml:space="preserve"><value>Libre</value></data>
+  <data name="Aldea_SegundoPlano" xml:space="preserve"><value>En segundo plano</value></data>
+  <data name="Aldea_Abierta" xml:space="preserve"><value>Abierta</value></data>
+  <data name="Aldea_Cerrada" xml:space="preserve"><value>Cerrada</value></data>
+  <data name="Aldea_DichoEsperanVarias" xml:space="preserve"><value>{0} sesiones te esperan</value></data>
+  <data name="Aldea_DichoTeEspera" xml:space="preserve"><value>te espera</value></data>
+  <data name="Aldea_DichoLibre" xml:space="preserve"><value>libre</value></data>
+  <data name="Aldea_DichoSegundoPlano" xml:space="preserve"><value>en segundo plano</value></data>
+  <data name="Aldea_DichoAbierta" xml:space="preserve"><value>abierta, sin sesiones</value></data>
+  <data name="Aldea_DichoCerrada" xml:space="preserve"><value>cerrada</value></data>
+  <data name="Aldea_DesdeLas" xml:space="preserve"><value>desde las {0}</value></data>
+  <data name="Aldea_DesdeEl" xml:space="preserve"><value>desde el {0}</value></data>
+  <data name="Aldea_EnTerminal" xml:space="preserve"><value>En una terminal</value></data>
+  <data name="Aldea_EnAntigravity" xml:space="preserve"><value>En Antigravity</value></data>
+  <data name="Aldea_EnClaude" xml:space="preserve"><value>En Claude</value></data>
+  <data name="Aldea_Durmiendo" xml:space="preserve"><value>Sin sesiones: está durmiendo</value></data>
+  <data name="Aldea_SinSesiones" xml:space="preserve"><value>Sin sesiones</value></data>
+  <data name="Aldea_UnaSesionMas" xml:space="preserve"><value>y {0} sesión más</value></data>
+  <data name="Aldea_SesionesMas" xml:space="preserve"><value>y {0} sesiones más</value></data>
+  <data name="Aldea_Ultimas24h" xml:space="preserve"><value>Últimas 24 h</value></data>
+  <data name="Aldea_Abriendo" xml:space="preserve"><value>Abriendo {0} con {1}…</value></data>
+  <data name="Aldea_LetreroTeEspera" xml:space="preserve"><value>{0} te espera</value></data>
+  <data name="Aldea_LetreroTermino" xml:space="preserve"><value>{0} ha terminado</value></data>
+  <data name="Aldea_GuardaSinNovedad" xml:space="preserve"><value>De guardia: sin novedad</value></data>
+  <data name="Aldea_GuardaTeEspera" xml:space="preserve"><value>{0} te espera. Abrir la cuenta</value></data>
+  <data name="Aldea_GuardaTermino" xml:space="preserve"><value>{0} ha terminado una sesión. Abrir la cuenta</value></data>
+  <data name="Aldea_SinNovedad" xml:space="preserve"><value>Sin novedad</value></data>
+  <data name="Aldea_Letrero" xml:space="preserve"><value>Letrero de la torre: {0}</value></data>
+  <data name="Aldea_Abrir" xml:space="preserve"><value>Abrir {0}</value></data>
+  <data name="Aldea_MasCasas" xml:space="preserve"><value>Más casas abajo</value></data>
+  <data name="Aldea_VolverALaTorre" xml:space="preserve"><value>Volver a la torre</value></data>
+  <data name="Aldea_FichaAbierta" xml:space="preserve"><value>Ficha abierta</value></data>
+  <data name="Aldea_CasaAyuda" xml:space="preserve"><value>Ver su ficha. Con dos clics se abre la app</value></data>
+  <data name="Tablon_Nombre" xml:space="preserve"><value>Tablón</value></data>
+  <data name="Tablon_NadieTitulo" xml:space="preserve"><value>Aún no vive nadie</value></data>
+  <data name="Tablon_Nadie" xml:space="preserve"><value>Cada cuenta de Claude o de Antigravity tiene aquí su casa. En cuanto haya una, aparecerá en la aldea.</value></data>
+  <data name="Tablon_TePregunta" xml:space="preserve"><value>«{0}» te pregunta</value></data>
+  <data name="Tablon_PidePermiso" xml:space="preserve"><value>«{0}» pide permiso</value></data>
+  <data name="Tablon_Tope" xml:space="preserve"><value>Llegó al tope. Sigue {0}</value></data>
+  <data name="Tablon_Tope5h" xml:space="preserve"><value>Llegó al tope de 5&#160;h. Sigue {0}</value></data>
+  <data name="Tablon_TopeSemana" xml:space="preserve"><value>Llegó al tope de la semana. Sigue {0}</value></data>
+  <data name="Tablon_AvisoNombre" xml:space="preserve"><value>{0}, {1}. {2}. Ver su ficha</value></data>
+  <data name="Tablon_EnTerminal" xml:space="preserve"><value>En una terminal</value></data>
+  <data name="Tablon_Bitacora" xml:space="preserve"><value>Bitácora</value></data>
+  <data name="Tablon_BitacoraDeTodas" xml:space="preserve"><value>Bitácora de todas las cuentas</value></data>
+  <data name="Tablon_BitacoraVaciaAldea" xml:space="preserve"><value>Aquí irá quedando lo que pase en la aldea.</value></data>
+  <data name="Tablon_BitacoraVacia" xml:space="preserve"><value>Todavía no hay nada: aquí irá quedando lo que hagan tus sesiones.</value></data>
+  <data name="Tablon_Ventana24h" xml:space="preserve"><value>Ventana de 5 h, últimas 24 h</value></data>
+  <data name="Tablon_Semana14" xml:space="preserve"><value>Semana, últimos 14 días</value></data>
+  <data name="Tablon_GraficaNombre" xml:space="preserve"><value>{0}, {1}: {2}. Ver su ficha</value></data>
+  <data name="Tablon_Ventana24hDicha" xml:space="preserve"><value>ventana de 5 h, últimas 24 h</value></data>
+  <data name="Tablon_Semana14Dicha" xml:space="preserve"><value>semana, últimos 14 días</value></data>
+  <data name="Tablon_VolverTodas" xml:space="preserve"><value>Bitácora de todas</value></data>
+  <data name="Tablon_VolverTodasNombre" xml:space="preserve"><value>Volver a la bitácora de todas las cuentas</value></data>
+  <data name="Tablon_SesionUna" xml:space="preserve"><value>{0} sesión</value></data>
+  <data name="Tablon_SesionVarias" xml:space="preserve"><value>{0} sesiones</value></data>
+  <data name="Tablon_Sesiones" xml:space="preserve"><value>Sesiones</value></data>
+  <data name="Tablon_AppCerrada" xml:space="preserve"><value>La app está cerrada. No hay sesiones.</value></data>
+  <data name="Tablon_AppSegundoPlano" xml:space="preserve"><value>La app sigue en segundo plano, sin sesiones abiertas.</value></data>
+  <data name="Tablon_AppSinSesiones" xml:space="preserve"><value>La app está abierta, sin sesiones.</value></data>
+  <data name="Tablon_AbrirConEstaCuenta" xml:space="preserve"><value>Abrir {0} con esta cuenta</value></data>
+  <data name="Tablon_Uso" xml:space="preserve"><value>Uso</value></data>
+  <data name="Tablon_Uso24h" xml:space="preserve"><value>Uso de la ventana de 5 h en las últimas 24 h, {0}</value></data>
+  <data name="Tablon_UsoSemanal" xml:space="preserve"><value>Uso semanal en los últimos 14 días, {0}</value></data>
+  <data name="Tablon_LoUltimo" xml:space="preserve"><value>Lo último aquí</value></data>
+  <data name="Tablon_LoUltimoDe" xml:space="preserve"><value>Lo último de {0}</value></data>
+  <data name="Bitacora_Cita" xml:space="preserve"><value>«{0}»</value></data>
+  <data name="Bitacora_UnaSesion" xml:space="preserve"><value>una sesión</value></data>
+  <data name="Bitacora_Empezo" xml:space="preserve"><value>empezó {0}</value></data>
+  <data name="Bitacora_TePregunta" xml:space="preserve"><value>te pregunta en {0}</value></data>
+  <data name="Bitacora_PidePermiso" xml:space="preserve"><value>pide permiso en {0}</value></data>
+  <data name="Bitacora_Respondiste" xml:space="preserve"><value>respondiste en {0}</value></data>
+  <data name="Bitacora_Termino" xml:space="preserve"><value>terminó {0}</value></data>
+  <data name="Bitacora_QuedoLibre" xml:space="preserve"><value>{0} quedó libre</value></data>
+  <data name="Bitacora_UnaQuedoLibre" xml:space="preserve"><value>Una sesión quedó libre</value></data>
+  <data name="Bitacora_Limite" xml:space="preserve"><value>llegó al límite</value></data>
+  <data name="Bitacora_Limite5h" xml:space="preserve"><value>llegó al límite de 5&#160;h</value></data>
+  <data name="Bitacora_LimiteSemana" xml:space="preserve"><value>llegó al límite de la semana</value></data>
+  <data name="Bitacora_SigueALas" xml:space="preserve"><value>{0}: sigue a las {1}</value></data>
+  <data name="Bitacora_SigueEl" xml:space="preserve"><value>{0}: sigue el {1}</value></data>
+  <data name="Bitacora_Uso5h" xml:space="preserve"><value>pasó del {0}&#160;% en la ventana de 5 h</value></data>
+  <data name="Bitacora_UsoSemana" xml:space="preserve"><value>pasó del {0}&#160;% en la semana</value></data>
+  <data name="Bitacora_Reinicio5h" xml:space="preserve"><value>reinició su ventana de 5 h</value></data>
+  <data name="Bitacora_ReinicioSemana" xml:space="preserve"><value>reinició su semana</value></data>
+  <data name="Bitacora_SegundoPlano" xml:space="preserve"><value>pasó a segundo plano</value></data>
+  <data name="Bitacora_Cerrada" xml:space="preserve"><value>se cerró</value></data>
+  <data name="Demo_Revision" xml:space="preserve"><value>Revisión del artículo</value></data>
+  <data name="Demo_TablaResultados" xml:space="preserve"><value>Tabla de resultados</value></data>
+  <data name="Demo_Robustez" xml:space="preserve"><value>Sección de robustez</value></data>
+  <data name="Demo_BotonDestacado" xml:space="preserve"><value>Botón destacado</value></data>
+  <data name="Demo_Reservas" xml:space="preserve"><value>Página de reservas</value></data>
+  <data name="Demo_Refactor" xml:space="preserve"><value>Refactor del lector de datos</value></data>
+  <data name="Demo_Limpieza" xml:space="preserve"><value>Limpieza de datos</value></data>
+  <data name="Demo_Graficas" xml:space="preserve"><value>Gráficas del póster</value></data>
+  <data name="Demo_Calibrado" xml:space="preserve"><value>Script de calibrado</value></data>
+  <data name="Demo_Inventario" xml:space="preserve"><value>Inventario de muestras</value></data>
+  <data name="Demo_Practicas" xml:space="preserve"><value>Prácticas de la semana 12</value></data>
+  <data name="Demo_Sensores" xml:space="preserve"><value>Panel de sensores</value></data>
+  <data name="Demo_Carga" xml:space="preserve"><value>Pruebas de carga</value></data>
+  <data name="Demo_Mudanza" xml:space="preserve"><value>Lista de la mudanza</value></data>
+  <data name="Demo_Video" xml:space="preserve"><value>Resumen del vídeo</value></data>
+  <data name="Demo_Trabajo1" xml:space="preserve"><value>Claude · Trabajo 1</value></data>
+  <data name="Demo_Trabajo2" xml:space="preserve"><value>Claude · Trabajo 2</value></data>
+  <data name="Demo_Laboratorio" xml:space="preserve"><value>Claude · Laboratorio</value></data>
+  <data name="Demo_Docencia" xml:space="preserve"><value>Claude · Docencia</value></data>
+  <data name="Demo_Proyectos" xml:space="preserve"><value>Claude · Proyectos</value></data>
+  <data name="Demo_Equipo" xml:space="preserve"><value>Google · Equipo</value></data>
+  <data name="Demo_AbrirPerfilTrabajo1" xml:space="preserve"><value>Abrir Claude con la cuenta Trabajo 1</value></data>
+  <data name="Demo_AbrirPerfilTrabajo2" xml:space="preserve"><value>Abrir Claude con la cuenta Trabajo 2</value></data>
+  <data name="Demo_AbrirPerfilPersonal" xml:space="preserve"><value>Abrir Claude con la cuenta Personal</value></data>
+  <data name="Demo_AbrirClaude" xml:space="preserve"><value>Abrir Claude con esta cuenta</value></data>
+  <data name="Demo_GeminiSemana" xml:space="preserve"><value>Gemini semana</value></data>
+  <data name="Demo_SinUsar" xml:space="preserve"><value>Claude y GPT: sin usar</value></data>
+  <data name="Demo_Error503" xml:space="preserve"><value>No se ha podido leer el uso: el servicio no responde (error 503). Próximo intento a las 12:42; si sigue fallando, cada vez más espaciado (hasta 10 min).</value></data>
+  <data name="Demo_SeReintenta" xml:space="preserve"><value>Uso no disponible · se reintenta en 1 min</value></data>
+  <data name="Demo_Actualizado" xml:space="preserve"><value>Actualizado hace 25 min</value></data>
+  <data name="Demo_UltimoDato" xml:space="preserve"><value>Último dato de uso a las 12:16. Próximo intento a las 12:46.</value></data>
+  <data name="Demo_IniciaSesion" xml:space="preserve"><value>Falta tu permiso para leer el uso</value></data>
+  <data name="Demo_MotivoLogin" xml:space="preserve"><value>Entra una vez en el navegador con esta cuenta. Solo se usa para leer cuánto uso te queda.</value></data>
+  <data name="Demo_CarpetaArticulo" xml:space="preserve"><value>articulo</value></data>
+  <data name="Demo_CarpetaArticuloTex" xml:space="preserve"><value>articulo\tex</value></data>
+  <data name="Demo_CarpetaWeb" xml:space="preserve"><value>web-grupo</value></data>
+  <data name="Demo_CarpetaLector" xml:space="preserve"><value>lector-datos</value></data>
+  <data name="Demo_CarpetaReservas" xml:space="preserve"><value>reservas</value></data>
+  <data name="Demo_CarpetaEncuesta" xml:space="preserve"><value>encuesta</value></data>
+  <data name="Demo_CarpetaPoster" xml:space="preserve"><value>poster-enero</value></data>
+  <data name="Demo_CarpetaCalibrado" xml:space="preserve"><value>calibrado</value></data>
+  <data name="Demo_CarpetaInventario" xml:space="preserve"><value>inventario</value></data>
+  <data name="Demo_CarpetaClase" xml:space="preserve"><value>clase-2</value></data>
+  <data name="Demo_CarpetaSensores" xml:space="preserve"><value>sensores-web</value></data>
+  <data name="Cuentas_Principal" xml:space="preserve"><value>Claude · Principal</value></data>
+  <data name="Cuentas_AbrirClaude" xml:space="preserve"><value>Abrir Claude con la cuenta {0}</value></data>
+  <data name="Cuentas_TraerTerminal" xml:space="preserve"><value>Traer la terminal</value></data>
+  <data name="Cuentas_SinReales" xml:space="preserve"><value>Sin las cuentas reales no se pueden añadir.</value></data>
+  <data name="Cuentas_NoSeCrea" xml:space="preserve"><value>No se ha podido crear la cuenta ({0}).</value></data>
+  <data name="Cuentas_NombreNoVale" xml:space="preserve"><value>Ese nombre no sirve: usa letras o números.</value></data>
+  <data name="Abrir_SinCuenta" xml:space="preserve"><value>La cuenta no está en este equipo</value></data>
+  <data name="Abrir_SinVentana" xml:space="preserve"><value>No hay ninguna ventana a la vista</value></data>
+  <data name="Abrir_NoArranca" xml:space="preserve"><value>Claude no ha arrancado</value></data>
+  <data name="Abrir_NoInstalada" xml:space="preserve"><value>La app no está instalada</value></data>
+  <data name="Abrir_NoSePuede" xml:space="preserve"><value>No se ha podido abrir {0}: {1}</value></data>
+  <data name="Antigravity_SinConfiguracion" xml:space="preserve"><value>No se encuentra la configuración de Antigravity (~/.gemini). Abre Antigravity una vez y vuelve a probar.</value></data>
+  <data name="Antigravity_FaltaHook" xml:space="preserve"><value>Falta un archivo de Atalaia (carpeta «hook»). Reinstala Atalaia.</value></data>
+  <data name="Antigravity_HookBloqueado" xml:space="preserve"><value>Windows o el antivirus no dejan arrancar Atalaia.Hook.exe, que es quien avisa. Permítelo (o pídeselo a quien lleve tu equipo) y vuelve a probar.</value></data>
+  <data name="Antigravity_NoSeEscribe" xml:space="preserve"><value>No se ha podido escribir en {0}.</value></data>
+  <data name="Antigravity_NoSeBorra" xml:space="preserve"><value>No se ha podido borrar {0}. Ciérralo en Antigravity y vuelve a probar.</value></data>
+  <data name="Antigravity_Descripcion" xml:space="preserve"><value>Avisa a Atalaia de cuándo trabaja cada conversación, para verlo en la bandeja. Lo instala y lo quita Atalaia, desde Ajustes.</value></data>
+</root>

@@ -1,0 +1,11 @@
+// Panel/Vistas: la ventana del menú del icono. Una función, constante o estructura por línea.
+DwmSetWindowAttribute
+DWMWINDOWATTRIBUTE
+DWM_WINDOW_CORNER_PREFERENCE
+DWM_SYSTEMBACKDROP_TYPE
+GetWindowRect
+SetWindowPos
+GetWindowLong
+SetWindowLong
+SetForegroundWindow
+WINDOW_EX_STYLE

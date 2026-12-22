@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Atalaia.Hook/Atalaia.Hook.csproj" />
+    <Project Path="src/Atalaia/Atalaia.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Atalaia.Tests/Atalaia.Tests.csproj" />
+  </Folder>
+</Solution>

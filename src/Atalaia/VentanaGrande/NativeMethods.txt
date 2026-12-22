@@ -1,0 +1,23 @@
+// Ventana grande. Una función, constante o estructura por línea; CsWin32 genera PInvoke.<Función> (ver LEEME.md).
+DwmGetWindowAttribute
+DwmSetWindowAttribute
+DWMWINDOWATTRIBUTE
+GetWindow
+GetWindowLong
+GetWindowPlacement
+SetWindowPlacement
+GetWindowRect
+IsIconic
+IsWindowVisible
+MonitorFromWindow
+MonitorFromPoint
+GetMonitorInfo
+MONITORINFO
+GetCursorPos
+SetForegroundWindow
+WM_NCHITTEST
+WM_NCMOUSEMOVE
+WM_NCMOUSELEAVE
+WM_NCLBUTTONDOWN
+WM_NCLBUTTONUP
+WM_CLOSE

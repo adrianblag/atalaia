@@ -1,0 +1,16 @@
+// Informe («Algo va mal»). Una función, constante o estructura por línea; CsWin32 genera PInvoke.<Función> (ver LEEME.md).
+// Dónde está Descargas (puede estar en otro disco) y la forma 8.3 de la carpeta del usuario, para quitarla de los registros.
+SHGetKnownFolderPath
+FOLDERID_Downloads
+GetShortPathName
+// Los datos del equipo: Escritorio remoto, monitores y el paquete de Claude Desktop con su versión.
+GetSystemMetrics
+EnumDisplayMonitors
+GetMonitorInfo
+MONITORINFO
+GetDpiForMonitor
+GetPackagesByPackageFamily
+// Al enviarlo: si hay programa de correo; y el cuadro de cuando la app no puede seguir abierta.
+AssocQueryString
+TaskDialogIndirect
+MessageBox

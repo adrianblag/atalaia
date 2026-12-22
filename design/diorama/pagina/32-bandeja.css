@@ -1,0 +1,32 @@
+/* Dueño: bandeja.
+ * Vista «bandeja»: barras de tareas simuladas, celdas sobre el color de cada barra (opaco,
+ * como en Windows 11) y lupas. Los colores de las barras salen de tray.barColors. */
+/* solo página */
+.bandeja-titulo{font:600 15px/1.3 var(--pag-fuente);margin:22px 2px 4px}
+.bandeja-titulo:first-child{margin-top:0}
+.bandeja-nota{margin:0 2px 10px}
+.bandeja-hoja{margin-bottom:12px}
+.bandeja-hoja .muestras th[scope=row]{vertical-align:middle;padding-right:6px}
+.bandeja-real td{width:72px}
+.bandeja-real .bandeja-corte{padding-left:18px}
+.bandeja-ritmo{font-weight:400;color:var(--pag-suave);font-size:11px;font-variant-numeric:tabular-nums}
+.bandeja-tira{position:relative;display:block;overflow:hidden}
+.bandeja-tira-claro{background:var(--bandeja-barra-claro);color:#1B1B1B}
+.bandeja-tira-oscuro{background:var(--bandeja-barra-oscuro);color:#FFFFFF}
+.bandeja-tira>*{position:absolute}
+.bandeja-glifo{display:block}
+.bandeja-glifo svg{display:block}
+.bandeja-hueco{opacity:0;transition:opacity .12s}
+.bandeja-tira-claro .bandeja-hueco{background:#000000}
+.bandeja-tira-claro:hover .bandeja-hueco{opacity:.06}
+.bandeja-tira-oscuro .bandeja-hueco{background:#FFFFFF}
+.bandeja-tira-oscuro:hover .bandeja-hueco{opacity:.08}
+.bandeja-celda{display:inline-grid;place-items:center;padding:6px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(127,127,127,.25);margin:0}
+.bandeja-celda-claro{background:var(--bandeja-barra-claro)}
+.bandeja-celda-oscuro{background:var(--bandeja-barra-oscuro)}
+.bandeja-lupa{padding:8px}
+.bandeja-fotos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.bandeja-fotos figcaption{font:11px/1 var(--pag-fuente);color:var(--pag-suave);text-align:center;margin-top:4px}
+.bandeja-fotos .bandeja-celda{display:grid;justify-items:center;padding:6px 6px 4px}
+.bandeja-fotos .bandeja-celda-oscuro figcaption{color:#B8B8B8}
+/* fin solo página */

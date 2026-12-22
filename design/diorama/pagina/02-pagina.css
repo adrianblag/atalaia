@@ -1,0 +1,67 @@
+/* Dueño: arquitecto.
+ * Estilos de la página de bocetos (no de la app): papel de cuaderno de la v1,
+ * cabecera con mandos, secciones de vista y huecos por hacer. Los colores de la
+ * página no son tokens del contrato; los del panel sí (van arriba, generados). */
+/* solo página: todo este archivo */
+:root{
+  --pag-fondo:#F3EADB; --pag-tinta:#2E2420; --pag-suave:#6C5B50; --pag-linea:#DDCDB5;
+  --pag-hoja:#FBF6EC; --pag-hoja-linea:#E2D3BC; --pag-hoja-sombra:#D8C6AC;
+  --pag-mono:"Cascadia Mono",Consolas,monospace;
+  --pag-fuente:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --pag-fuente-d:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --pag-curva:cubic-bezier(.2,.8,.3,1);
+}
+:root[data-theme="dark"]{
+  --pag-fondo:#16121C; --pag-tinta:#F1E8DC; --pag-suave:#B6A89B; --pag-linea:#2E2638;
+  --pag-hoja:#1F1A27; --pag-hoja-linea:#332A3F; --pag-hoja-sombra:#0E0B13;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--pag-fondo);color:var(--pag-tinta);font:13px/1.45 var(--pag-fuente);-webkit-font-smoothing:antialiased}
+canvas.pixel{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+button{font:inherit;color:inherit}
+.quieto *,.quieto *::before,.quieto *::after{animation:none!important;transition:none!important}
+/* Glifos con colores distintos por tema */
+:root[data-theme="dark"] .solo-claro,:root:not([data-theme="dark"]) .solo-oscuro{display:none}
+
+/* Escala simulada (?escala=): todo se amplía; el pixel art ya viene con P píxeles */
+#vistas{zoom:var(--zoom,1);padding:28px 28px 56px;max-width:1600px;margin:0 auto}
+[data-vista] #vistas{padding:20px;max-width:none}
+
+/* Cabecera y mandos */
+.cabecera{display:flex;align-items:center;gap:18px;margin-bottom:26px;flex-wrap:wrap}
+.cabecera h1{font:700 28px/1.1 var(--pag-fuente-d);margin:0;letter-spacing:-.01em}
+.cabecera p{margin:3px 0 0;color:var(--pag-suave);font-size:14px}
+.cabecera-texto{flex:1;min-width:280px}
+.mandos{display:flex;flex-wrap:wrap;gap:8px 14px;width:100%}
+.mando{display:flex;align-items:center;gap:2px;padding:3px;background:var(--pag-hoja);border:1px solid var(--pag-hoja-linea);border-radius:8px;box-shadow:0 2px 0 var(--pag-hoja-sombra)}
+.mando span{padding:0 8px 0 6px;color:var(--pag-suave);font-size:12px}
+.mando a{padding:4px 10px;border-radius:6px;color:var(--pag-suave);text-decoration:none;font-weight:600;font-size:12px;transition:background .18s var(--pag-curva),color .18s var(--pag-curva)}
+.mando a:hover{background:var(--pag-linea);color:var(--pag-tinta)}
+.mando a[aria-current="true"]{background:var(--pag-tinta);color:var(--pag-fondo)}
+
+/* Secciones de vista */
+.vista{margin:0 0 44px}
+[data-vista] .vista{margin:0}
+.vista-h{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px dashed var(--pag-linea)}
+.vista-h b{font:700 12px/1 var(--pag-mono);color:var(--pag-fondo);background:var(--pag-tinta);padding:4px 7px;border-radius:3px}
+.vista-h h2{font:600 19px/1.2 var(--pag-fuente-d);margin:0}
+.vista-h span{color:var(--pag-suave)}
+.vista-fallo{color:#C4231B;white-space:pre-wrap;font:12px/1.4 var(--pag-mono)}
+.hoja{background:var(--pag-hoja);border:1px solid var(--pag-hoja-linea);border-radius:10px;box-shadow:0 3px 0 var(--pag-hoja-sombra);padding:20px}
+.pie{color:var(--pag-suave);font-size:12px;margin:8px 2px 0}
+
+/* Hueco de algo que falta: título, qué va ahí y de quién es */
+.hueco{display:grid;place-items:center;text-align:center;min-height:180px;padding:24px;border:2px dashed var(--pag-linea);border-radius:10px;color:var(--pag-suave);
+  background:repeating-linear-gradient(135deg,transparent 0 10px,color-mix(in srgb,var(--pag-linea) 35%,transparent) 10px 12px)}
+.hueco b{display:block;color:var(--pag-tinta);font:600 15px/1.3 var(--pag-fuente-d);margin-bottom:4px}
+.huecos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+
+/* Tablas de muestras (habitaciones, bandeja…) */
+.muestras{border-collapse:separate;border-spacing:10px 8px;margin:-8px -10px}
+.muestras th{font:600 12px/1.3 var(--pag-fuente);color:var(--pag-suave);text-align:left;vertical-align:bottom;white-space:nowrap}
+.muestras td{vertical-align:top}
+.desplaza{overflow-x:auto}
+.boton-muestra{border:1px solid var(--pag-hoja-linea);background:var(--pag-fondo);border-radius:6px;padding:3px 10px;cursor:pointer;font-weight:600;font-size:12px}
+.boton-muestra:hover{border-color:var(--pag-suave)}
+/* fin solo página */

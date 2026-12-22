@@ -1,0 +1,14 @@
+/* Dueño: habitaciones.
+ * Vista «habitaciones»: un bloque por tema, con el fondo del panel de ese tema, su tinta y el
+ * marco de la escena alrededor de cada habitación, de un píxel de arte (los pone 30-habitaciones.js en --hab-*). */
+/* solo página: vista de la página, no es de la app */
+.hab-hoja{display:flex;flex-direction:column;gap:22px}
+.hab-bloque{padding:14px 18px 16px;border:1px solid var(--pag-hoja-linea);border-radius:12px;background:var(--hab-fondo);color:var(--hab-tinta)}
+.hab-bloque h3{font:600 16px/1.2 var(--pag-fuente-d);margin:0 0 12px}
+.hab-bloque h4{font:600 13px/1.2 var(--pag-fuente-d);margin:18px 0 8px}
+.hab-bloque .muestras th{color:var(--hab-tinta)}
+.hab-bloque .muestras th span{font-weight:400;color:var(--hab-suave)}
+.hab-bloque canvas{display:block;box-shadow:0 0 0 var(--hab-borde,2px) var(--hab-marco)}
+.hab-cifra{display:block;margin:0 0 4px;font:600 12px/1 var(--pag-mono);color:var(--hab-suave)}
+.hab-hoja>.pie{margin:0}
+/* fin solo página */

@@ -1,0 +1,10 @@
+name: Una idea · An idea
+description: Algo que te gustaría que hiciera, u otro agente que añadir · Something you would like it to do, or another agent to add
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Qué te gustaría y para qué · What you would like, and what for
+    validations:
+      required: true

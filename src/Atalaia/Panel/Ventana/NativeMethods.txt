@@ -1,0 +1,24 @@
+// Panel/Ventana. Una función, constante o estructura por línea (ver LEEME.md).
+DwmSetWindowAttribute
+DwmFlush
+DWMWINDOWATTRIBUTE
+DWM_WINDOW_CORNER_PREFERENCE
+DWM_SYSTEMBACKDROP_TYPE
+MonitorFromRect
+MonitorFromWindow
+GetMonitorInfo
+MONITORINFO
+GetDpiForMonitor
+FindWindow
+GetWindowRect
+SetWindowPos
+GetWindowLong
+SetWindowLong
+SetForegroundWindow
+SetLayeredWindowAttributes
+WINDOW_EX_STYLE
+WINDOWPOS
+WM_WINDOWPOSCHANGING
+WM_DISPLAYCHANGE
+WM_SETTINGCHANGE
+WM_STYLECHANGING

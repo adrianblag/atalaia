@@ -1,0 +1,3 @@
+// Arranque. Una función por línea; CsWin32 genera PInvoke.<Función> (ver LEEME.md).
+AllowSetForegroundWindow
+GetNamedPipeServerProcessId

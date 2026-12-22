@@ -1,0 +1,90 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Lo dibuja herramientas/icono.js con el arte del Diorama -->
+    <ApplicationIcon>Recursos\Atalaia.ico</ApplicationIcon>
+    <RootNamespace>Atalaia</RootNamespace>
+    <AssemblyName>Atalaia</AssemblyName>
+    <Product>Atalaia</Product>
+
+    <!-- Main propio en Program.cs, listo para Velopack: App.xaml entra como Page y no genera otro Main -->
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <StartupObject>Atalaia.Program</StartupObject>
+    <!-- System.Text.Json solo con contextos generados (JsonSerializerContext): la reflexión queda apagada en la app -->
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+    <!-- CsWin32 solo genera las firmas con estructuras que cambian por arquitectura (Shell_NotifyIcon y las suyas: en
+         32 bits van empaquetadas a 1 byte) para una. La app corre en 64 bits (x64, y en ARM64 con emulación o
+         nativa: la misma alineación natural); el ensamblado sigue siendo AnyCPU -->
+    <CsWin32PlatformTarget>x64</CsWin32PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Win32 con CsWin32. Cada área pone su NativeMethods.txt en su carpeta; el generador los une todos -->
+    <PackageReference Include="Velopack" Version="1.2.161" />
+    <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.371" PrivateAssets="all" />
+    <AdditionalFiles Include="**\NativeMethods.txt" Exclude="bin\**;obj\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- El contrato del diorama y los datos de prueba, incrustados desde design/diorama sin copia: una sola fuente -->
+    <EmbeddedResource Include="..\..\design\diorama\diorama.json" Link="Diorama\diorama.json" LogicalName="Atalaia.Diorama.diorama.json" />
+    <EmbeddedResource Include="Recursos\Atalaia.ico" LogicalName="Atalaia.Recursos.Atalaia.ico" />
+    <EmbeddedResource Include="..\..\design\diorama\demo.json" Link="Diorama\demo.json" LogicalName="Atalaia.Diorama.demo.json" />
+    <!-- Lo que «Algo va mal» deja en la carpeta del informe para el agente de la persona -->
+    <EmbeddedResource Include="Informe\Guia\*.md" LogicalName="Atalaia.Informe.Guia.%(Filename)%(Extension)" WithCulture="false" />
+  </ItemGroup>
+
+  <!-- Los textos: Textos.resx (español) y Textos.en.resx. Al compilar sale la clase T, con una propiedad por clave: una que
+       falte no compila. De .NET y WPF solo se llevan los mensajes en esos dos idiomas -->
+  <PropertyGroup>
+    <SatelliteResourceLanguages>es;en</SatelliteResourceLanguages>
+    <CoreCompileDependsOn>PrepareResources;$(CoreCompileDependsOn)</CoreCompileDependsOn>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Idioma\Textos.resx">
+      <!-- La clase generada busca «espacio de nombres + clase» -->
+      <LogicalName>Atalaia.Idioma.T.resources</LogicalName>
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>Atalaia.Idioma</StronglyTypedNamespace>
+      <StronglyTypedClassName>T</StronglyTypedClassName>
+      <StronglyTypedManifestPrefix>Atalaia.Idioma</StronglyTypedManifestPrefix>
+      <StronglyTypedFileName>$(IntermediateOutputPath)T.Designer.cs</StronglyTypedFileName>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Idioma\Textos.en.resx" LogicalName="Atalaia.Idioma.T.en.resources" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Atalaia.Tests" />
+  </ItemGroup>
+
+  <!-- El hook de Antigravity se compila con la app y va a la carpeta «hook» de su salida (y de lo publicado): el
+       complemento lo copia de ahí a la carpeta del plugin -->
+  <ItemGroup>
+    <ProjectReference Include="..\Atalaia.Hook\Atalaia.Hook.csproj" ReferenceOutputAssembly="false" OutputItemType="HookDeAntigravity" Private="false" />
+  </ItemGroup>
+
+  <Target Name="ArchivosDelHook">
+    <ItemGroup>
+      <ArchivoDelHook Include="@(HookDeAntigravity->'%(RootDir)%(Directory)%(Filename).exe')" />
+      <ArchivoDelHook Include="@(HookDeAntigravity->'%(RootDir)%(Directory)%(Filename).dll')" />
+      <ArchivoDelHook Include="@(HookDeAntigravity->'%(RootDir)%(Directory)%(Filename).runtimeconfig.json')" />
+      <ArchivoDelHook Include="@(HookDeAntigravity->'%(RootDir)%(Directory)%(Filename).deps.json')" />
+    </ItemGroup>
+    <Error Condition="'@(HookDeAntigravity)' == ''" Text="No se ha resuelto la salida de Atalaia.Hook" />
+  </Target>
+
+  <Target Name="CopiarHook" AfterTargets="Build" DependsOnTargets="ArchivosDelHook">
+    <Copy SourceFiles="@(ArchivoDelHook)" DestinationFolder="$(OutDir)hook" SkipUnchangedFiles="true" />
+  </Target>
+
+  <!-- La app autónoma lleva .NET dentro, pero el hook se copia solo a otra carpeta: empaquetar.ps1 lo publica aparte,
+       entero en un archivo -->
+  <Target Name="PublicarHook" AfterTargets="Publish" DependsOnTargets="ArchivosDelHook" Condition="'$(SelfContained)' != 'true'">
+    <Copy SourceFiles="@(ArchivoDelHook)" DestinationFolder="$(PublishDir)hook" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>
