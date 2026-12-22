@@ -21,7 +21,7 @@ namespace Atalaia.Tests.VentanaGrande;
 /// <summary>
 /// Capturas de la vista para compararlas a ojo con el boceto: <c>ALDEA_CAPTURAS</c> = la carpeta donde dejarlas y
 /// <c>ALDEA_CUALES</c> = qué, una por espacio: <c>ancho x alto [x escala en %] - cuentas - tema - hora - época - escenario - elegida</c>, o
-/// <c>panel-dark</c> y <c>ajustes-light</c> (y <c>-sin</c>, sin atajo propio), o <c>foto-light</c>, el panel del README. Si en
+/// <c>panel-dark</c> y <c>ajustes-light</c> (y <c>-sin</c>, sin atajo propio), o <c>foto-dark</c> y <c>foto-light</c>, el panel del README. Si en
 /// la carpeta está la del boceto con el mismo nombre (<c>boc-….png</c>), deja también <c>dif-….png</c> con lo que cambia en
 /// negro. <c>ALDEA_IDIOMA=en</c> las hace en inglés. Sin las variables, no hace nada.
 /// </summary>

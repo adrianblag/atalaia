@@ -5,7 +5,10 @@
 Un vigía en la bandeja de Windows para tus cuentas de Claude y Antigravity: qué está trabajando, quién te espera y cuánto uso te
 queda, de un vistazo. «Atalaia» es «atalaya» en gallego, la torre desde la que se vigila, con «AI» dentro.
 
-<img src="docs/imagenes/panel-es.png" width="360" alt="El panel de Atalaia">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/imagenes/panel-es.png">
+  <img src="docs/imagenes/panel-es-oscuro.png" width="360" alt="El panel de Atalaia">
+</picture>
 
 - **Un icono junto al reloj** que duerme si no pasa nada, teclea mientras algún agente trabaja y avisa con «!» cuando uno te espera.
 - **Un panel** con una tarjeta por cuenta: sus sesiones, el uso de 5 horas y semanal, y cuándo se reinicia. Un clic te lleva a la
@@ -13,7 +16,10 @@ queda, de un vistazo. «Atalaia» es «atalaya» en gallego, la torre desde la q
 - **Una aldea en pixel art** (dos clics) con una casa por cuenta, la bitácora de lo que ha pasado y las gráficas de uso.
 - **Varias cuentas de Claude a la vez**, cada una en su ventana, y todas en segundo plano sin llenar la bandeja de iconos.
 
-![La aldea](docs/imagenes/aldea-es.png)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/imagenes/aldea-es.png">
+  <img src="docs/imagenes/aldea-es-oscuro.png" alt="La aldea">
+</picture>
 
 ## Instalar
 

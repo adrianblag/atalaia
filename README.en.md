@@ -5,7 +5,10 @@
 A lookout in your Windows notification area for your Claude and Antigravity accounts: what is working, who is waiting for you and how
 much usage you have left, at a glance. "Atalaia" is Galician for *watchtower*, with "AI" inside.
 
-<img src="docs/imagenes/panel-en.png" width="360" alt="The Atalaia panel">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/imagenes/panel-en.png">
+  <img src="docs/imagenes/panel-en-oscuro.png" width="360" alt="The Atalaia panel">
+</picture>
 
 - **An icon next to the clock** that sleeps when nothing is going on, types while an agent is working and shows "!" when one is waiting
   for you.
@@ -14,7 +17,10 @@ much usage you have left, at a glance. "Atalaia" is Galician for *watchtower*, w
 - **A pixel-art village** (double-click) with a house per account, a log of what happened and usage charts.
 - **Several Claude accounts at once**, each in its own window, all in the background without filling the tray with icons.
 
-![The village](docs/imagenes/aldea-en.png)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/imagenes/aldea-en.png">
+  <img src="docs/imagenes/aldea-en-oscuro.png" alt="The village">
+</picture>
 
 ## Install
 
