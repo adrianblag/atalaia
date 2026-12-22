@@ -24,6 +24,16 @@ queda, de un vistazo. «Atalaia» es «atalaya» en gallego, la torre desde la q
    bloquea sin esa opción: mientras no vaya firmada, en ese PC no se puede usar.
 3. Atalaia aparece junto al reloj. Haz clic en ella: los primeros pasos te llevan de la mano.
 
+**O pídeselo a Claude**, en la pestaña Code de su app o en Claude Code:
+
+```text
+Instala Atalaia desde https://github.com/adrianblag/atalaia. Descarga Atalaia-Setup.exe de
+la última versión en mi carpeta de Descargas y ábrelo con explorer.exe, no directamente: si
+lo abre la app de Claude, Windows puede instalarla en una copia privada de AppData que solo
+ve Claude. Si Windows avisa de que no va firmado, espera a que decida yo. Después comprueba
+que está en marcha.
+```
+
 **Qué necesitas:** Windows 11 de 64 bits y al menos una de estas apps: [Claude](https://claude.com/download) o
 [Antigravity](https://antigravity.google/download). Para ver el uso de Claude hace falta un plan con Claude Code y haber abierto
 una vez su pestaña **Code**. En Windows 10 y en ARM no se ha probado.

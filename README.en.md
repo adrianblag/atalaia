@@ -25,6 +25,16 @@ much usage you have left, at a glance. "Atalaia" is Galician for *watchtower*, w
    signed, it cannot be used on that PC.
 3. Atalaia appears next to the clock. Click it: the first steps guide you through the rest.
 
+**Or ask Claude**, in the Code tab of its app or in Claude Code:
+
+```text
+Install Atalaia from https://github.com/adrianblag/atalaia. Download Atalaia-Setup.exe from
+the latest release to my Downloads folder and open it with explorer.exe, not directly: if
+the Claude app opens it, Windows may install it in a private copy of AppData that only
+Claude can see. If Windows warns that it is not signed, wait for me to decide. Then check
+that it is running.
+```
+
 **What you need:** 64-bit Windows 11 and at least one of these apps: [Claude](https://claude.com/download) or
 [Antigravity](https://antigravity.google/download). To see your Claude usage you need a plan that includes Claude Code, and to have opened its
 **Code** tab once. Windows 10 and ARM have not been tested.
