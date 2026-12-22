@@ -33,7 +33,9 @@ internal static class ObjetosDelSistema
         vuelta();
         var antes = Asentadas();
         for (var i = 0; i < vueltas; i++) vuelta();
-        Assert.Equal(antes, Asentadas());
+        var despues = Asentadas();
+        // Menos que antes no es una fuga: otra prueba ha soltado tarde lo suyo.
+        Assert.True(despues.Gdi <= antes.Gdi && despues.User <= antes.User, $"GDI y USER: {antes} antes, {despues} después");
     }
 
     /// <summary>

@@ -94,8 +94,16 @@ internal sealed class EscritorDeRegistro
 
     public void Anotar(string linea) => _cola.Writer.TryWrite(linea);
 
-    /// <summary>Escribe, en este hilo, todo lo que haya. False si no se ha podido (se queda para el siguiente intento).</summary>
+    /// <summary>Escribe, en este hilo, todo lo que haya. False si no se ha podido: se vuelve a probar solo.</summary>
     public bool Volcar(TimeSpan espera)
+    {
+        if (Intentar(espera)) return true;
+        // Lo pendiente ya no está en la cola: quien la vigila no se enteraría hasta la línea siguiente.
+        _ = ReintentarAsync();
+        return false;
+    }
+
+    private bool Intentar(TimeSpan espera)
     {
         if (!_cerrojo.TryEnter(espera)) return false;
         try
@@ -123,7 +131,7 @@ internal sealed class EscritorDeRegistro
     public void Cerrar(TimeSpan espera)
     {
         _cola.Writer.TryComplete();
-        Volcar(espera);
+        Intentar(espera);
         if (!_cerrojo.TryEnter(espera)) return;
         try
         {
@@ -140,9 +148,16 @@ internal sealed class EscritorDeRegistro
     {
         do
         {
-            while (!Volcar(Timeout.InfiniteTimeSpan)) await Task.Delay(_reintento).ConfigureAwait(false);
+            if (!Intentar(Timeout.InfiniteTimeSpan)) await ReintentarAsync().ConfigureAwait(false);
         }
         while (await _cola.Reader.WaitToReadAsync().ConfigureAwait(false));
+    }
+
+    // Hasta que se escriba o se cierre.
+    private async Task ReintentarAsync()
+    {
+        do await Task.Delay(_reintento).ConfigureAwait(false);
+        while (!Intentar(Timeout.InfiniteTimeSpan));
     }
 
     // Pone en la tanda lo que haya en la cola, si la anterior ya está escrita. False si no hay nada.
