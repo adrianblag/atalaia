@@ -283,16 +283,18 @@ public class AlmacenDeAjustesTests
     }
 
     [Fact]
-    public async Task Un_archivo_cogido_por_otro_programa_se_vuelve_a_intentar()
+    public void Un_archivo_cogido_por_otro_programa_se_vuelve_a_intentar()
     {
         using var carpeta = new CarpetaTemporal();
         var ruta = carpeta.Archivo("ajustes.json");
         var suyos = AjustesApp.PorDefecto.ConNombre("claude", "Trabajo");
         File.WriteAllBytes(ruta, AlmacenDeAjustes.Serializar(suyos));
         var cogido = new FileStream(ruta, FileMode.Open, FileAccess.Read, FileShare.None);
-        var soltar = Task.Delay(200).ContinueWith(_ => cogido.Dispose(), TaskScheduler.Default);
+        // En un hilo propio: con el equipo cargado, los compartidos pueden tardar más que el segundo que espera Leer.
+        var soltar = new Thread(() => { Thread.Sleep(200); cogido.Dispose(); });
+        soltar.Start();
         Assert.Equal(suyos, AlmacenDeAjustes.Leer(ruta));
-        await soltar;
+        soltar.Join();
     }
 
     [Fact]
