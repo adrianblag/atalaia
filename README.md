@@ -5,6 +5,8 @@
 Un vigía en la bandeja de Windows para tus cuentas de Claude y Antigravity: qué está trabajando, quién te espera y cuánto uso te
 queda, de un vistazo. «Atalaia» es «atalaya» en gallego, la torre desde la que se vigila, con «AI» dentro.
 
+https://github.com/user-attachments/assets/76241d61-d1cb-409a-a813-936b24392928
+
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/imagenes/panel-es.png">
   <img src="docs/imagenes/panel-es-oscuro.png" width="360" alt="El panel de Atalaia">

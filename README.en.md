@@ -5,6 +5,8 @@
 A lookout in your Windows notification area for your Claude and Antigravity accounts: what is working, who is waiting for you and how
 much usage you have left, at a glance. "Atalaia" is Galician for *watchtower*, with "AI" inside.
 
+https://github.com/user-attachments/assets/e8710b63-4772-452b-899c-5f5019f9f250
+
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/imagenes/panel-en.png">
   <img src="docs/imagenes/panel-en-oscuro.png" width="360" alt="The Atalaia panel">
