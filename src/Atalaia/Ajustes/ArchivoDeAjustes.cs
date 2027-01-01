@@ -14,7 +14,7 @@ namespace Atalaia.Ajustes;
 //   "version": 1,
 //   "general": { "animaciones": "windows", "terminado": true, "atajo": "Win+Shift+I", "arrancarConWindows": false,
 //                "ocultarIconos": true, "primerosPasos": true, "queAbre": "dos", "atajoVentana": "Win+Shift+O", "temporada": true,
-//                "mascota": "medida", "personaje": { "skin": "melocoton", "hair": "corto", "hairColor": "castano", … },
+//                "mascota": "medida", "mascotaVista": true, "personaje": { "skin": "melocoton", "hair": "corto", "hairColor": "castano", … },
 //                "idioma": "windows", "viaDeEnvio": "correo" },
 //   "ventana": { "x": 240, "y": 66, "ancho": 1440, "alto": 900, "maximizada": false },
 //   "cuentas": [ { "id": "claude", "nombre": "Claude · Trabajo 1", "sala": "estudio", "oculta": false,
@@ -49,6 +49,7 @@ internal sealed class ArchivoAjustes
             AtajoDeVentana = ajustes.General.AtajoDeVentana?.ToString(),
             Temporada = ajustes.General.Temporada,
             Mascota = ajustes.General.Mascota,
+            MascotaVista = ajustes.General.MascotaVista,
             Personaje = ajustes.General.Personaje is { } p ? ComoDiccionario(p) : null,
             Idioma = NombreDe(ajustes.General.Idioma),
             ViaDeEnvio = JsonNamingPolicy.CamelCase.ConvertName(ajustes.General.ViaDeEnvio.ToString()),
@@ -128,6 +129,7 @@ internal sealed class ArchivoAjustes
                 AtajoDeVentana = propio,
                 Temporada = g.Temporada ?? porDefecto.Temporada,
                 Mascota = g.Mascota is { Length: > 0 } m ? m : null,
+                MascotaVista = g.MascotaVista ?? porDefecto.MascotaVista,
                 Personaje = g.Personaje is { } p ? ComoPersonaje(p) : null,
                 Idioma = idioma,
                 // Una que no vale, por la de siempre: solo es cuál se ofrece primero.
@@ -240,6 +242,8 @@ internal sealed class ArchivoGeneral
     [JsonPropertyName("temporada")] public bool? Temporada { get; set; }
 
     [JsonPropertyName("mascota")] public string? Mascota { get; set; }
+
+    [JsonPropertyName("mascotaVista")] public bool? MascotaVista { get; set; }
 
     /// <summary>Con los nombres del contrato (<c>hair</c>, <c>hairColor</c>…).</summary>
     [JsonPropertyName("personaje")] public Dictionary<string, string?>? Personaje { get; set; }

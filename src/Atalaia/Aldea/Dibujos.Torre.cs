@@ -222,7 +222,7 @@ internal sealed partial class Dibujos
     {
         var lado = mira is null ? 0 : mira.X < T.Cx ? -1 : 1;
         int x = T.Cx + lado * Redondo(T.Ancho * 0.14), y = T.Ty - 3, k = Paso(t, 125);
-        var n = (Dia ? 0 : Noche ? 0.42 : 0.35) * (T.Arde ? 0.4 : 1);
+        var n = LuzEnLaTorre(T);
         var laton = new (char, uint)[LatonDelCatalejo.Length];
         for (var i = 0; i < laton.Length; i++)
         {
@@ -283,6 +283,20 @@ internal sealed partial class Dibujos
                 vista.P(X, Y + 1, c2).P(X, Y, c1);
             }
     }
+
+    /// <summary>
+    /// La mascota de frente y sin catalejo, que respira y parpadea: para verla bien mientras se hace, en el mirador de Ajustes
+    /// (en la aldea no sale: el boceto no la tiene).
+    /// </summary>
+    public void Posa(Lienzo L, Puesto T, double t)
+    {
+        var f = Paso(t, 125) % 48;
+        Mascota(L, f is 20 or 21 ? PoseDeMascota.Parpadeo : (f >> 3 & 1) != 0 ? PoseDeMascota.Respira : PoseDeMascota.Base, T.Cx, T.Ty - 3, LuzEnLaTorre(T));
+        Almenas(L, T.Cx - (T.Ancho >> 1), T.Ty, T.Ancho);
+    }
+
+    // Cuánto le llega la luz de la hora: junto al fuego, menos
+    private double LuzEnLaTorre(Puesto T) => (Dia ? 0 : Noche ? 0.42 : 0.35) * (T.Arde ? 0.4 : 1);
 
     /// <summary>El vigía cuando no otea ni señala: cansado por el límite o dormido.</summary>
     private void Vigia(Lienzo L, int x, int y, EstadoDelVigia estado, int k, double luz, int alto)

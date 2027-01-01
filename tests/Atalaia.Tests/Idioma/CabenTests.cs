@@ -11,6 +11,7 @@ using Atalaia.Idioma;
 using Atalaia.Instalacion;
 using Atalaia.Panel.Vistas;
 using Atalaia.Panel.Vistas.Primitivas;
+using Atalaia.Tests.Motor;
 using Atalaia.Tests.Panel.Vistas;
 using Atalaia.Tests.VentanaGrande;
 using Xunit.Abstractions;
@@ -112,6 +113,24 @@ public class CabenTests(ITestOutputHelper salida)
         // En español esta etiqueta ya se cortaba antes de traducir (con las teclas, «Cambiar» y «Quitar» al lado); en
         // inglés, solo con la letra grande
         mal.RemoveAll(m => m.StartsWith("«Atajo propio de la ventana»", StringComparison.Ordinal) || letra > 1 && m.StartsWith("«Window shortcut»", StringComparison.Ordinal));
+        Comprobar(mal);
+    });
+
+    [Theory]
+    [MemberData(nameof(Idiomas_))]
+    public void Mascotas_a_360(IdiomaElegido idioma, string formatos, double letra) => EnIdioma(idioma, formatos, letra, () =>
+    {
+        var mal = new List<string>();
+        EscenasDeMascotas.Todas((nombre, p) => mal.AddRange(nombre.Contains("ajustes", StringComparison.Ordinal) ? [] : NoCaben(p.Vista.MascotasAbiertas ? p.Vista.Mascotas! : p.Vista.MascotaNueva!)));
+        // Las frases de todas, aunque en la galería solo se vea la de la elegida: parten en líneas, pero no más de dos
+        using var panel = EscenasDeMascotas.Panel();
+        panel.Vista.AbrirMascotas();
+        foreach (var id in MotorDePrueba.Contrato.Mascotas.Orden)
+        {
+            panel.Vista.Mascotas!.Elegir(id);
+            panel.Asentar();
+            mal.AddRange(NoCaben(panel.Vista.Mascotas!));
+        }
         Comprobar(mal);
     });
 

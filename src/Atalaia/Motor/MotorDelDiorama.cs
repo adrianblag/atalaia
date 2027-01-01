@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using Atalaia.Aldea;
 using Atalaia.Diorama;
 using Atalaia.Mascotas;
 
@@ -103,6 +104,21 @@ public sealed class MotorDelDiorama : IArteDelPanel, IDisposable
         new SalaViva(this, sala, escala, p, tema, cielo);
 
     public IArteVivo CrearMini(double escala) => new MiniViva(this, escala);
+
+    public IMiradorVivo CrearMirador(double escala, double anchoDip, int altoDeArte, MascotaMontada mascota, Epoca epoca) =>
+        new MiradorVivo(this, escala, Math.Max(1, (int)(anchoDip * escala + 0.01) / (EscalaPixel.P(escala) + 1)), altoDeArte, mascota, epoca);
+
+    public BitmapSource Retrato(MascotaMontada mascota, PoseDeMascota pose, string? epoca, Tamano caja, (int X, int Y) pies, double escala)
+    {
+        var h = Horno.Hornear(Taller.Pose(mascota.Figura, pose, epoca), mascota.Colores);
+        var fondo = new uint[caja.Ancho * caja.Alto];
+        Horno.Estampar(fondo, caja.Ancho, caja.Alto, h, pies.X - h.AnclaX, pies.Y - h.AnclaY);
+        var p = EscalaPixel.P(escala);
+        var imagen = BitmapSource.Create(caja.Ancho * p, caja.Alto * p, 96 * escala, 96 * escala, PixelFormats.Pbgra32, null,
+            Ampliar(new Horneado(caja.Ancho, caja.Alto, 0, 0, fondo), p), caja.Ancho * p * 4);
+        imagen.Freeze();
+        return imagen;
+    }
 
     /// <summary>Una pose cualquiera en bucle, con su caja a P píxeles físicos por píxel y <paramref name="desde"/> en ms del reloj.</summary>
     public IArteVivo CrearPose(string pose, double escala, int? p = null, double desde = 0, Tema? tema = null) =>

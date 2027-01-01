@@ -80,6 +80,12 @@ public sealed record AjustesGenerales
     /// <summary>El personaje a medida, aunque ahora haga la guardia otra. Null hasta que se crea.</summary>
     public Personaje? Personaje { get; init; }
 
+    /// <summary>
+    /// Ya sabe que se puede elegir mascota: ha abierto su pantalla, ha cerrado el aviso o ha empezado con una versión que ya la
+    /// tenía. A quien viene de antes se lo dice el panel, una vez.
+    /// </summary>
+    public bool MascotaVista { get; init; }
+
     /// <summary>El valor de <see cref="Mascota"/> para el personaje a medida.</summary>
     public const string AMedida = "medida";
 

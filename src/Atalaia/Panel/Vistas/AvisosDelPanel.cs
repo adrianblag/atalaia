@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Threading;
+using Atalaia.Ajustes;
 using Atalaia.Estado;
 using Atalaia.Idioma;
 using Atalaia.Panel.Vistas.Primitivas;
@@ -166,6 +167,33 @@ public sealed class AvisoDeFallo : Recuadro
             botones.Add(b);
         }
     }
+}
+
+/// <summary>
+/// «Moucho se encarga ahora de la guardia»: una vez, a quien ya usaba Atalaia cuando la mascota era Clawd y no se podía elegir.
+/// </summary>
+public sealed class AvisoDeMascota : Recuadro
+{
+    private readonly AlmacenDeAjustes _almacen;
+
+    /// <param name="elegir">Abre la pantalla de las mascotas.</param>
+    public AvisoDeMascota(AlmacenDeAjustes almacen, Action elegir)
+    {
+        _almacen = almacen;
+        Visibility = Visibility.Collapsed;
+        Cuerpo.Children.Add(Texto(T.MascotaNueva_Texto));
+        var (abrir, dejar) = (Primitivas.Botones.Primario(T.MascotaNueva_Elegir), Primitivas.Botones.DeCaja(T.MascotaNueva_Dejar));
+        abrir.Click += (_, _) => elegir();
+        dejar.Click += (_, _) =>
+        {
+            almacen.Cambiar(a => a with { General = a.General with { MascotaVista = true } });
+            Mirar(conLasTarjetas: true);
+        };
+        PonerBotones([abrir, dejar]);
+    }
+
+    /// <summary>Sale o se quita, según si ya se ha visto. Solo encima de las tarjetas.</summary>
+    public void Mirar(bool conLasTarjetas) => Visibility = conLasTarjetas && _almacen.Actuales.General is { PrimerosPasos: true, MascotaVista: false, Mascota: null } ? Visibility.Visible : Visibility.Collapsed;
 }
 
 /// <summary>

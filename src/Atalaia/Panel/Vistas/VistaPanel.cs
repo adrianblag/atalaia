@@ -39,13 +39,15 @@ public sealed class VistaPanel : UserControl
     private readonly VistaAjustes? _ajustes;
     private readonly VistaPrimerosPasos? _primeros;
     private readonly VistaAlgoVaMal? _mal;
+    private readonly VistaMascotas? _mascotas;
     private readonly AlmacenDeAjustes? _almacen;
     private readonly EntornoDeAjustes _entorno;
     private readonly PasosDeCuenta _pasos;
     private readonly AvisoDeFallo _fallo;
     private readonly AvisoDeCierre _cierre;
+    private readonly AvisoDeMascota? _nueva;
     private readonly TarjetaSinCuentas _sinCuentas;
-    private bool _primerosDesdeAjustes, _ajustesDesdePrimeros;
+    private bool _primerosDesdeAjustes, _ajustesDesdePrimeros, _mascotasDesdeAjustes;
     // De dónde se abrió «Algo va mal» (null, de las tarjetas), y si se ha dejado o solo se ha ocultado el panel.
     private object? _malDesde;
     private bool _malSigue;
@@ -85,7 +87,8 @@ public sealed class VistaPanel : UserControl
         AutomationProperties.SetName(this, "Atalaia");
 
         // Cabecera: la mascota, título (sin píldoras), píldoras, hueco, «Expandir» y engranaje.
-        _cabecera.ConMedida(HeightProperty, "cabecera-alto").ConMedida(Fila.HuecoProperty, "cabecera-hueco");
+        // Crece si la mascota, con su gorro, no cabe (a 125 % y a 175 %, 41 y 39 DIP)
+        _cabecera.ConMedida(MinHeightProperty, "cabecera-alto").ConMedida(Fila.HuecoProperty, "cabecera-hueco");
         _cabecera.Margen("cabecera-relleno-izquierda", null, "cabecera-relleno-derecha");
         _pildoraEspera = Botones.Pildora(Botones.GlifoYTexto("espera", _textoEspera, "pildora-hueco"), limite: false);
         _pildoraEspera.ToolTip = T.Panel_IrALaEspera;
@@ -128,7 +131,11 @@ public sealed class VistaPanel : UserControl
         _almacen = ajustes;
         if (ajustes is not null)
         {
-            _ajustes = new VistaAjustes(ajustes, _entorno, acciones, VolverDeAjustes, _pasos, AbrirCuentaNueva, AbrirPrimerosPasos);
+            _mascotas = new VistaMascotas(ajustes, contrato, VolverDeAjustes, () => DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(_reloj.GetUtcNow(), _zona ?? TimeZoneInfo.Local).DateTime));
+            _mascotas.Margen("lista-relleno", null, "lista-relleno", "lista-relleno-abajo");
+            _nueva = new AvisoDeMascota(ajustes, AbrirMascotas);
+            _nueva.Margen("lista-relleno", null, "lista-relleno", "lista-relleno-abajo");
+            _ajustes = new VistaAjustes(ajustes, _entorno, acciones, VolverDeAjustes, _pasos, AbrirCuentaNueva, AbrirPrimerosPasos, _mascotas, AbrirMascotas);
             _ajustes.Margen("lista-relleno", null, "lista-relleno", "lista-relleno-abajo");
             _ajustes.GrabandoCambiado += (_, si) => GrabandoAtajo?.Invoke(this, si);
             _primeros = new VistaPrimerosPasos(ajustes, _entorno, acciones, VolverDePrimerosPasos, _pasos, AbrirCuentaNueva, ElegirAtajo);
@@ -181,6 +188,7 @@ public sealed class VistaPanel : UserControl
         raiz.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         raiz.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         var avisos = new Pila { Children = { _cierre, _fallo } };
+        if (_nueva is not null) avisos.Children.Insert(1, _nueva);
         Grid.SetRow(avisos, 1);
         Grid.SetRow(_contenido, 2);
         raiz.Children.Add(_cabecera);
@@ -232,6 +240,14 @@ public sealed class VistaPanel : UserControl
     /// <summary>«Algo va mal» (null si no se ofrece).</summary>
     internal VistaAlgoVaMal? AlgoVaMal => _mal;
 
+    /// <summary>La pantalla de las mascotas, para las pruebas.</summary>
+    internal VistaMascotas? Mascotas => _mascotas;
+
+    public bool MascotasAbiertas => VistaAbierta && ReferenceEquals(_desplazamientoVista.Content, _mascotas);
+
+    /// <summary>El aviso de que hay mascota nueva, para las pruebas.</summary>
+    internal AvisoDeMascota? MascotaNueva => _nueva;
+
     /// <summary>Si se ve «Algo va mal» en lugar de las tarjetas.</summary>
     public bool AlgoVaMalAbierto => VistaAbierta && ReferenceEquals(_desplazamientoVista.Content, _mal);
 
@@ -268,6 +284,7 @@ public sealed class VistaPanel : UserControl
         if (VistaAbierta) return;
         _desplazamiento.Visibility = Visibility.Collapsed;
         _desplazamientoVista.Visibility = Visibility.Visible;
+        _nueva?.Mirar(conLasTarjetas: false);
         _anfitrion?.AbrirVista(CerrarVista);
     }
 
@@ -277,6 +294,7 @@ public sealed class VistaPanel : UserControl
     {
         if (!VistaAbierta) return;
         if (AlgoVaMalAbierto) _alCerrarLaVista = DejarAlgoVaMal;
+        else if (MascotasAbiertas) _alCerrarLaVista = _mascotasDesdeAjustes ? DejarMascotas : null;
         else
         {
             _alCerrarLaVista = PrimerosPasosAbiertos ? AcabarPrimerosPasos : _ajustesDesdePrimeros ? AbrirPrimerosPasos : null;
@@ -292,6 +310,7 @@ public sealed class VistaPanel : UserControl
         _desplazamientoVista.Content = _ajustes;
         _desplazamientoVista.Visibility = Visibility.Collapsed;
         _desplazamiento.Visibility = Visibility.Visible;
+        _nueva?.Mirar(conLasTarjetas: true);
         Dispatcher.BeginInvoke(PonerPista, DispatcherPriority.Loaded);
     }
 
@@ -327,7 +346,7 @@ public sealed class VistaPanel : UserControl
         PrimerosPasosAMedias = false;
         _primeros?.Reiniciar();
         if (_almacen is { Actuales.General.PrimerosPasos: false } almacen)
-            almacen.Cambiar(a => a with { General = a.General with { PrimerosPasos = true } });
+            almacen.Cambiar(a => a with { General = a.General with { PrimerosPasos = true, MascotaVista = true } });
     }
 
     // Elegir otro atajo en los primeros pasos: Ajustes, ya grabando; al volver, siguen los pasos.
@@ -350,6 +369,25 @@ public sealed class VistaPanel : UserControl
         _desplazamientoVista.Content = _ajustes;
         _ajustes.MostrarPrimeros();
         Dispatcher.BeginInvoke(PonerPista, DispatcherPriority.Loaded);
+    }
+
+    /// <summary>Enseña las mascotas en lugar de Ajustes o de las tarjetas (el aviso de la nueva). Al salir vuelve a donde estaba.</summary>
+    public void AbrirMascotas()
+    {
+        if (_mascotas is null || MascotasAbiertas) return;
+        _mascotasDesdeAjustes = AjustesAbiertos;
+        if (AjustesAbiertos) _ajustes?.AlCerrar();
+        AbrirVista();
+        _desplazamientoVista.Content = _mascotas;
+        _desplazamientoVista.ScrollToTop();
+        _mascotas.Mostrar();
+        Dispatcher.BeginInvoke(PonerPista, DispatcherPriority.Loaded);
+    }
+
+    private void DejarMascotas()
+    {
+        AbrirAjustes();
+        _ajustes?.MostrarMascota();
     }
 
     /// <summary>
@@ -546,6 +584,7 @@ public sealed class VistaPanel : UserControl
     public void AlMostrar()
     {
         _cierre.Mirar();
+        _nueva?.Mirar(!VistaAbierta);
         if (_malSigue && !VistaAbierta)
         {
             if (_mal is { AMedias: true })
@@ -634,6 +673,7 @@ public sealed class VistaPanel : UserControl
         cabecera.Add(_engranaje);
         filas.Add(cabecera);
         if (_cierre.Botones.Count > 0) filas.Add(_cierre.Botones);
+        if (_nueva is { Visibility: Visibility.Visible }) filas.Add(_nueva.Botones);
         if (_fallo.Botones.Count > 0) filas.Add(_fallo.Botones);
         // Con Ajustes abierto, la vista lleva su teclado y aquí solo queda la cabecera (filas() de la página).
         if (VistaAbierta) return filas;

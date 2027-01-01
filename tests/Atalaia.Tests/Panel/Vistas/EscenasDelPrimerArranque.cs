@@ -191,6 +191,7 @@ public sealed class CapturasDelPrimerArranqueTests
                     void Aldea(string nombre, AldeaDePrueba a) { if (Ruta(nombre) is { } ruta) a.Guardar(ruta); }
                     HiloSta.Ejecutar(() => EscenasDelPrimerArranque.Todas(Panel, tema, escala));
                     HiloSta.Ejecutar(() => EscenasDeAlgoVaMal.Todas(Panel, tema, escala));
+                    HiloSta.Ejecutar(() => EscenasDeMascotas.Todas(Panel, tema, escala));
                     if (escala != 1) continue;
                     HiloSta.Ejecutar(() => EscenasDelPrimerArranque.DeLaAldea(Aldea, tema));
                     HiloSta.Ejecutar(() => EscenasDeAlgoVaMal.DeLaAldea(Aldea, tema));

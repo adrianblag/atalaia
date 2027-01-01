@@ -380,7 +380,7 @@
   <data name="Ajustes_MarcarTerminado" xml:space="preserve"><value>Marcar en el icono lo que termine</value></data>
   <data name="Ajustes_NotaTerminado" xml:space="preserve"><value>Cuando una sesión acaba, el icono lo marca hasta que abres el panel.</value></data>
   <data name="Ajustes_OcultarIconos" xml:space="preserve"><value>Ocultar los iconos de Claude y Google</value></data>
-  <data name="Ajustes_NotaTemporada" xml:space="preserve"><value>Nieve, luces de Navidad, flores u hojas secas, según la fecha.</value></data>
+  <data name="Ajustes_NotaTemporada" xml:space="preserve"><value>Nieve, luces de Navidad, flores u hojas secas, según la fecha. Y gorros para las mascotas.</value></data>
   <data name="Ajustes_VentanaGrande" xml:space="preserve"><value>Ventana grande</value></data>
   <data name="Ajustes_BuscarVersion" xml:space="preserve"><value>Buscar una versión nueva</value></data>
   <data name="Ajustes_Cuentas" xml:space="preserve"><value>Cuentas</value></data>
@@ -636,4 +636,134 @@
   <data name="Antigravity_NoSeEscribe" xml:space="preserve"><value>No se ha podido escribir en {0}.</value></data>
   <data name="Antigravity_NoSeBorra" xml:space="preserve"><value>No se ha podido borrar {0}. Ciérralo en Antigravity y vuelve a probar.</value></data>
   <data name="Antigravity_Descripcion" xml:space="preserve"><value>Avisa a Atalaia de cuándo trabaja cada conversación, para verlo en la bandeja. Lo instala y lo quita Atalaia, desde Ajustes.</value></data>
+  <data name="Mascota_Titulo" xml:space="preserve"><value>Mascota</value></data>
+  <data name="Mascota_Cambiar" xml:space="preserve"><value>Cambiar la mascota</value></data>
+  <data name="Mascota_Nota" xml:space="preserve"><value>La que hace la guardia: en la torre, en la cabecera y en el icono.</value></data>
+  <data name="Mascota_moucho" xml:space="preserve"><value>Moucho</value></data>
+  <data name="Mascota_Frase_moucho" xml:space="preserve"><value>El búho de Atalaia. De noche es cuando mejor ve.</value></data>
+  <data name="Mascota_marineiro" xml:space="preserve"><value>Mariñeiro</value></data>
+  <data name="Mascota_Frase_marineiro" xml:space="preserve"><value>Moucho, con gorra y pipa de mar.</value></data>
+  <data name="Mascota_lince" xml:space="preserve"><value>Lince</value></data>
+  <data name="Mascota_Frase_lince" xml:space="preserve"><value>Tiene vista de lince, claro.</value></data>
+  <data name="Mascota_vagalume" xml:space="preserve"><value>Vagalume</value></data>
+  <data name="Mascota_Frase_vagalume" xml:space="preserve"><value>Una luciérnaga: trae su propia luz.</value></data>
+  <data name="Mascota_meiga" xml:space="preserve"><value>Meiga</value></data>
+  <data name="Mascota_Frase_meiga" xml:space="preserve"><value>Una bruja gallega. Habelas, hainas.</value></data>
+  <data name="Mascota_trasno" xml:space="preserve"><value>Trasno</value></data>
+  <data name="Mascota_Frase_trasno" xml:space="preserve"><value>Un duende gallego, y por una vez vigila él.</value></data>
+  <data name="Mascota_anima" xml:space="preserve"><value>Ánima</value></data>
+  <data name="Mascota_Frase_anima" xml:space="preserve"><value>De la Santa Compaña, pero de buen humor.</value></data>
+  <data name="Mascota_ollo" xml:space="preserve"><value>Ollo</value></data>
+  <data name="Mascota_Frase_ollo" xml:space="preserve"><value>Un ojo. No se le escapa nada.</value></data>
+  <data name="Mascota_faro" xml:space="preserve"><value>Faro</value></data>
+  <data name="Mascota_Frase_faro" xml:space="preserve"><value>Un faro que ha dejado la costa.</value></data>
+  <data name="Mascota_torre" xml:space="preserve"><value>Torre</value></data>
+  <data name="Mascota_Frase_torre" xml:space="preserve"><value>La propia atalaya, subida a sí misma.</value></data>
+  <data name="Mascota_clawd" xml:space="preserve"><value>Clawd</value></data>
+  <data name="Mascota_Frase_clawd" xml:space="preserve"><value>La mascota de Claude.</value></data>
+  <data name="Mascota_arco" xml:space="preserve"><value>Arco</value></data>
+  <data name="Mascota_Frase_arco" xml:space="preserve"><value>El vecino de las cuentas de Antigravity.</value></data>
+  <data name="Mascota_adrian" xml:space="preserve"><value>Adrián</value></data>
+  <data name="Mascota_Frase_adrian" xml:space="preserve"><value>Quien hizo Atalaia.</value></data>
+  <data name="Mascota_medida" xml:space="preserve"><value>A medida</value></data>
+  <data name="Mascota_Frase_medida" xml:space="preserve"><value>Tu personaje. Púlsalo otra vez para cambiarlo.</value></data>
+  <data name="MascotaNueva_Texto" xml:space="preserve"><value>Moucho, el búho de Atalaia, se encarga ahora de la guardia. Puedes elegir a otra mascota o hacerte la tuya.</value></data>
+  <data name="MascotaNueva_Elegir" xml:space="preserve"><value>Elegir mascota</value></data>
+  <data name="MascotaNueva_Dejar" xml:space="preserve"><value>Me quedo con Moucho</value></data>
+  <data name="Creador_Titulo" xml:space="preserve"><value>Tu personaje</value></data>
+  <data name="Creador_Cara" xml:space="preserve"><value>Cara</value></data>
+  <data name="Creador_Pelo" xml:space="preserve"><value>Pelo</value></data>
+  <data name="Creador_Sombrero" xml:space="preserve"><value>Sombrero</value></data>
+  <data name="Creador_Ropa" xml:space="preserve"><value>Ropa</value></data>
+  <data name="Creador_Accesorio" xml:space="preserve"><value>Accesorio</value></data>
+  <data name="Creador_Color" xml:space="preserve"><value>Color</value></data>
+  <data name="Creador_Piel" xml:space="preserve"><value>Color de la piel</value></data>
+  <data name="Creador_AlAzar" xml:space="preserve"><value>Al azar</value></data>
+  <data name="Creador_Empezar" xml:space="preserve"><value>Empezar de nuevo</value></data>
+  <data name="Creador_Apartado_skin" xml:space="preserve"><value>Piel</value></data>
+  <data name="Creador_Apartado_face" xml:space="preserve"><value>Gesto</value></data>
+  <data name="Creador_Apartado_beard" xml:space="preserve"><value>Barba</value></data>
+  <data name="Creador_Apartado_glasses" xml:space="preserve"><value>Gafas</value></data>
+  <data name="Creador_Apartado_hair" xml:space="preserve"><value>Pelo</value></data>
+  <data name="Creador_Apartado_hat" xml:space="preserve"><value>Sombrero</value></data>
+  <data name="Creador_Apartado_top" xml:space="preserve"><value>Arriba</value></data>
+  <data name="Creador_Apartado_bottom" xml:space="preserve"><value>Abajo</value></data>
+  <data name="Creador_Apartado_extra" xml:space="preserve"><value>Accesorio</value></data>
+  <data name="Creador_hair_corto" xml:space="preserve"><value>Corto</value></data>
+  <data name="Creador_hair_raya" xml:space="preserve"><value>Con raya</value></data>
+  <data name="Creador_hair_despeinado" xml:space="preserve"><value>Despeinado</value></data>
+  <data name="Creador_hair_flequillo" xml:space="preserve"><value>Con flequillo</value></data>
+  <data name="Creador_hair_melena" xml:space="preserve"><value>Melena</value></data>
+  <data name="Creador_hair_largo" xml:space="preserve"><value>Largo</value></data>
+  <data name="Creador_hair_rizado" xml:space="preserve"><value>Rizado</value></data>
+  <data name="Creador_hair_afro" xml:space="preserve"><value>Afro</value></data>
+  <data name="Creador_hair_coleta" xml:space="preserve"><value>Coleta</value></data>
+  <data name="Creador_hair_mono" xml:space="preserve"><value>Moño</value></data>
+  <data name="Creador_hair_trenzas" xml:space="preserve"><value>Trenzas</value></data>
+  <data name="Creador_hair_cresta" xml:space="preserve"><value>Cresta</value></data>
+  <data name="Creador_hair_rapado" xml:space="preserve"><value>Rapado</value></data>
+  <data name="Creador_hair_calvo" xml:space="preserve"><value>Sin pelo</value></data>
+  <data name="Creador_hat_nada" xml:space="preserve"><value>Ninguno</value></data>
+  <data name="Creador_hat_gorra" xml:space="preserve"><value>Gorra</value></data>
+  <data name="Creador_hat_lana" xml:space="preserve"><value>Gorro de lana</value></data>
+  <data name="Creador_hat_sombrero" xml:space="preserve"><value>Sombrero</value></data>
+  <data name="Creador_hat_boina" xml:space="preserve"><value>Boina</value></data>
+  <data name="Creador_hat_panuelo" xml:space="preserve"><value>Pañuelo</value></data>
+  <data name="Creador_hat_cascos" xml:space="preserve"><value>Cascos</value></data>
+  <data name="Creador_hat_corona" xml:space="preserve"><value>Corona</value></data>
+  <data name="Creador_hat_lazo" xml:space="preserve"><value>Lazo</value></data>
+  <data name="Creador_top_camiseta" xml:space="preserve"><value>Camiseta</value></data>
+  <data name="Creador_top_rayas" xml:space="preserve"><value>De rayas</value></data>
+  <data name="Creador_top_sudadera" xml:space="preserve"><value>Sudadera</value></data>
+  <data name="Creador_top_camisa" xml:space="preserve"><value>Camisa</value></data>
+  <data name="Creador_top_chaqueta" xml:space="preserve"><value>Chaqueta</value></data>
+  <data name="Creador_top_bata" xml:space="preserve"><value>Bata</value></data>
+  <data name="Creador_top_peto" xml:space="preserve"><value>Peto</value></data>
+  <data name="Creador_top_tirantes" xml:space="preserve"><value>De tirantes</value></data>
+  <data name="Creador_bottom_pantalon" xml:space="preserve"><value>Pantalón</value></data>
+  <data name="Creador_bottom_corto" xml:space="preserve"><value>Pantalón corto</value></data>
+  <data name="Creador_bottom_falda" xml:space="preserve"><value>Falda</value></data>
+  <data name="Creador_extra_nada" xml:space="preserve"><value>Ninguno</value></data>
+  <data name="Creador_extra_mochila" xml:space="preserve"><value>Mochila</value></data>
+  <data name="Creador_extra_bufanda" xml:space="preserve"><value>Bufanda</value></data>
+  <data name="Creador_extra_pajarita" xml:space="preserve"><value>Pajarita</value></data>
+  <data name="Creador_extra_capa" xml:space="preserve"><value>Capa</value></data>
+  <data name="Creador_face_normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Creador_face_pestanas" xml:space="preserve"><value>Pestañas</value></data>
+  <data name="Creador_face_cejas" xml:space="preserve"><value>Cejas</value></data>
+  <data name="Creador_face_pecas" xml:space="preserve"><value>Pecas</value></data>
+  <data name="Creador_glasses_ninguna" xml:space="preserve"><value>Ninguna</value></data>
+  <data name="Creador_glasses_redondas" xml:space="preserve"><value>Redondas</value></data>
+  <data name="Creador_glasses_cuadradas" xml:space="preserve"><value>Cuadradas</value></data>
+  <data name="Creador_glasses_sol" xml:space="preserve"><value>De sol</value></data>
+  <data name="Creador_beard_ninguna" xml:space="preserve"><value>Ninguna</value></data>
+  <data name="Creador_beard_dias" xml:space="preserve"><value>De unos días</value></data>
+  <data name="Creador_beard_bigote" xml:space="preserve"><value>Bigote</value></data>
+  <data name="Creador_beard_perilla" xml:space="preserve"><value>Perilla</value></data>
+  <data name="Creador_beard_barba" xml:space="preserve"><value>Barba</value></data>
+  <data name="Creador_beard_larga" xml:space="preserve"><value>Larga</value></data>
+  <data name="Color_negro" xml:space="preserve"><value>Negro</value></data>
+  <data name="Color_gris" xml:space="preserve"><value>Gris</value></data>
+  <data name="Color_blanco" xml:space="preserve"><value>Blanco</value></data>
+  <data name="Color_rojo" xml:space="preserve"><value>Rojo</value></data>
+  <data name="Color_naranja" xml:space="preserve"><value>Naranja</value></data>
+  <data name="Color_amarillo" xml:space="preserve"><value>Amarillo</value></data>
+  <data name="Color_verde" xml:space="preserve"><value>Verde</value></data>
+  <data name="Color_turquesa" xml:space="preserve"><value>Turquesa</value></data>
+  <data name="Color_azul" xml:space="preserve"><value>Azul</value></data>
+  <data name="Color_marino" xml:space="preserve"><value>Azul marino</value></data>
+  <data name="Color_morado" xml:space="preserve"><value>Morado</value></data>
+  <data name="Color_rosa" xml:space="preserve"><value>Rosa</value></data>
+  <data name="Color_marron" xml:space="preserve"><value>Marrón</value></data>
+  <data name="Color_castano" xml:space="preserve"><value>Castaño</value></data>
+  <data name="Color_rubio" xml:space="preserve"><value>Rubio</value></data>
+  <data name="Color_pelirrojo" xml:space="preserve"><value>Pelirrojo</value></data>
+  <data name="Color_porcelana" xml:space="preserve"><value>Porcelana</value></data>
+  <data name="Color_clara" xml:space="preserve"><value>Clara</value></data>
+  <data name="Color_melocoton" xml:space="preserve"><value>Melocotón</value></data>
+  <data name="Color_dorada" xml:space="preserve"><value>Dorada</value></data>
+  <data name="Color_canela" xml:space="preserve"><value>Canela</value></data>
+  <data name="Color_cobriza" xml:space="preserve"><value>Cobriza</value></data>
+  <data name="Color_castana" xml:space="preserve"><value>Castaña</value></data>
+  <data name="Color_oscura" xml:space="preserve"><value>Oscura</value></data>
 </root>
