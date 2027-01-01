@@ -456,15 +456,18 @@ const AL = (() => {
   let saluda = -1e9;
   function guardia(L, D, d, t, mira, arde) {
     const lado = mira ? Math.sign(mira.x - D.tcx) || 1 : 0, x = D.tcx + lado * Math.round(D.anchoTorre * 0.14), y = D.ty - 3, n = (AL.dia() ? 0 : AL.noche() ? 0.42 : 0.35) * (arde ? 0.4 : 1), k = quieto ? 0 : Math.floor(t / 125), pal = Object.fromEntries(Object.entries(LATON).map(([a, c]) => [a, a === 'v' ? c : mezcla(c, amb(c), n)])), alm = () => { const a = D.tcx - (D.anchoTorre >> 1); K.almenas(L, a, D.ty, D.anchoTorre); TEMP.almenas(L, a, D.ty, D.anchoTorre); };
-    const clawd = (id, e, dy) => { L.sprite(id, x - 11, y - 14 - (dy || 0), { amb: n, espejo: e }); TEMP.gorro(L, x, y - (dy || 0), id === 'clawd.respira' ? 11 : 12, e, arde); };
+    // El vigía es la mascota de window.VIGIA (design/mascotas: cada pose con su ancla en los pies y el gorro ya puesto) o, sin ella, Clawd
+    const M = window.VIGIA || null, alto = M ? M.alto : 14, [ox, oy] = M ? M.catalejo : [5, -12];
+    const mascota = (pose, dx, dy, e) => { const S = (TEMP.es('navidad') ? M.navidad : M.normal)[pose], w = S.filas[0].length; L.filas(S.filas, M.colores(n), x + dx - (e ? w - S.ancla[0] : S.ancla[0]), y + dy - S.ancla[1], { espejo: e }); };
+    const clawd = (id, e, dy) => { if (M) return mascota(id.slice(6), 0, -(dy || 0), e); L.sprite(id, x - 11, y - 14 - (dy || 0), { amb: n, espejo: e }); TEMP.gorro(L, x, y - (dy || 0), id === 'clawd.respira' ? 11 : 12, e, arde); };
     if (performance.now() - saluda < 1600) { const f = Math.floor((performance.now() - saluda) / 130); clawd(f % 4 < 2 ? 'clawd.brazoArriba' : 'clawd.brazoMedio', false, f % 4 === 1 ? 2 : 0); return alm(); }   // le has pulsado y no hay nada: te saluda
-    if (!mira && d.vigia !== 'calma') { K.vigia(L, x, y, d.vigia, t, { luz: arde }); return alm(); }
+    if (!mira && d.vigia !== 'calma') { K.vigia(L, x, y, d.vigia, t, { luz: arde, alto, mascota: M && mascota }); return alm(); }
     if (!mira) {                                                                                   // otea a un lado y a otro, 6 s cada vez
       const c = quieto ? 60 : k % 96, izq = c >= 48, f = c % 48; clawd(f === 20 || f === 21 ? 'clawd.parpadeo' : (f >> 3) & 1 ? 'clawd.respira' : 'clawd.base', izq); alm();
-      if (f > 3 && f < 45) L.filas(TUBO.recto, pal, izq ? x - 20 : x + 5, y - 12 - ((f >> 4) & 1), { espejo: izq }); return;
+      if (f > 3 && f < 45) L.filas(TUBO.recto, pal, izq ? x - ox - 15 : x + ox, y + oy - ((f >> 4) & 1), { espejo: izq }); return;
     }
     const der = lado > 0, salto = mira.espera && !quieto && k % 14 < 2 ? 1 : 0; if (mira.espera) clawd(k % 4 < 2 ? 'clawd.brazoArriba' : 'clawd.brazoMedio', der, salto); else clawd((k >> 3) & 1 ? 'clawd.respira' : 'clawd.base', !der);
-    alm(); const inc = Math.abs(mira.x - x) / Math.max(1, mira.y - y), F = TUBO[inc > 1.15 ? 'lejos' : 'cerca'], a = F[0].length, fx = der ? x + 4 : x - 4 - a, fy = y - 13 - salto; L.filas(F, pal, fx, fy, { espejo: !der }); if (mira.espera) L.sprite('fx.bocadillo', x - 4 + (der ? -3 : 3), y - 25 - (k % 12 < 6 ? 0 : 1) + (TEMP.es('navidad') ? -3 : 0), { espejo: der });
+    alm(); const inc = Math.abs(mira.x - x) / Math.max(1, mira.y - y), F = TUBO[inc > 1.15 ? 'lejos' : 'cerca'], a = F[0].length, fx = der ? x + ox - 1 : x - ox + 1 - a, fy = y + oy - 1 - salto; L.filas(F, pal, fx, fy, { espejo: !der }); if (mira.espera) L.sprite('fx.bocadillo', x - 4 + (der ? -3 : 3), M ? Math.max(1, y - alto - 11 - (k % 12 < 6 ? 0 : 1)) : y - alto - 11 - (k % 12 < 6 ? 0 : 1) + (TEMP.es('navidad') ? -3 : 0), { espejo: der });
     // la mirada: guiones que caminan en arco del catalejo a la casa, por detrás de carteles y banderines
     const V = D.enVista(L), sg = der ? 1 : -1, x0 = der ? fx + a : fx - 1, y0 = fy + F.length, dx = mira.x - x0, dy = mira.y - y0, cx = x0 + sg * Math.max(16, Math.min(34, Math.abs(dx) * 0.7)), cy = y0 + dy * 0.28, lar = Math.hypot(dx, dy) * 1.06, fase = quieto ? 0 : (t / 110) % 8, c1 = mira.espera ? '#FFE27A' : '#FFF6E0', c2 = amb('#5A3A4A');
     for (let q = 2 + fase; q < lar - (mira.espera ? 14 : 8); q += 8) for (let e = 0; e < 3; e++) { const f = (q + e) / lar, v = 1 - f, X = Math.round(v * v * x0 + 2 * v * f * cx + f * f * mira.x), Y = Math.round(v * v * y0 + 2 * v * f * cy + f * f * mira.y); V.p(X, Y + 1, c2).p(X, Y, c1); }

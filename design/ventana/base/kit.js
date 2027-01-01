@@ -265,10 +265,10 @@ const K = (() => {
   const LATON = { o: '#4A1D10', a: '#8E5A1E', b: '#D79A35', c: '#FFD978', v: '#BFEFFF' };
   const CATALEJO = ['...ooooo.', 'ooobbbcvo', 'oaabbbbvo', 'ooaaaaaao', '...ooooo.'];
   function vigia(L, x, y, estado, t, op) {
-    if (estado === 'nadie') return L; op = op || {}; const k = quieto ? 0 : Math.floor(t / 125), n = hora() === 'noche' ? 0.42 : hora() === 'atardecer' ? 0.35 : 0, s = (id, dx, dy, e) => L.sprite(id, x - 11 + (dx || 0), y - 14 + (dy || 0), { amb: op.luz ? n * 0.4 : n, espejo: e });
-    if (estado === 'duerme') { s('clawd.mesa' + (Math.floor(k / 8) & 1), 0, 0); const f = quieto ? 4 : (k >> 1) % 12; if (f > 2) L.sprite('fx.zS', x + 9, y - 14 - (f >> 2)); if (f > 6) L.sprite('fx.zL', x + 13, y - 20 - (f >> 2)); return L; }
-    if (estado === 'limite') { s('clawd.cansado' + (Math.floor(k / 6) & 1), 0, 0); if ((k >> 2) % 6 < 3) L.sprite('fx.gota', x + 9, y - 13); return L; }
-    if (estado === 'espera') { const f = k % 12, alto = !quieto && f < 2 ? 1 : 0; s(f % 4 < 2 ? 'clawd.brazoArriba' : 'clawd.brazoMedio', 0, -alto); L.sprite('fx.bocadillo', x - 17, y - 23 - (f < 6 ? 0 : 1), { espejo: true }); return L; }
+    if (estado === 'nadie') return L; op = op || {}; const k = quieto ? 0 : Math.floor(t / 125), n = hora() === 'noche' ? 0.42 : hora() === 'atardecer' ? 0.35 : 0, alto = op.alto || 14, s = (id, dx, dy, e) => (op.mascota ? op.mascota(id.slice(6), dx || 0, dy || 0, e) : L.sprite(id, x - 11 + (dx || 0), y - 14 + (dy || 0), { amb: op.luz ? n * 0.4 : n, espejo: e }));
+    if (estado === 'duerme') { s('clawd.mesa' + (Math.floor(k / 8) & 1), 0, 0); const f = quieto ? 4 : (k >> 1) % 12; if (f > 2) L.sprite('fx.zS', x + 9, y - alto - (f >> 2)); if (f > 6) L.sprite('fx.zL', x + 13, y - alto - 6 - (f >> 2)); return L; }
+    if (estado === 'limite') { s('clawd.cansado' + (Math.floor(k / 6) & 1), 0, 0); if ((k >> 2) % 6 < 3) L.sprite('fx.gota', x + 9, y - alto + 1); return L; }
+    if (estado === 'espera') { const f = k % 12, alto = !quieto && f < 2 ? 1 : 0; s(f % 4 < 2 ? 'clawd.brazoArriba' : 'clawd.brazoMedio', 0, -alto); L.sprite('fx.bocadillo', x - 17, y - alto - 9 - (f < 6 ? 0 : 1), { espejo: true }); return L; }
     const c = quieto ? 5 : k % 96, izq = c >= 48, f = c % 48, guino = f === 20 || f === 21;                                      // 6 s a cada lado
     s(guino ? 'clawd.parpadeo' : (f >> 3) & 1 ? 'clawd.respira' : 'clawd.base', 0, 0, izq);
     if (f > 3 && f < 45) { const sube = (f >> 4) & 1; L.filas(CATALEJO, Object.fromEntries(Object.entries(LATON).map(([a, b]) => [a, a === 'v' ? b : mezcla(b, amb(b), n)])), izq ? x - 14 : x + 6, y - 11 - sube, { espejo: izq }); }

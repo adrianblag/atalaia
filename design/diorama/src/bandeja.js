@@ -582,5 +582,6 @@ module.exports = {
     const pal = {}; for (const k in PALETA) pal[k] = U.par(PALETA[k]);
     return { palettes: { bandeja: pal }, sprites: SPRITES, poses: POSES, tray: BANDEJA };
   },
-  comprobar
+  comprobar,
+  arte: ARTE   // los Clawd de cada tamaño, para src/mascotas.js
 };
