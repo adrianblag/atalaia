@@ -180,7 +180,7 @@ public sealed class CajaDeInicioDeSesion : CajaFlotante
         Caja.Children.Add(fila);
         if (ContextoDeVista.GetArte(this) is { } arte)
         {
-            _mini = arte.CrearMiniClawd(VisualTreeHelper.GetDpi(this).DpiScaleX);
+            _mini = arte.CrearMini(VisualTreeHelper.GetDpi(this).DpiScaleX);
             _miniMostrado = _mini.Mostrar(mini);
         }
         Caja.Children.Add(Parrafo(ConQueCuenta() + " " + T.Permiso_PuedesCerrar, "texto-suave"));

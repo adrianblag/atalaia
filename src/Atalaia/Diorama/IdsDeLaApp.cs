@@ -4,12 +4,12 @@ namespace Atalaia.Diorama;
 
 /// <summary>
 /// Los ids que la app pide por nombre (ESQUEMA §2): si falta uno, la carga del contrato falla con su nombre.
-/// Los tokens son los del contrato v2 que usa la interfaz (de la barra de muestra del boceto, «muestra-*», solo las de primeros pasos).
+/// Los tokens son los del contrato que usa la interfaz (de la barra de muestra del boceto, «muestra-*», solo las de primeros pasos).
 /// Quien use un id nuevo en código o XAML lo añade aquí (y lo dice en su informe: el archivo es de base).
 /// </summary>
 public static class IdsDeLaApp
 {
-    /// <summary>El mini Clawd de la cabecera y de «Esperando al navegador…», en bucle.</summary>
+    /// <summary>El parpadeo, en bucle, de la miniatura de la cabecera y de «Esperando al navegador…» (la mascota la dibuja el taller).</summary>
     public const string PoseMini = "mini.parpadeo";
 
     public static ImmutableArray<string> Poses { get; } = [PoseMini];

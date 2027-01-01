@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
 using Atalaia.Diorama;
+using Atalaia.Mascotas;
 
 namespace Atalaia.Motor;
 
@@ -26,7 +27,7 @@ internal sealed class Horno(Contrato contrato)
 {
     private readonly Dictionary<(string Sprite, string Paleta, Tema Tema), Horneado> _sprites = [];
     private readonly Dictionary<(Parche Parche, string Paleta, Tema Tema), Horneado> _parches = new(new ComparadorDeParche());
-    private readonly Dictionary<(string Pose, Tema Tema, string? De, string? A), PoseHorneada> _poses = [];
+    private readonly Dictionary<(string Pose, Tema Tema, string? De, string? A, string? Epoca), PoseHorneada> _poses = [];
 
     public Contrato Contrato { get; } = contrato;
 
@@ -57,28 +58,32 @@ internal sealed class Horno(Contrato contrato)
 
     /// <summary>
     /// Los fotogramas de una pose con sus sprites horneados. Con luz, los sprites con la paleta del ocupante
-    /// (<paramref name="de"/>) llevan además su versión con la paleta iluminada (<paramref name="a"/>), como la página.
+    /// (<paramref name="de"/>) llevan además su versión con la paleta iluminada (<paramref name="a"/>), como la página. Con
+    /// una <paramref name="epoca"/> del contrato, cada sprite que tenga gorro lo lleva encima (ESQUEMA §18).
     /// </summary>
-    public PoseHorneada Pose(string id, Tema tema, string? de = null, string? a = null)
+    public PoseHorneada Pose(string id, Tema tema, string? de = null, string? a = null, string? epoca = null)
     {
-        var clave = (id, tema, de, a);
+        var clave = (id, tema, de, a, epoca);
         if (!_poses.TryGetValue(clave, out var horneada))
         {
             var pose = Contrato.Poses[id];
+            var gorros = epoca is null ? null : Contrato.Epocas[epoca].Gorros;
             var fotogramas = new SpriteHorneado[pose.Fotogramas.Length][];
             for (var f = 0; f < fotogramas.Length; f++)
             {
                 var colocados = pose.Fotogramas[f];
-                var lista = new SpriteHorneado[colocados.Length];
-                for (var i = 0; i < lista.Length; i++)
+                var lista = new List<SpriteHorneado>(colocados.Length);
+                foreach (var c in colocados)
                 {
-                    var c = colocados[i];
                     var paleta = Contrato.Sprites[c.Sprite].Paleta;
                     var normal = Sprite(c.Sprite, paleta, tema);
                     var iluminado = de is not null && a is not null && paleta == de ? Sprite(c.Sprite, a, tema) : null;
-                    lista[i] = new SpriteHorneado(normal, iluminado, c.X - normal.AnclaX, c.Y - normal.AnclaY);
+                    lista.Add(new SpriteHorneado(normal, iluminado, c.X - normal.AnclaX, c.Y - normal.AnclaY));
+                    if (gorros is null || !gorros.TryGetValue(c.Sprite, out var g)) continue;
+                    var gorro = Sprite(g.Sprite, null, tema);
+                    lista.Add(new SpriteHorneado(gorro, null, c.X + g.X - gorro.AnclaX, c.Y + g.Y - gorro.AnclaY));
                 }
-                fotogramas[f] = lista;
+                fotogramas[f] = [.. lista];
             }
             horneada = new PoseHorneada(pose, fotogramas);
             _poses.Add(clave, horneada);
@@ -114,6 +119,16 @@ internal sealed class Horno(Contrato contrato)
             }
         }
         return new Horneado(ancho, alto, anclaX, anclaY, pixeles);
+    }
+
+    /// <summary>Un dibujo del taller de las mascotas, con sus colores.</summary>
+    public static Horneado Hornear(Montaje dibujo, uint[] colores)
+    {
+        var pixeles = new uint[dibujo.Ancho * dibujo.Alto];
+        for (var y = 0; y < dibujo.Alto; y++)
+            for (var x = 0; x < dibujo.Ancho; x++)
+                if (dibujo.Filas[y][x] != '.') pixeles[y * dibujo.Ancho + x] = colores[dibujo.Filas[y][x]];
+        return new Horneado(dibujo.Ancho, dibujo.Alto, dibujo.AnclaX, dibujo.AnclaY, pixeles);
     }
 
     /// <summary>

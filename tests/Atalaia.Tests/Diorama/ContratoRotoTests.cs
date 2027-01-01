@@ -27,7 +27,7 @@ public class ContratoRotoTests
         { "falta un campo", r => Mini(r).Remove("fps"), "Falta el campo «fps» en poses.mini.parpadeo" },
         { "null", r => r["tokens"]!["motion"]!["boton"]!["ms"] = null, "Valor null en tokens.motion.boton.ms" },
         { "decimal donde va un entero", r => r["tokens"]!["motion"]!["boton"]!["ms"] = 150.5, "Se espera un entero en tokens.motion.boton.ms" },
-        { "otra versión", r => r["version"] = 3, "version tiene que ser 2" },
+        { "otra versión", r => r["version"] = 2, "version tiene que ser 3" },
         { "color mal escrito", r => r["tokens"]!["colors"]!["texto"] = new JsonArray("#12345"), "Color no válido: «#12345»" },
         { "color con tres valores", r => r["tokens"]!["colors"]!["texto"] = new JsonArray("#111111", "#222222", "#333333"), "Color con más de dos valores" },
         { "carácter de paleta", r => r["palettes"]!["clawd"]!["oo"] = new JsonArray("#111111"), "Carácter de paleta no válido: «oo»" },
@@ -49,6 +49,12 @@ public class ContratoRotoTests
         { "falta un icono", r => r["tray"]!["icons"]!["16"]!["oscuro"]!.AsObject().Remove("espera"), "Falta el icono: bandeja 16 px, barra oscuro, espera" },
         { "movimiento sin duración", r => r["tokens"]!["motion"]!["boton"]!["ms"] = 0, "Duración no válida en tokens.motion.boton: 0 ms" },
         { "habitación de otro tamaño", r => r["rooms"]!["estudio"]!["size"] = new JsonArray(50, 36), "La habitación estudio no mide 56 × 36" },
+        { "gorro de un sprite que no existe", r => r["seasons"]!["navidad"]!["hats"]!["clawd.nadie"] = new JsonObject { ["sprite"] = "no.existe", ["x"] = 0, ["y"] = 0 }, "El gorro de navidad es de un sprite inexistente: clawd.nadie" },
+        { "mascota inexistente", r => r["mascots"]!["order"]!.AsArray().Add("nadie"), "Mascota inexistente «nadie» en mascots.order" },
+        { "letra sin color en una mascota", r => r["mascots"]!["figures"]!["moucho"]!["rows"]![0] = "@" + r["mascots"]!["figures"]!["moucho"]!["rows"]![0]!.GetValue<string>()[1..], "Caracteres sin color en mascota moucho: @" },
+        { "mascota sin gorro", r => r["mascots"]!["figures"]!["clawd"]!["mini"]!["hats"]!.AsObject().Remove("navidad"), "Falta el gorro de navidad en mascota clawd, mini" },
+        { "pieza que no existe", r => r["mascots"]!["builder"]!["presets"]!["inicio"]!["hair"] = "rasta", "El personaje inicio pide una pieza o un color que no existe" },
+        { "color sin todos sus tonos", r => r["mascots"]!["builder"]!["colors"]!["skin"]!["clara"]!.AsArray().RemoveAt(4), "El color clara de skin tiene 4 tonos y la gama, 5 letras" },
         { "hueco que no existe", r => r["rooms"]!["estudio"]!["slots"]!.AsArray().RemoveAt(1), "La habitación estudio tiene 1 huecos y la regla dice 2" },
     };
 
@@ -70,11 +76,11 @@ public class ContratoRotoTests
     }
 
     [Fact]
-    public void JSON_mal_formado() => Assert.Contains("JSON mal formado", Rechazo("{\"version\": 2,"u8.ToArray()));
+    public void JSON_mal_formado() => Assert.Contains("JSON mal formado", Rechazo("{\"version\": 3,"u8.ToArray()));
 
     [Fact]
     public void Clave_repetida() =>
-        Assert.Contains("Clave repetida «version» en la raíz", Rechazo(Encoding.UTF8.GetBytes("{\"version\": 2, " + Original.TrimStart()[1..])));
+        Assert.Contains("Clave repetida «version» en la raíz", Rechazo(Encoding.UTF8.GetBytes("{\"version\": 3, " + Original.TrimStart()[1..])));
 
     [Fact]
     public void El_mensaje_lista_todos_los_errores()
@@ -93,5 +99,5 @@ public class ContratoRotoTests
 
     [Fact]
     public void Con_BOM_tambien_carga() =>
-        Assert.Equal(2, CargadorDiorama.CargarContrato(Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(Original)).ToArray()).Version);
+        Assert.Equal(3, CargadorDiorama.CargarContrato(Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(Original)).ToArray()).Version);
 }

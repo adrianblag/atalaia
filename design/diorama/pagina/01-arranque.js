@@ -11,7 +11,8 @@
  * Si construir lanza un error, la vista muestra el fallo y sale la franja roja.
  *
  * Ámbito: cada archivo de pagina/ va dentro de una IIFE. Los únicos nombres globales son
- * Pagina (este archivo), Motor (10-motor.js) y Panel (20-panel.js); gen.js lo comprueba.
+ * Pagina (este archivo), Taller (src/taller.js, que gen.js pone delante), Motor (10-motor.js) y Panel
+ * (20-panel.js); gen.js lo comprueba.
  * --p (CSS) = P píxeles físicos en px de CSS: lo fija montar() en la raíz (y el panel en
  * cada copia con otra escala); las medidas de tokens.pixels son múltiplos de --p.
  */
@@ -48,8 +49,8 @@ const Pagina = (() => {
   // Cabecera de la página completa: título y mandos (son enlaces: cada cambio recarga).
   function cabecera() {
     const q = new URLSearchParams(location.search), cab = el('header', 'cabecera');
-    const logo = Motor.lienzoPose('mini.parpadeo', { P: 2 * Motor.P() });
-    const t = el('div', 'cabecera-texto', '<h1>Atalaia · Diorama v2</h1><p>Contrato <b>diorama.json</b> v' + datos.version +
+    const logo = Motor.lienzoMini({ P: 2 * Motor.P() });
+    const t = el('div', 'cabecera-texto', '<h1>Atalaia · Diorama v' + datos.version + '</h1><p>Contrato <b>diorama.json</b> v' + datos.version +
       ' y motor de referencia. Escala ' + Math.round(Motor.escala * 100) + ' % · P = ' + Motor.P() + ' · cielo «' + Motor.cielo() + '».</p>');
     cab.appendChild(logo); cab.appendChild(t);
     const mandos = el('nav', 'mandos');
@@ -64,6 +65,7 @@ const Pagina = (() => {
     };
     grupo('Tema', 'theme', [[null, 'Sistema'], ['light', 'Claro'], ['dark', 'Oscuro']]);
     grupo('Cielo', 'hora', [[null, 'Real'], ['dia', 'Día'], ['atardecer', 'Atardecer'], ['noche', 'Noche']]);
+    grupo('Época', 'temporada', [[null, 'Ninguna']].concat(Object.keys(datos.seasons).map(e => [e, e[0].toUpperCase() + e.slice(1)])));
     grupo('Escala', 'escala', [[null, 'Real'], ['1', '100 %'], ['1.25', '125 %'], ['1.5', '150 %'], ['1.75', '175 %']]);
     grupo('Movimiento', 'still', [[null, 'Sí'], ['1', 'No']]);
     const indice = el('div', 'mando', '<span>Vistas</span>');
@@ -92,7 +94,7 @@ const Pagina = (() => {
   function montar() {
     Motor.iniciar(datos, {
       escala: PARAM.escala || window.devicePixelRatio || 1,
-      tema: tema(), quieto: PARAM.quieto, hora: PARAM.hora
+      tema: tema(), quieto: PARAM.quieto, hora: PARAM.hora, epoca: new URLSearchParams(location.search).get('temporada')
     });
     R.style.setProperty('--p', Motor.css(Motor.P()) + 'px');   // P píxeles físicos (tokens.pixels)
     const host = document.getElementById('vistas');

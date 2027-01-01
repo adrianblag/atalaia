@@ -293,10 +293,10 @@ public sealed class VistaPrimerosPasos : UserControl
         _filas.Add([otro]);
     }
 
-    // El Clawd en el desplegable de la ^, una flecha y la barra con el Clawd junto al reloj.
+    // La mascota en el desplegable de la ^, una flecha y la barra con ella junto al reloj.
     private CajaMuda DeLaFlechaALaBarra()
     {
-        var caja = new FormaEscalonada { Pasos = 1, Child = MiniClawd() };
+        var caja = new FormaEscalonada { Pasos = 1, Child = Mascota() };
         caja.ConPixel(FormaEscalonada.EscalonProperty, "ficha-escalon").ConPixel(FormaEscalonada.GrosorProperty, "control-marco")
             .ConPincel(FormaEscalonada.MarcoProperty, "tarjeta-marco").ConPincel(FormaEscalonada.FondoProperty, "tarjeta-fondo");
         caja.ConMedida(FormaEscalonada.RellenoIzquierdoProperty, "flotante-relleno").ConMedida(FormaEscalonada.RellenoDerechoProperty, "flotante-relleno")
@@ -592,7 +592,7 @@ public sealed class VistaPrimerosPasos : UserControl
 
     /// <summary>
     /// La barra de tareas de muestra (<c>.pantalla-barra</c>), con su color de la bandeja (tray.barColors): la ^ de los
-    /// ocultos, los iconos de las apps, el Clawd (resaltado si es de lo que se habla) y la hora.
+    /// ocultos, los iconos de las apps, la mascota (resaltada si es de lo que se habla) y la hora.
     /// </summary>
     private Border BarraDeMuestra(IReadOnlyList<string> apps, bool resaltar)
     {
@@ -611,7 +611,7 @@ public sealed class VistaPrimerosPasos : UserControl
         }
         fila.Children.Add(Hueco(new GlifoPixel("chevron") { Volteo = true }));
         foreach (var a in apps) fila.Children.Add(Hueco(new GlifoPixel(a)));
-        UIElement icono = MiniClawd();
+        UIElement icono = Mascota();
         if (resaltar)
         {
             var marco = new FormaEscalonada { Pasos = 1, Child = icono };
@@ -629,14 +629,14 @@ public sealed class VistaPrimerosPasos : UserControl
         return barra;
     }
 
-    // El Clawd de la bandeja, en pequeño: el mini de la cabecera (el mismo personaje, en bucle).
-    private Image MiniClawd()
+    // El icono de la bandeja: la miniatura de la cabecera (la misma mascota, en bucle).
+    private Image Mascota()
     {
         var imagen = new ImagenMuda();
         imagen.Loaded += (_, _) =>
         {
             if (imagen.Source is not null || ContextoDeVista.GetArte(this) is not { } arte) return;
-            var vivo = arte.CrearMiniClawd(VisualTreeHelper.GetDpi(this).DpiScaleX);
+            var vivo = arte.CrearMini(VisualTreeHelper.GetDpi(this).DpiScaleX);
             _artes.Add(vivo);
             vivo.Mostrar(imagen);
         };

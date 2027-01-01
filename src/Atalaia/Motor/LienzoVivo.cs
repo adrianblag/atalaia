@@ -44,7 +44,7 @@ internal abstract class LienzoVivo : IArteVivo, IParticipanteDelReloj, INotifyPr
     {
         Motor = motor;
         Preparar(ancho, alto, escala, p);
-        motor.TemaCambiado += AlCambiarTema;
+        motor.AspectoCambiado += AlCambiarAspecto;
         _alta = motor.Reloj.Registrar(this);
     }
 
@@ -82,7 +82,7 @@ internal abstract class LienzoVivo : IArteVivo, IParticipanteDelReloj, INotifyPr
     public double ProximoCambio => _proximo;
 
     /// <summary>
-    /// Solo si cambia el mapa: con una habitación de otro tamaño (hoy todas miden 56 × 36, así que no pasa).
+    /// Solo si cambia el mapa: con otra mascota o con gorro, la miniatura mide otra cosa (las habitaciones, hoy, todas lo mismo).
     /// <see cref="ArteVivo.Mostrar"/> lo sigue.
     /// </summary>
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -90,6 +90,7 @@ internal abstract class LienzoVivo : IArteVivo, IParticipanteDelReloj, INotifyPr
     public void Avanzar(double t)
     {
         if (_desechado) return;
+        Ajustar();
         _proximo = Componer(t, _bufer);
         Volcar();
     }
@@ -98,13 +99,18 @@ internal abstract class LienzoVivo : IArteVivo, IParticipanteDelReloj, INotifyPr
     {
         if (_desechado) return;
         _desechado = true;
-        Motor.TemaCambiado -= AlCambiarTema;
+        Motor.AspectoCambiado -= AlCambiarAspecto;
         _alta.Dispose();
         LiberarVista();
     }
 
     /// <summary>Pinta a 1 × en <paramref name="bufer"/> (Ancho × Alto, ya vacío o no) y devuelve el próximo cambio.</summary>
     protected abstract double Componer(double t, uint[] bufer);
+
+    /// <summary>Justo antes de componer: el sitio para <see cref="CambiarTamano"/> si lo que toca pintar mide otra cosa.</summary>
+    protected virtual void Ajustar()
+    {
+    }
 
     /// <summary>Algo de lo que se compone ha cambiado: si se ve, se repinta ya y se reprograma el reloj.</summary>
     protected void Repintar()
@@ -114,15 +120,13 @@ internal abstract class LienzoVivo : IArteVivo, IParticipanteDelReloj, INotifyPr
         Motor.Reloj.Reprogramar();
     }
 
-    /// <summary>Cambia el tamaño del arte (otra habitación de otro tamaño): un mapa nuevo.</summary>
+    /// <summary>Cambia el tamaño del arte: un mapa nuevo.</summary>
     protected void CambiarTamano(int ancho, int alto)
     {
         if (_desechado || (ancho == Ancho && alto == Alto)) return;
         Preparar(ancho, alto, Escala, P);
         Avisar();
     }
-
-    protected virtual bool SigueAlTema => true;
 
     private void Preparar(int ancho, int alto, double escala, int? p)
     {
@@ -163,10 +167,7 @@ internal abstract class LienzoVivo : IArteVivo, IParticipanteDelReloj, INotifyPr
         _pixeles = 0;
     }
 
-    private void AlCambiarTema(object? sender, EventArgs e)
-    {
-        if (SigueAlTema) Repintar();
-    }
+    private void AlCambiarAspecto(object? sender, EventArgs e) => Repintar();
 
     private void Avisar()
     {

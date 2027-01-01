@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Atalaia.Diorama;
 using Atalaia.Informe;
 
 namespace Atalaia.Ajustes;
@@ -13,6 +14,7 @@ namespace Atalaia.Ajustes;
 //   "version": 1,
 //   "general": { "animaciones": "windows", "terminado": true, "atajo": "Win+Shift+I", "arrancarConWindows": false,
 //                "ocultarIconos": true, "primerosPasos": true, "queAbre": "dos", "atajoVentana": "Win+Shift+O", "temporada": true,
+//                "mascota": "medida", "mascotaVista": true, "personaje": { "skin": "melocoton", "hair": "corto", "hairColor": "castano", … },
 //                "idioma": "windows", "viaDeEnvio": "correo" },
 //   "ventana": { "x": 240, "y": 66, "ancho": 1440, "alto": 900, "maximizada": false },
 //   "cuentas": [ { "id": "claude", "nombre": "Claude · Trabajo 1", "sala": "estudio", "oculta": false,
@@ -46,6 +48,9 @@ internal sealed class ArchivoAjustes
             QueAbre = NombreDe(ajustes.General.QueAbre),
             AtajoDeVentana = ajustes.General.AtajoDeVentana?.ToString(),
             Temporada = ajustes.General.Temporada,
+            Mascota = ajustes.General.Mascota,
+            MascotaVista = ajustes.General.MascotaVista,
+            Personaje = ajustes.General.Personaje is { } p ? ComoJson(p) : null,
             Idioma = NombreDe(ajustes.General.Idioma),
             ViaDeEnvio = JsonNamingPolicy.CamelCase.ConvertName(ajustes.General.ViaDeEnvio.ToString()),
         },
@@ -55,6 +60,27 @@ internal sealed class ArchivoAjustes
             Id = c.Id, Nombre = c.Nombre, Sala = c.Sala, Oculta = c.Oculta, ConWindows = c.ConWindows, SegundoPlano = c.SegundoPlano, Casa = c.Casa,
         })],
     };
+
+    private static JsonElement ComoJson(Personaje p)
+    {
+        var d = Personaje.Apartados.ToDictionary(a => a, p.De);
+        foreach (var gama in Personaje.Gamas) d[ClaveDeColor(gama)] = p.ColorDe(gama);
+        return JsonSerializer.SerializeToElement(d, ContextoJsonAjustes.Default.DictionaryStringString);
+    }
+
+    // Una pieza que falta, que ya no existe o que no es un texto no es un error: el creador pone la primera (Creador.Ajustar)
+    private static Personaje? ComoPersonaje(JsonElement e)
+    {
+        if (e.ValueKind != JsonValueKind.Object) return null;
+        var p = Personaje.Vacio;
+        foreach (var a in Personaje.Apartados) p = p.Con(a, Texto(a));
+        foreach (var gama in Personaje.Gamas) p = p.ConColor(gama, Texto(ClaveDeColor(gama)));
+        return p;
+
+        string Texto(string clave) => e.TryGetProperty(clave, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString()! : "";
+    }
+
+    private static string ClaveDeColor(string gama) => gama == "skin" ? gama : gama + "Color";
 
     /// <summary>Los ajustes que dice el archivo; lo que falta o no vale, por defecto. Los avisos dicen qué se ha descartado.</summary>
     public AjustesApp ComoAjustes(List<string> avisos)
@@ -105,6 +131,9 @@ internal sealed class ArchivoAjustes
                 QueAbre = queAbre,
                 AtajoDeVentana = propio,
                 Temporada = g.Temporada ?? porDefecto.Temporada,
+                Mascota = g.Mascota is { Length: > 0 } m ? m : null,
+                MascotaVista = g.MascotaVista ?? porDefecto.MascotaVista,
+                Personaje = g.Personaje is { } p ? ComoPersonaje(p) : null,
                 Idioma = idioma,
                 // Una que no vale, por la de siempre: solo es cuál se ofrece primero.
                 ViaDeEnvio = Enum.TryParse(g.ViaDeEnvio, ignoreCase: true, out ViaDeEnvio via) && Enum.IsDefined(via) ? via : porDefecto.ViaDeEnvio,
@@ -215,6 +244,16 @@ internal sealed class ArchivoGeneral
 
     [JsonPropertyName("temporada")] public bool? Temporada { get; set; }
 
+    [JsonPropertyName("mascota")] public string? Mascota { get; set; }
+
+    [JsonPropertyName("mascotaVista")] public bool? MascotaVista { get; set; }
+
+    /// <summary>
+    /// Con los nombres del contrato (<c>hair</c>, <c>hairColor</c>…). Sin tipo: lo que otra versión le añada, sea lo que sea, no
+    /// puede estropear el archivo entero.
+    /// </summary>
+    [JsonPropertyName("personaje")] public JsonElement? Personaje { get; set; }
+
     [JsonPropertyName("idioma")] public string? Idioma { get; set; }
 
     [JsonPropertyName("viaDeEnvio")] public string? ViaDeEnvio { get; set; }
@@ -259,6 +298,7 @@ internal sealed class ArchivoCuenta
     AllowTrailingCommas = true,
     DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
 [JsonSerializable(typeof(ArchivoAjustes))]
+[JsonSerializable(typeof(Dictionary<string, string>))]
 internal sealed partial class ContextoJsonAjustes : JsonSerializerContext
 {
 }

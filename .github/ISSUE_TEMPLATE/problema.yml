@@ -22,6 +22,6 @@ body:
     id: version
     attributes:
       label: Versión de Atalaia y de Windows · Atalaia and Windows version
-      placeholder: Atalaia 1.2.0, Windows 11 25H2
+      placeholder: Atalaia 1.3.0, Windows 11 25H2
     validations:
       required: true

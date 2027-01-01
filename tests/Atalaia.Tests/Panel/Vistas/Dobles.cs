@@ -3,8 +3,10 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Atalaia.Apariencia;
+using Atalaia.Aldea;
 using Atalaia.Diorama;
 using Atalaia.Estado;
+using Atalaia.Mascotas;
 using Atalaia.Motor;
 
 namespace Atalaia.Tests.Panel.Vistas;
@@ -41,7 +43,7 @@ public sealed class ArteDePrueba(Contrato contrato) : IArteDelPanel
     /// <summary>La imagen de una sala para una P (id de sala, P, escala). Sin ella, una imagen lisa.</summary>
     public Func<string, int, double, BitmapSource?>? ImagenDeSala { get; set; }
 
-    /// <summary>La imagen del mini Clawd para una P. Sin ella, una imagen lisa.</summary>
+    /// <summary>La imagen de la miniatura de la mascota para una P. Sin ella, una imagen lisa.</summary>
     public Func<int, double, BitmapSource?>? ImagenDeMini { get; set; }
 
     /// <summary>Las salas pedidas y aún vivas (para comprobar que las vistas las sueltan).</summary>
@@ -57,13 +59,23 @@ public sealed class ArteDePrueba(Contrato contrato) : IArteDelPanel
         return s;
     }
 
-    public IArteVivo CrearMiniClawd(double escala)
+    public IArteVivo CrearMini(double escala)
     {
         var pose = contrato.Poses[IdsDeLaApp.PoseMini];
         var p = EscalaPixel.P(escala);
         var imagen = ImagenDeMini?.Invoke(p, escala) ?? Liso(pose.Caja.Ancho * p, pose.Caja.Alto * p, escala, Color.FromRgb(0xD7, 0x77, 0x57));
         return new SalaDePrueba(this, "mini", imagen, pose.Caja.Ancho * p / escala, pose.Caja.Alto * p / escala);
     }
+
+    public IMiradorVivo CrearMirador(double escala, double anchoDip, int altoDeArte, MascotaMontada mascota, Epoca epoca)
+    {
+        var p = EscalaPixel.P(escala) + 1;
+        var ancho = (int)(anchoDip * escala + 0.01) / p * p;
+        return new MiradorDePrueba(this, Liso(ancho, altoDeArte * p, escala, Color.FromRgb(0x9C, 0xB8, 0xD8)), ancho / escala, altoDeArte * p / escala);
+    }
+
+    public BitmapSource Retrato(MascotaMontada mascota, PoseDeMascota pose, string? epoca, Tamano caja, (int X, int Y) pies, double escala) =>
+        Liso(caja.Ancho * EscalaPixel.P(escala), caja.Alto * EscalaPixel.P(escala), escala, Color.FromRgb(0x4F, 0x6F, 0xC8));
 
     public BitmapSource Glifo(string id, double escala, Tema tema) => _colores.GetOrAdd((id, EscalaPixel.P(escala), tema), k =>
     {
@@ -125,8 +137,16 @@ public sealed class ArteDePrueba(Contrato contrato) : IArteDelPanel
         return b;
     }
 
+    /// <summary>El mirador del doble: una imagen lisa, como las salas.</summary>
+    public sealed class MiradorDePrueba(ArteDePrueba arte, ImageSource imagen, double ancho, double alto) : SalaDePrueba(arte, "mirador", imagen, ancho, alto), IMiradorVivo
+    {
+        public void Poner(MascotaMontada mascota, Epoca epoca, bool posa = false) { }
+
+        public void Saludar() { }
+    }
+
     /// <summary>Una sala del doble: guarda la última cuenta que le llegó y si se ha soltado.</summary>
-    public sealed class SalaDePrueba(ArteDePrueba arte, string sala, ImageSource imagen, double ancho, double alto) : ISalaViva
+    public class SalaDePrueba(ArteDePrueba arte, string sala, ImageSource imagen, double ancho, double alto) : ISalaViva
     {
         public string Sala { get; } = sala;
         public ImageSource Imagen { get; } = imagen;

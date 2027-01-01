@@ -34,8 +34,6 @@ const TEMP = (() => {
   function almenas(L, x, y, an) { if (!nieva()) return; const a = 6, n = Math.max(2, Math.round((an + 3) / (a + 3))), hu = (an - n * a) / (n - 1); for (let i = 0; i < n; i++) { const X = Math.round(x + i * (a + hu)); L.r(X, y - 6, a, 1, amb(NIEVE[0])).r(X - 1, y - 5, a + 2, 1, amb(NIEVE[0])).r(X, y - 4, a, 1, amb(NIEVE[1])); } }
 
   /* ── adornos ── */
-  const GORRO = ['.....ww', '..rrrww', '.rrrrd.', 'rrrrrd.', 'wwwwwww'];
-  function gorro(L, x, y, alto, izq, luz) { if (!es('navidad')) return; const A = c => mezcla(c, amb(c), luz ? 0.2 : 0.4), B = K.lienzo(11, 8); B.filas(GORRO, { w: A('#FFF8EC'), r: A('#D8344A'), d: A('#A3203A') }, 2, 2, { espejo: izq }).contorno(amb(O)); L.copiar(B, x - 5 + (izq ? -1 : 1), y - alto - 6); }
   const BOMBILLAS = [['#F0523D', '#FFC0A8'], ['#FFC83D', '#FFF3BF'], ['#4FC46A', '#CFFFD6'], ['#5B9BFF', '#D6E8FF']];
   // Guirnalda de luces entre dos puntos, prendida cada 14 px; se encienden por turnos, despacio
   function guirnalda(L, x0, x1, yDe, t, s) {
@@ -61,5 +59,5 @@ const TEMP = (() => {
   }
   function mariposas(L, t, sitios) { if (!es('primavera') || K.hora() !== 'dia') return; const k = quieto ? 1 : t / 1000; sitios.forEach(([x, y], i) => { const X = Math.round(x + Math.sin(k * 0.5 + i * 2) * 15), Y = Math.round(y + Math.sin(k * 1.1 + i) * 6), c = ['#FFB03A', '#7FB2FF', '#FFFFFF'][i % 3], ab = quieto || Math.floor(k * 6) % 2; if (ab) L.r(X - 2, Y - 1, 2, 2, c).r(X + 1, Y - 1, 2, 2, c).p(X - 1, Y + 1, c).p(X + 1, Y + 1, c); else L.r(X - 1, Y - 1, 1, 2, c).r(X + 1, Y - 1, 1, 2, c); L.r(X, Y - 1, 1, 3, O); }); }
 
-  return { LISTA, NIEVE, hoy: () => deFecha(new Date()), epoca: () => ep, poner: e => { ep = LISTA.includes(e) ? e : deFecha(new Date()); }, es, nieva, pasto, verde, copa, pinocha, flor, nevar, manto, sobreTabla, almenas, gorro, guirnalda, corona, abeto, abetoVivo, muneco, calabaza, aire, mariposas };
+  return { LISTA, NIEVE, hoy: () => deFecha(new Date()), epoca: () => ep, poner: e => { ep = LISTA.includes(e) ? e : deFecha(new Date()); Motor.ponerEpoca(ep); }, es, nieva, pasto, verde, copa, pinocha, flor, nevar, manto, sobreTabla, almenas, guirnalda, corona, abeto, abetoVivo, muneco, calabaza, aire, mariposas };
 })();

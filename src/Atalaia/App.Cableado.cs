@@ -160,6 +160,7 @@ public partial class App
         panel.Mostrado += (_, e) =>
         {
             icono.PanelAbiertoEn = e.Instante;
+            PonerLaMascota();
             PonerRitmo();
             // Por si el complemento se ha quitado o puesto a mano (dos File.Exists, fuera del hilo de la interfaz).
             if (Complemento is { } complemento) Task.Run(() => complemento.Mirar());
@@ -231,6 +232,7 @@ public partial class App
     {
         var icono = IconoBandeja!;
         icono.Terminado = ahora.Terminado;
+        PonerLaMascota();
         if (!_grabandoAtajo && (antes is null || ahora.Atajo != antes.Atajo || ahora.AtajoDeVentana != antes.AtajoDeVentana)) PonerAtajos(ahora);
         if (ahora.OcultarIconos != antes?.OcultarIconos) OcultarIconos(ahora.OcultarIconos);
         if (ahora.ArrancarConWindows != antes?.ArrancarConWindows) AplicarArranque(ahora.ArrancarConWindows);

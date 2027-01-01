@@ -49,6 +49,9 @@ internal sealed class Escena
 
     public Cielo Cielo { get; set; }
 
+    /// <summary>La época de los gorros (una de <c>seasons</c>), o null.</summary>
+    public string? Epoca { get; set; }
+
     /// <summary>
     /// Pinta las capas a 1 × sobre el búfer, que se vacía antes (<c>pintarCapas()</c>), y devuelve el próximo instante en
     /// que cambia la imagen: el de los «then» o el del primer fotograma que cambie.
@@ -76,7 +79,7 @@ internal sealed class Escena
 /// </summary>
 internal static class Compositor
 {
-    public static void Componer(Horno horno, string salaId, EstadoDeSala estado, Tema tema, Cielo cielo, double t, Escena escena)
+    public static void Componer(Horno horno, string salaId, EstadoDeSala estado, Tema tema, Cielo cielo, double t, Escena escena, string? epoca = null)
     {
         var contrato = horno.Contrato;
         var R = contrato.Habitaciones[salaId];
@@ -87,6 +90,7 @@ internal static class Compositor
         var paleta = cerrada ? R.PaletaCerrada : R.Paleta;
         escena.Tema = tema;
         escena.Cielo = cielo;
+        escena.Epoca = epoca;
         bool Vale(Condicion? cuando) => cuando is null || cuando.Cumple(tema, cielo, er);
 
         // 1. Quién se ve: la prioridad elige a los maxVisible que se ven (a igual prioridad, el que entró antes); el
@@ -162,7 +166,7 @@ internal static class Compositor
             capas.Add(new CapaCompuesta
             {
                 Tipo = TipoDeCapa.Pose,
-                Pose = horno.Pose(L.Pose, tema, de, a),
+                Pose = horno.Pose(L.Pose, tema, de, a, epoca),
                 X = x + L.X - pose.Origen.X,
                 Y = y + L.Y - pose.Origen.Y,
                 Desde = desde,

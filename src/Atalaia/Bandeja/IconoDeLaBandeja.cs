@@ -149,6 +149,7 @@ public sealed class IconoDeLaBandeja : IDisposable
             _fuente.Cambio += AlCambiarEstado;
             _vivo.Cambio += AlCambiarFotograma;
             _barra.Cambio += AlCambiarBarra;
+            _iconos.Cambio += AlCambiarLaMascota;
             foreach (var cambio in _ventana.SesionAlArrancar) AlCambiarSesion(cambio);
 
             Anadir();
@@ -405,6 +406,12 @@ public sealed class IconoDeLaBandeja : IDisposable
         if (!_soltado) CambiarAnimacion();
     }
 
+    // Otra mascota, o con gorro: otros HICON al mismo tamaño.
+    private void AlCambiarLaMascota(object? sender, EventArgs e)
+    {
+        if (!_soltado) RehacerIconos(_cache.Lado);
+    }
+
     private int LadoDeAhora() => TamanoDelIcono.Lado(_pppDeLaBarra());
 
     /// <summary>Si la escala de la barra cambió, rehace los HICON al tamaño nuevo y cambia el icono.</summary>
@@ -412,10 +419,15 @@ public sealed class IconoDeLaBandeja : IDisposable
     {
         var lado = LadoDeAhora();
         if (lado == _cache.Lado) return;
+        Registro.Info("Bandeja", $"Tamaño del icono: {_cache.Lado} → {lado} px");
+        RehacerIconos(lado);
+    }
+
+    private void RehacerIconos(int lado)
+    {
         var vieja = _cache;
         _cache = new CacheDeIconos(_iconos, lado);
         _mostrado = 0; // el icono viejo se suelta: hay que mandar el nuevo sí o sí
-        Registro.Info("Bandeja", $"Tamaño del icono: {vieja.Lado} → {lado} px");
         CambiarAnimacion();
         // Primero el icono nuevo y después DestroyIcon de los viejos: la bandeja nunca apunta a uno destruido.
         vieja.Dispose();
@@ -519,6 +531,7 @@ public sealed class IconoDeLaBandeja : IDisposable
         _fuente.Cambio -= AlCambiarEstado;
         _vivo.Cambio -= AlCambiarFotograma;
         _barra.Cambio -= AlCambiarBarra;
+        _iconos.Cambio -= AlCambiarLaMascota;
         _reintento.Stop();
         _vivo.Dispose();
         // Siempre, aunque no conste como puesto: mejor un NIM_DELETE de más que un icono huérfano.

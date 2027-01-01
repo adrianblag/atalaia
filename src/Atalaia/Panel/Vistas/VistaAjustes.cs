@@ -15,7 +15,8 @@ namespace Atalaia.Panel.Vistas;
 
 /// <summary>
 /// Ajustes, una vista dentro del panel (40-pantallas.js, <c>ajustes()</c>): volver y el título; «Cuentas», una tarjeta
-/// plegable por cuenta (nombre, mostrar en el panel y orden) y «Añadir cuenta de Claude…»; «General» (animaciones,
+/// plegable por cuenta (nombre, mostrar en el panel y orden) y «Añadir cuenta de Claude…»; «Mascota», la que hace la guardia
+/// y el botón de cambiarla (<see cref="VistaMascotas"/>); «General» (animaciones,
 /// arrancar con Windows, el atajo y «terminado»); y la versión. Lo que aún no hace nada no se ofrece: «Añadir» sin su
 /// acción y «Arrancar con Windows» hasta que <see cref="EntornoDeAjustes.ArrancarConWindowsDisponible"/>.
 /// Cada cambio va al almacén, y lo que se ve sale del almacén. El teclado es el de la página (<c>navegar()</c>): ↑/↓
@@ -37,6 +38,10 @@ public sealed class VistaAjustes : UserControl
     private readonly BotonPixel _descargar = Botones.Primario(T.Cuenta_Descargar);
     private readonly TextBlock _faltaClaude = Recursos.Texto("", color: "texto-suave", recortar: false);
     private readonly Fila _filaClaude;
+    private readonly VistaMascotas? _mascotas;
+    private readonly RetratoDeMascota _retrato = new(VistaMascotas.Entera.Caja, VistaMascotas.Entera.Centro);
+    private readonly TextBlock _nombreDeMascota = Recursos.Texto("", "nombre");
+    private readonly BotonPixel _cambiarMascota = Botones.DeCaja(T.Ajustes_Cambiar);
     private readonly Segmentos _animaciones = new([T.Ajustes_Siempre, T.Ajustes_ComoWindows, T.Ajustes_Nunca]);
     private readonly NotaDeAjuste _notaAnimaciones = new();
     private readonly Interruptor _arranque = new();
@@ -70,8 +75,10 @@ public sealed class VistaAjustes : UserControl
     /// <param name="pasos">Quién hace lo que pide el botón de lo que le falta a una cuenta (sin ella, solo lo que hay en las acciones).</param>
     /// <param name="anadirCuenta">Abre «Añadir otra cuenta de Claude» bajo el botón dado.</param>
     /// <param name="verPrimerosPasos">Enseña los primeros pasos (sin ella, «Ver los primeros pasos» no se ofrece).</param>
+    /// <param name="mascotas">La pantalla de las mascotas, y <paramref name="verMascotas"/>, quién la abre (sin ellas, no hay «Mascota»).</param>
     public VistaAjustes(AlmacenDeAjustes almacen, EntornoDeAjustes entorno, AccionesDelPanel acciones, Action volver,
-        PasosDeCuenta? pasos = null, Action<FrameworkElement>? anadirCuenta = null, Action? verPrimerosPasos = null)
+        PasosDeCuenta? pasos = null, Action<FrameworkElement>? anadirCuenta = null, Action? verPrimerosPasos = null,
+        VistaMascotas? mascotas = null, Action? verMascotas = null)
     {
         _almacen = almacen;
         _entorno = entorno;
@@ -102,6 +109,20 @@ public sealed class VistaAjustes : UserControl
         Fila.SetEncoger(_faltaClaude, true);
         _filaClaude = new Fila { Children = { new GlifoPixel("claude"), _faltaClaude, _descargar } };
         _filaClaude.ConMedida(Fila.HuecoProperty, "nombre-hueco").ConMedida(MinHeightProperty, "menu-fila").Margen("espaciado-4", null, "espaciado-2");
+
+        // Mascota: la cara, el nombre y el botón de cambiarla.
+        _mascotas = mascotas;
+        Fila.SetCrecer(_nombreDeMascota, true);
+        Fila.SetEncoger(_nombreDeMascota, true);
+        AutomationProperties.SetName(_cambiarMascota, T.Mascota_Cambiar);
+        AutomationProperties.SetHelpText(_cambiarMascota, T.Mascota_Nota);
+        _cambiarMascota.Click += (_, _) => verMascotas?.Invoke();
+        var filaMascota = new Fila { Children = { _retrato, _nombreDeMascota, _cambiarMascota } };
+        filaMascota.ConMedida(Fila.HuecoProperty, "espaciado-4");
+        var notaMascota = new NotaDeAjuste { Texto = T.Mascota_Nota };
+        notaMascota.Margen(null, "espaciado-4", null, "espaciado-3");
+        var mascota = Seccion(T.Mascota_Titulo, Tarjeta(Cuerpo(conRaya: false, filaMascota, notaMascota)).Raiz);
+        mascota.Visibility = mascotas is null ? Visibility.Collapsed : Visibility.Visible;
 
         // General.
         AutomationProperties.SetName(_animaciones, T.Ajustes_Animaciones);
@@ -182,7 +203,7 @@ public sealed class VistaAjustes : UserControl
         _filaPrimeros.ConMedida(MinHeightProperty, "menu-fila").Margen("px:tarjeta-marco+espaciado-4", null, "px:tarjeta-marco+espaciado-4");
         _filaPrimeros.Visibility = verPrimerosPasos is null ? Visibility.Collapsed : Visibility.Visible;
 
-        Content = new Pila { Children = { cabecera, Seccion(T.Ajustes_Cuentas, _cuentas, _filaAnadir, _filaClaude), Seccion(T.Ajustes_General, general), Seccion(T.Ajustes_AbrirAtalaia, abrir), ventana, version, cajaDeNota, _filaMal, _filaPrimeros } };
+        Content = new Pila { Children = { cabecera, Seccion(T.Ajustes_Cuentas, _cuentas, _filaAnadir, _filaClaude), mascota, Seccion(T.Ajustes_General, general), Seccion(T.Ajustes_AbrirAtalaia, abrir), ventana, version, cajaDeNota, _filaMal, _filaPrimeros } };
         PreviewKeyDown += AlPulsarTecla;
         _almacen.Cambio += (_, _) => Pedir();
         _entorno.Cambio += (_, _) => Pedir();
@@ -236,6 +257,13 @@ public sealed class VistaAjustes : UserControl
     {
         Refrescar();
         Dispatcher.BeginInvoke(() => Navegacion.Enfocar(_primeros, EntradaReciente.EsTeclado), DispatcherPriority.Loaded);
+    }
+
+    /// <summary>Vuelve de las mascotas: el foco, en «Cambiar».</summary>
+    internal void MostrarMascota()
+    {
+        Refrescar();
+        Dispatcher.BeginInvoke(() => Navegacion.Enfocar(_cambiarMascota, EntradaReciente.EsTeclado), DispatcherPriority.Loaded);
     }
 
     /// <summary>Vuelve de «Algo va mal»: el foco, en «Contar un problema».</summary>
@@ -300,6 +328,12 @@ public sealed class VistaAjustes : UserControl
         AutomationProperties.SetHelpText(_descargar, falta?.Motivo ?? "");
         _filaClaude.ToolTip = falta?.Motivo is { Length: > 0 } motivo ? motivo : null;
 
+        if (_mascotas is not null)
+        {
+            var (quien, gorro, nombre) = _mascotas.Puesta;
+            _retrato.Poner(quien, gorro);
+            _nombreDeMascota.Text = nombre;
+        }
         var g = ajustes.General;
         _animaciones.Elegido = g.Animaciones switch { ModoAnimaciones.Siempre => 0, ModoAnimaciones.ComoWindows => 1, _ => 2 };
         _notaAnimaciones.Texto = g.Animaciones == ModoAnimaciones.ComoWindows
@@ -568,6 +602,7 @@ public sealed class VistaAjustes : UserControl
         }
         if (_filaAnadir.Visibility == Visibility.Visible) filas.Add([_anadir]);
         if (_filaClaude.Visibility == Visibility.Visible) filas.Add([_descargar]);
+        if (_mascotas is not null) filas.Add([_cambiarMascota]);
         if (_filaIdioma.Visibility == Visibility.Visible && _idioma.BotonElegido is { } idioma) filas.Add([idioma]);
         if (_animaciones.BotonElegido is { } elegido) filas.Add([elegido]);
         if (_filaArranque.Visibility == Visibility.Visible) filas.Add([_arranque]);

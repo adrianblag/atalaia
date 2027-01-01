@@ -1,25 +1,38 @@
 using System.Collections.Immutable;
 using System.Runtime.InteropServices;
 using Atalaia.Diorama;
+using Atalaia.Mascotas;
 
 namespace Atalaia.Motor;
 
 /// <summary>
-/// Los fotogramas del icono de la bandeja (ESQUEMA §11). Cada píxel del icono es un píxel
-/// físico: no usan P. Los iconos de la barra oscura salen de la mitad oscura de la paleta <c>bandeja</c>. En caché.
-/// Solo en el hilo de la interfaz.
+/// Los fotogramas del icono de la bandeja (ESQUEMA §11 y §17): la mascota elegida, con el gorro de la época, en el sitio
+/// del Clawd de <c>tray.icons</c> (<see cref="Taller.Icono"/>). Cada píxel del icono es un píxel físico: no usan P. En
+/// caché hasta que cambian la mascota o la época. Solo en el hilo de la interfaz.
 /// </summary>
 public sealed class IconosDelMotor
 {
-    private readonly Horno _horno;
+    private readonly Contrato _contrato;
     private readonly Dictionary<(int Tamano, Barra Barra, EstadoIcono Estado), AnimacionDeIcono> _cache = [];
     private readonly ImmutableArray<int> _disponibles;
+    private MascotaMontada _mascota;
+    private string? _epoca;
 
-    internal IconosDelMotor(Horno horno)
+    internal IconosDelMotor(Contrato contrato, MascotaMontada mascota)
     {
-        _horno = horno;
-        var bandeja = horno.Contrato.Bandeja;
+        (_contrato, _mascota) = (contrato, mascota);
+        var bandeja = contrato.Bandeja;
         _disponibles = [.. bandeja.Dibujados.Concat(bandeja.Derivados.Select(d => d.Tamano)).Distinct().Order()];
+    }
+
+    /// <summary>Ha cambiado la mascota o la época: todas las animaciones son otras.</summary>
+    public event EventHandler? Cambio;
+
+    internal void Poner(MascotaMontada mascota, string? epoca)
+    {
+        (_mascota, _epoca) = (mascota, epoca);
+        _cache.Clear();
+        Cambio?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>Los tamaños que hay dibujados o derivados (16, 20, 24, 28, 32, 36, 40 y 48), de menor a mayor.</summary>
@@ -45,7 +58,7 @@ public sealed class IconosDelMotor
 
     private AnimacionDeIcono Crear(int tamano, Barra barra, EstadoIcono estado)
     {
-        var bandeja = _horno.Contrato.Bandeja;
+        var bandeja = _contrato.Bandeja;
         var elegido = _disponibles[0];
         foreach (var d in _disponibles)
             if (d <= tamano) elegido = d;
@@ -55,22 +68,16 @@ public sealed class IconosDelMotor
         var margen = (derivado?.Margen ?? 0) + (tamano - elegido) / 2;   // con 15 o menos, negativo: se recorta
         var poseId = bandeja.Pose(lado, barra, estado)
             ?? throw new InvalidOperationException($"La bandeja no tiene la pose {lado}/{barra.ComoJson()}/{estado.ComoJson()}");
-        // La barra decide la paleta como el tema decide la del panel: oscura con la barra oscura.
-        var pose = _horno.Pose(poseId, barra == Barra.Oscuro ? Tema.Oscuro : Tema.Claro);
+        var pose = _contrato.Poses[poseId];
 
         // Una imagen por fotograma de la pose (frames), solo de los que usa la secuencia.
         var imagenes = new byte[pose.Fotogramas.Length][];
-        var bufer = new uint[lado * lado];
-        foreach (var f in pose.Pose.Secuencia.Distinct())
-        {
-            Array.Clear(bufer);
-            foreach (var s in pose.Fotogramas[f]) Horno.Estampar(bufer, lado, lado, s.Normal, s.X, s.Y);
-            imagenes[f] = Volcar(bufer, lado, k, margen, tamano);
-        }
+        foreach (var f in pose.Secuencia.Distinct())
+            imagenes[f] = Volcar(Taller.Icono(_contrato, _mascota, lado, barra, estado, f, _epoca), lado, k, margen, tamano);
 
         // Los pasos seguidos con la misma imagen van juntos (no cruzan el final del ciclo).
-        var seq = pose.Pose.Secuencia;
-        var msPaso = 1000.0 / pose.Pose.Fps;
+        var seq = pose.Secuencia;
+        var msPaso = 1000.0 / pose.Fps;
         var fotogramas = ImmutableArray.CreateBuilder<FotogramaDeIcono>();
         var pasoAFotograma = new int[seq.Length];
         for (var i = 0; i < seq.Length;)
@@ -80,7 +87,7 @@ public sealed class IconosDelMotor
             fotogramas.Add(new FotogramaDeIcono(seq[i], TimeSpan.FromMilliseconds((j - i) * msPaso), imagenes[seq[i]]));
             i = j;
         }
-        return new AnimacionDeIcono(tamano, barra, estado, pose.Pose, fotogramas.ToImmutable(), pasoAFotograma);
+        return new AnimacionDeIcono(tamano, barra, estado, pose, fotogramas.ToImmutable(), pasoAFotograma);
     }
 
     /// <summary>El búfer de base × base ampliado k veces, en un lienzo de tamaño × tamaño con su esquina en (margen, margen).</summary>

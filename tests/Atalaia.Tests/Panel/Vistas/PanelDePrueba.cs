@@ -13,6 +13,7 @@ using Atalaia.Motor;
 using Atalaia.Panel.Ventana;
 using Atalaia.Panel.Vistas;
 using Atalaia.Panel.Vistas.Primitivas;
+using Atalaia.Aldea;
 using Atalaia.Tests.Motor;
 
 namespace Atalaia.Tests.Panel.Vistas;
@@ -47,13 +48,14 @@ internal sealed class PanelDePrueba : IAnfitrionDelPanel, IDisposable
     private readonly MotorDePrueba _motor;
 
     public PanelDePrueba(AccionesDelPanel acciones, IReadOnlyList<Cuenta> cuentas, AppsDelEquipo? apps = null, Action<EntornoDeAjustes>? entorno = null,
-        bool primerosPasos = true, Tema tema = Tema.Claro, int alto = 700, double escala = 1)
+        bool primerosPasos = true, Tema tema = Tema.Claro, int alto = 700, double escala = 1, DateTimeOffset? ahora = null)
     {
         _escala = escala;
         var contrato = MotorDePrueba.Contrato;
-        _motor = new MotorDePrueba(ModoAnimaciones.Nunca, new DateTimeOffset(2026, 12, 3, 12, 41, 0, TimeSpan.Zero), TimeZoneInfo.Utc);
+        _motor = new MotorDePrueba(ModoAnimaciones.Nunca, ahora ?? new DateTimeOffset(2026, 12, 3, 12, 41, 0, TimeSpan.Zero), TimeZoneInfo.Utc);
         _motor.MotorDelDiorama.Tema = tema;
-        Almacen.Cambiar(a => a with { General = a.General with { PrimerosPasos = primerosPasos } });
+        _motor.MotorDelDiorama.Epoca = Epocas.De(DateOnly.FromDateTime(_motor.Tiempo.GetUtcNow().DateTime)).ConGorros(contrato);
+        Almacen.Cambiar(a => a with { General = a.General with { PrimerosPasos = primerosPasos, MascotaVista = true } });
         Estado = new FuenteQueCambia(new Instantanea([.. cuentas]) { Apps = apps });
         Entorno.Apps = apps;
         Entorno.Cuentas = [.. cuentas.Where(c => !c.Terminal).Select(Ficha)];
@@ -140,6 +142,15 @@ internal sealed class PanelDePrueba : IAnfitrionDelPanel, IDisposable
     public void AbrirVista(Action volver) => _capas.AbrirVista(volver);
 
     public bool Volver() => _capas.Volver();
+
+    /// <summary>Pasa el tiempo; si con él cambia la época, el motor se entera y la vista también, como en la app.</summary>
+    public void Pasar(TimeSpan cuanto)
+    {
+        _motor.Tiempo.Ms += cuanto.TotalMilliseconds;
+        _motor.MotorDelDiorama.Epoca = Epocas.De(DateOnly.FromDateTime(_motor.Tiempo.GetUtcNow().DateTime)).ConGorros(MotorDePrueba.Contrato);
+        Vista.MirarLaEpoca();
+        Asentar();
+    }
 
     public void Asentar()
     {

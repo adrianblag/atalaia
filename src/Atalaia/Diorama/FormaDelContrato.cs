@@ -16,13 +16,25 @@ internal static class FormaDelContrato
     private static readonly string[] Capa = ["z", "when?", "pose", "x", "y"];
     private static readonly string[] Cuando = ["theme?", "sky?", "state?"];
 
+    private static readonly string[] Trozo = ["x", "y", "rows"];
+
+    // Las mascotas: las figuras, sus miniaturas y sus tallas de la bandeja, y el cuerpo del personaje a medida.
+    private static readonly string[] DibujosDeMascota =
+    [
+        "mascots.figures.*", "mascots.figures.*.mini", "mascots.figures.*.sizes.*",
+        "mascots.builder.body", "mascots.builder.body.mini", "mascots.builder.body.sizes.*",
+    ];
+
     private static readonly FrozenSet<string> Diccionarios = new[]
     {
         "palettes", "palettes.*", "sprites", "poses", "occupants", "occupants.*.states", "rooms",
         "rooms.*.windows[].skies", "rooms.*.slots[].lights", "rooms.*.slots[].lights.*.lit",
         "composition.lightBySlotState", "tray.icons", "tray.icons.*", "tray.icons.*.*", "tray.barColors",
         "glyphs", "tokens.colors", "tokens.fonts", "tokens.sizes", "tokens.pixels", "tokens.motion",
-    }.ToFrozenSet(StringComparer.Ordinal);
+        "seasons", "seasons.*.hats", "mascots.figures", "mascots.figures.*.drawn", "mascots.figures.*.sizes",
+        "mascots.builder.inks", "mascots.builder.ramps", "mascots.builder.colors", "mascots.builder.colors.*", "mascots.builder.colorOrder",
+        "mascots.builder.slots", "mascots.builder.slots.*.options", "mascots.builder.slots.*.options.*.sleeves", "mascots.builder.presets",
+    }.Concat(DibujosDeMascota.SelectMany(d => new[] { d + ".hats", d + ".off", d + ".moves" })).ToFrozenSet(StringComparer.Ordinal);
 
     private static readonly FrozenDictionary<string, string[]> Registros = CrearRegistros();
 
@@ -36,7 +48,7 @@ internal static class FormaDelContrato
     {
         var r = new Dictionary<string, string[]>(StringComparer.Ordinal)
         {
-            [""] = ["version", "pixel", "palettes", "sprites", "poses", "occupants", "rooms", "composition", "sky", "tray", "glyphs", "tokens"],
+            [""] = ["version", "pixel", "palettes", "sprites", "poses", "occupants", "rooms", "composition", "sky", "tray", "seasons", "mascots", "glyphs", "tokens"],
             ["pixel"] = ["base", "rounding", "table"],
             ["pixel.table[]"] = ["scale", "p"],
             ["sprites.*"] = ["palette", "anchor", "rows"],
@@ -69,7 +81,30 @@ internal static class FormaDelContrato
             ["tokens.fonts.*"] = ["family", "fallback", "size", "weight", "lineHeight", "tabular"],
             ["tokens.motion.*"] = ["ms", "steps", "repeat"],
             ["tokens.contrast[]"] = ["fg", "bg", "min", "kind"],
+            ["seasons.*"] = ["hats"],
+            ["seasons.*.hats.*"] = ["sprite", "x", "y"],
+            ["mascots"] = ["default", "order", "hat", "figures", "builder"],
+            ["mascots.figures.*.drawn.*"] = ["drop", "rows"],
+            ["mascots.builder"] = ["inks", "ramps", "colors", "colorOrder", "layers", "slots", "body", "presets"],
+            ["mascots.builder.slots.*"] = ["order", "options"],
+            ["mascots.builder.presets.*"] = ["skin", "hair", "hairColor", "face", "beard", "glasses", "hat", "hatColor", "top", "topColor", "bottom", "bottomColor", "extra", "extraColor"],
         };
+        string[] pieza = ["body?", "behind?", "crown?", "front?"];
+        const string opcion = "mascots.builder.slots.*.options.*";
+        r[opcion] = [.. pieza, "shows?", "sleeves?", "mini"];
+        r[opcion + ".mini"] = pieza;
+        foreach (var p in pieza) r[$"{opcion}.{p.TrimEnd('?')}[]"] = r[$"{opcion}.mini.{p.TrimEnd('?')}[]"] = Trozo;
+        foreach (var d in DibujosDeMascota)
+        {
+            string[] comunes = ["rows", "behind?", "over?", "front?", "eyes", "hats", "off?"];
+            r[d] = d.EndsWith(".mini", StringComparison.Ordinal) || d.EndsWith(".sizes.*", StringComparison.Ordinal)
+                ? [.. comunes, "moves?"]
+                : [.. comunes, "palette?", "waist", "spyglass", "arms", "drawn?", "icon?", "mini", "sizes?"];
+            r[d + ".eyes"] = ["closed", "tired", "happy"];
+            r[d + ".arms"] = ["half", "up"];
+            foreach (var t in (string[])["behind", "over", "front", "icon", "eyes.closed", "eyes.tired", "eyes.happy", "arms.half", "arms.up", "hats.*", "moves.*"])
+                r[$"{d}.{t}[]"] = Trozo;
+        }
         // Toda capa y todo parche admite «when» con la misma forma.
         foreach (var (ruta, campos) in r.ToArray())
             if (ReferenceEquals(campos, Parche) || ReferenceEquals(campos, Capa)) r[ruta + ".when"] = Cuando;

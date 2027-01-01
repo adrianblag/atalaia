@@ -10,7 +10,7 @@ internal readonly record struct Vuelo(string IdDeCuenta, double Ms);
 /// <summary>Lo que cambia de un fotograma a otro sin tocar la ladera.</summary>
 /// <param name="Elegida">El id de la cuenta con la ficha abierta.</param>
 /// <param name="Encima">El de la que está bajo el ratón o con el foco.</param>
-/// <param name="Saludo">Ms desde que le has pulsado a Clawd sin que señale a nadie, o null.</param>
+/// <param name="Saludo">Ms desde que le has pulsado al vigía sin que señale a nadie, o null.</param>
 internal sealed record Momento(double T, Vuelo? Vuelo = null, double? Saludo = null, string? Elegida = null, string? Encima = null);
 
 /// <summary>
@@ -20,10 +20,10 @@ internal sealed record Momento(double T, Vuelo? Vuelo = null, double? Saludo = n
 /// </summary>
 internal sealed class EscenaDeAldea
 {
-    /// <summary>Cuánto mira Clawd a cada cuenta que te espera, cuando son varias.</summary>
+    /// <summary>Cuánto mira el vigía a cada cuenta que te espera, cuando son varias.</summary>
     public const double Turno = 5000;
 
-    /// <summary>Lo que dura el vuelo de la gaviota, y hasta cuándo mira Clawd la casa de la que salió.</summary>
+    /// <summary>Lo que dura el vuelo de la gaviota, y hasta cuándo mira el vigía la casa de la que salió.</summary>
     public const double DuracionDelVuelo = 6000, MiradaAlVuelo = 7000;
 
     private readonly Horno _horno;
@@ -81,7 +81,7 @@ internal sealed class EscenaDeAldea
 
     public PuntosDeCasa Puntos(int indice) => _casas[indice].P;
 
-    /// <summary>A quién mira Clawd en el último fotograma, y la esquina y el tamaño de su letrero.</summary>
+    /// <summary>A quién mira el vigía en el último fotograma, y la esquina y el tamaño de su letrero.</summary>
     public Mirada? Mira { get; private set; }
 
     public (int X, int Y, int W, int H) Letrero { get; private set; }
@@ -385,7 +385,7 @@ internal sealed class EscenaDeAldea
             L.R(fx - 1, fy - 1, 4, 2, 0xFFF6C8).R(fx - 5, fy, 3, 1, 0xFFD36B).R(fx + 4, fy, 3, 1, 0xFFD36B).R(fx - 9, fy, 2, 1, 0xB98F5A).R(fx + 9, fy, 2, 1, 0xB98F5A);
         }
 
-        /* la torre: mástil, brasero y Clawd de guardia */
+        /* la torre: mástil, brasero y la mascota de guardia */
         var mx = x + an - 6;
         var arde = _vigia == EstadoDelVigia.Espera;
         L.R(mx - 1, ty - 27, 3, 24, A.Amb(Dibujos.O)).R(mx, ty - 26, 1, 23, A.Amb(0xA8703F)).R(mx - 1, ty - 28, 3, 2, A.Amb(0xD79A35));
@@ -441,7 +441,7 @@ internal sealed class EscenaDeAldea
         if (!c.SalaCompuesta || t >= c.Sala.Cambio)
         {
             if (c.Bufer.Length == 0) c.Bufer = new uint[ancho * alto];
-            Compositor.Componer(_horno, sala, c.K.Cuenta.EnSala, _arte.Tema, _arte.Hora, t, c.Sala);
+            Compositor.Componer(_horno, sala, c.K.Cuenta.EnSala, _arte.Tema, _arte.Hora, t, c.Sala, _arte.Gorros);
             c.SalaCompuesta = true;
         }
         c.Sala.Pintar(c.Bufer, ancho, alto, t, !_arte.Quieto);

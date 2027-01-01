@@ -1,4 +1,5 @@
 using Atalaia.Diorama;
+using Atalaia.Mascotas;
 using Atalaia.Motor;
 using static Atalaia.Aldea.Azar;
 
@@ -14,13 +15,14 @@ namespace Atalaia.Aldea;
 /// (ventanas, faroles, la luna) no pasa. Convenio: g es la y del suelo, la primera fila de hierba bajo la casa.
 /// No comparte nada entre instancias: cada hilo, la suya.
 /// </remarks>
-internal sealed partial class Dibujos(Horno horno, Cielo hora, Tema tema, Epoca epoca, bool quieto)
+internal sealed partial class Dibujos(Horno horno, Cielo hora, Tema tema, Epoca epoca, bool quieto, MascotaMontada mascota)
 {
     /// <summary>El contorno ciruela de todo lo que está cerca.</summary>
     public const uint O = 0x2A2238;
 
     private readonly Dictionary<(uint Color, double Distancia), uint> _ambiente = [];
     private readonly Dictionary<(string Sprite, double Luz), Horneado> _sprites = [];
+    private readonly Dictionary<(PoseDeMascota Pose, double Luz), Horneado> _poses = [];
 
     /// <summary>Cómo tiñe un color: a la hora, a una distancia o con la luz de una casa.</summary>
     private delegate uint Tinte(uint color);
@@ -30,6 +32,9 @@ internal sealed partial class Dibujos(Horno horno, Cielo hora, Tema tema, Epoca 
     public Tema Tema { get; } = tema;
 
     public Epoca Epoca { get; } = epoca;
+
+    /// <summary>La época, si hay gorros para ella: el de la mascota y los de Clawd y Arco en sus casas.</summary>
+    public string? Gorros { get; } = epoca.ConGorros(horno.Contrato);
 
     /// <summary>Sin movimiento: cada cosa enseña un momento fijo y completo.</summary>
     public bool Quieto { get; } = quieto;
@@ -74,17 +79,36 @@ internal sealed partial class Dibujos(Horno horno, Cielo hora, Tema tema, Epoca 
     {
         if (!_sprites.TryGetValue((id, luz), out var h))
         {
-            h = horno.Sprite(id, null, Tema);
-            if (luz != 0)
-            {
-                var px = (uint[])h.Pixeles.Clone();
-                for (var i = 0; i < px.Length; i++)
-                    if (px[i] != 0) px[i] = 0xFF000000 | Mezcla(px[i] & 0xFFFFFF, Amb(px[i] & 0xFFFFFF), luz);
-                h = new Horneado(h.Ancho, h.Alto, h.AnclaX, h.AnclaY, px);
-            }
+            h = ALaLuz(horno.Sprite(id, null, Tema), luz);
             _sprites.Add((id, luz), h);
         }
         L.Copiar(h, x, y, espejo);
+    }
+
+    /// <summary>La mascota en una pose, con los pies en (x, y) y el gorro de la época.</summary>
+    private void Mascota(Lienzo L, PoseDeMascota pose, int x, int y, double luz, bool espejo = false)
+    {
+        var h = Foto(pose, luz);
+        L.Copiar(h, x - (espejo ? h.Ancho - h.AnclaX : h.AnclaX), y - h.AnclaY, espejo);
+    }
+
+    private Horneado Foto(PoseDeMascota pose, double luz)
+    {
+        if (!_poses.TryGetValue((pose, luz), out var h))
+        {
+            h = ALaLuz(Horno.Hornear(Taller.Pose(mascota.Figura, pose, Gorros), mascota.Colores), luz);
+            _poses.Add((pose, luz), h);
+        }
+        return h;
+    }
+
+    private Horneado ALaLuz(Horneado h, double luz)
+    {
+        if (luz == 0) return h;
+        var px = (uint[])h.Pixeles.Clone();
+        for (var i = 0; i < px.Length; i++)
+            if (px[i] != 0) px[i] = 0xFF000000 | Mezcla(px[i] & 0xFFFFFF, Amb(px[i] & 0xFFFFFF), luz);
+        return new Horneado(h.Ancho, h.Alto, h.AnclaX, h.AnclaY, px);
     }
 
     /// <summary>Un fotograma de <paramref name="cada"/> ms (0 sin movimiento).</summary>

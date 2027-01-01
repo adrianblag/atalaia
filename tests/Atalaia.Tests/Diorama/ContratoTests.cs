@@ -9,7 +9,7 @@ public class ContratoTests
     [Fact]
     public void El_contrato_incrustado_carga_y_valida()
     {
-        Assert.Equal(2, C.Version);
+        Assert.Equal(3, C.Version);
         Assert.Equal(["despacho", "dormitorio", "espacio", "estudio"], C.Habitaciones.Keys.Order(StringComparer.Ordinal));
         Assert.Equal(["arco", "clawd"], C.Ocupantes.Keys.Order(StringComparer.Ordinal));
         Assert.Empty(ValidadorContrato.Validar(C));

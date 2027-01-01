@@ -145,7 +145,7 @@ const Panel = (() => {
 
     /* cabecera de una línea */
     const head = el('div', 'p-head');
-    head.appendChild(Motor.lienzoPose('mini.parpadeo', { escala }));
+    head.appendChild(Motor.lienzoMini({ escala }));
     head.lastChild.setAttribute('aria-hidden', 'true'); head.lastChild.title = 'Atalaia';
     head.appendChild(el('h3', null, 'Atalaia'));
     const nEspera = lista.reduce((n, c) => n + cuantas(c, 'espera'), 0), nLimite = lista.filter(c => c.limite).length;

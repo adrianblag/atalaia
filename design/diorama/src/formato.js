@@ -1,7 +1,7 @@
 'use strict';
 /* Dueño: arquitecto.
  *
- * Esquema del contrato (diorama.json v2), ensamblado de los módulos y escritor
+ * Esquema del contrato (diorama.json v3), ensamblado de los módulos y escritor
  * del JSON con diffs legibles:
  *   - una fila de sprite por línea («rows»), un fotograma por línea («frames»);
  *   - arrays de números siempre en una línea;
@@ -12,7 +12,7 @@
  */
 const U = require('./util');
 
-const VERSION = 2;
+const VERSION = 3;
 const ANCHO = 100;
 
 /* ───────────── esquema ─────────────
@@ -21,14 +21,19 @@ const ANCHO = 100;
 const PATCH = ['z?', 'when?', 'x', 'y', 'rows'];
 const LAYER = ['z', 'when?', 'pose', 'x', 'y'];
 const WHEN = ['theme?', 'sky?', 'state?'];
+// Un trozo de dibujo de una mascota: sin plano ni condiciones (en sus filas, el espacio deja lo que había).
+const TROZO = ['x', 'y', 'rows'];
 const DICCIONARIOS = new Set([
   'palettes', 'palettes.*', 'sprites', 'poses', 'occupants', 'occupants.*.states', 'rooms',
   'rooms.*.windows[].skies', 'rooms.*.slots[].lights', 'rooms.*.slots[].lights.*.lit',
   'composition.lightBySlotState', 'tray.icons', 'tray.icons.*', 'tray.icons.*.*', 'tray.barColors',
-  'glyphs', 'tokens.colors', 'tokens.fonts', 'tokens.sizes', 'tokens.pixels', 'tokens.motion'
+  'glyphs', 'tokens.colors', 'tokens.fonts', 'tokens.sizes', 'tokens.pixels', 'tokens.motion',
+  'seasons', 'seasons.*.hats', 'mascots.figures', 'mascots.figures.*.drawn', 'mascots.figures.*.sizes',
+  'mascots.builder.inks', 'mascots.builder.ramps', 'mascots.builder.colors', 'mascots.builder.colors.*', 'mascots.builder.colorOrder', 'mascots.builder.slots',
+  'mascots.builder.slots.*.options', 'mascots.builder.slots.*.options.*.sleeves', 'mascots.builder.presets'
 ]);
 const REGISTROS = {
-  '': ['version', 'pixel', 'palettes', 'sprites', 'poses', 'occupants', 'rooms', 'composition', 'sky', 'tray', 'glyphs', 'tokens'],
+  '': ['version', 'pixel', 'palettes', 'sprites', 'poses', 'occupants', 'rooms', 'composition', 'sky', 'tray', 'seasons', 'mascots', 'glyphs', 'tokens'],
   'pixel': ['base', 'rounding', 'table'],
   'pixel.table[]': ['scale', 'p'],
   'sprites.*': ['palette', 'anchor', 'rows'],
@@ -56,6 +61,13 @@ const REGISTROS = {
   'sky.months[]': ['sunrise', 'sunset'],
   'tray': ['drawn', 'bars', 'barColors', 'states', 'optionalStates', 'icons', 'derived'],
   'tray.derived[]': ['size', 'from', 'scale', 'pad'],
+  'seasons.*': ['hats'],
+  'seasons.*.hats.*': ['sprite', 'x', 'y'],
+  'mascots': ['default', 'order', 'hat', 'figures', 'builder'],
+  'mascots.figures.*.drawn.*': ['drop', 'rows'],
+  'mascots.builder': ['inks', 'ramps', 'colors', 'colorOrder', 'layers', 'slots', 'body', 'presets'],
+  'mascots.builder.slots.*': ['order', 'options'],
+  'mascots.builder.presets.*': ['skin', 'hair', 'hairColor', 'face', 'beard', 'glasses', 'hat', 'hatColor', 'top', 'topColor', 'bottom', 'bottomColor', 'extra', 'extraColor'],
   'glyphs.*': ['mono', 'palette?', 'box', 'rows'],
   'tokens': ['colors', 'fonts', 'sizes', 'pixels', 'motion', 'contrast'],
   'tokens.fonts.*': ['family', 'fallback', 'size', 'weight', 'lineHeight', 'tabular'],
@@ -65,6 +77,19 @@ const REGISTROS = {
 // Toda capa y todo parche admite «when» con la misma forma (en el fondo y en los cielos,
 // validar.js lo prohíbe con un mensaje propio).
 Object.keys(REGISTROS).forEach(r => { if (REGISTROS[r] === PATCH || REGISTROS[r] === LAYER) REGISTROS[r + '.when'] = WHEN; });
+// Las mascotas: una figura entera, su miniatura, sus tallas de la bandeja y las piezas del creador.
+const PIEZA = ['body?', 'behind?', 'crown?', 'front?'];
+function dibujo(ruta, extra) {   // lo que tienen en común una figura y sus dibujos pequeños
+  REGISTROS[ruta] = ['rows', 'behind?', 'over?', 'front?', 'eyes', 'hats', 'off?'].concat(extra);
+  ['behind', 'over', 'front', 'icon', 'eyes.closed', 'eyes.tired', 'eyes.happy', 'arms.half', 'arms.up', 'hats.*', 'moves.*'].forEach(k => { REGISTROS[ruta + '.' + k + '[]'] = TROZO; });
+  REGISTROS[ruta + '.eyes'] = ['closed', 'tired', 'happy']; REGISTROS[ruta + '.arms'] = ['half', 'up'];
+  ['hats', 'off', 'moves'].forEach(k => DICCIONARIOS.add(ruta + '.' + k));
+}
+['mascots.figures.*', 'mascots.builder.body'].forEach(r => {
+  dibujo(r, ['palette?', 'waist', 'spyglass', 'arms', 'drawn?', 'icon?', 'mini', 'sizes?']); dibujo(r + '.mini', ['moves?']); dibujo(r + '.sizes.*', ['moves?']);
+});
+REGISTROS['mascots.builder.slots.*.options.*'] = PIEZA.concat('shows?', 'sleeves?', 'mini'); REGISTROS['mascots.builder.slots.*.options.*.mini'] = PIEZA;
+['', 'mini.'].forEach(m => ['body', 'behind', 'crown', 'front'].forEach(k => { REGISTROS['mascots.builder.slots.*.options.*.' + m + k + '[]'] = TROZO; }));
 // Números que pueden llevar decimales; los demás tienen que ser enteros.
 const DECIMALES = new Set(['pixel.table[].scale', 'tokens.fonts.*.size', 'tokens.fonts.*.lineHeight', 'tokens.sizes.*', 'tokens.contrast[].min']);
 
@@ -86,7 +111,7 @@ const PIXEL = { base: 2, rounding: 'awayFromZero', table: [1, 1.25, 1.5, 1.75, 2
 
 /* ───────────── ensamblado ───────────── */
 const COMPARTIDAS = ['palettes', 'sprites', 'poses'];
-const EXCLUSIVAS = ['occupants', 'rooms', 'composition', 'sky', 'tray', 'glyphs', 'tokens'];
+const EXCLUSIVAS = ['occupants', 'rooms', 'composition', 'sky', 'tray', 'seasons', 'mascots', 'glyphs', 'tokens'];
 // partes: [{dueno, prefijos, salida}] → {datos, errores}
 function ensamblar(partes) {
   const errores = [], datos = { version: VERSION, pixel: PIXEL };

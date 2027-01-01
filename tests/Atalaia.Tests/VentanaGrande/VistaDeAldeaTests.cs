@@ -11,11 +11,14 @@ using Atalaia.Estado;
 using Atalaia.Motor;
 using Atalaia.Panel.Vistas;
 using Atalaia.Panel.Vistas.Primitivas;
+using Atalaia.Tests.Bandeja;
 using Atalaia.Tests.Panel.Vistas;
 using Atalaia.VentanaGrande;
 
 namespace Atalaia.Tests.VentanaGrande;
 
+// Sin otras pruebas a la vez: con el equipo cargado, WPF hace la foto antes de haber volcado todas las losetas
+[Collection(SinParalelo.Nombre)]
 public sealed class VistaDeAldeaTests
 {
     private static void Con(Action<AldeaDePrueba> cuerpo, int ancho = 1920, int alto = 1032, int cuentas = 4, string escenario = "normal", bool quieto = true, bool contrasteAlto = false) => HiloSta.Ejecutar(() =>

@@ -13,7 +13,7 @@ using Xunit.Abstractions;
 namespace Atalaia.Tests.Motor;
 
 /// <summary>
-/// El motor de C# frente al motor JS del boceto, píxel a píxel: salas, iconos, glifos, mini Clawd, cielo y las salas
+/// El motor de C# frente al motor JS del boceto, píxel a píxel: salas (también con los gorros de la época), iconos, glifos, el mini de Clawd, cielo y las salas
 /// del panel de <c>--demo</c>. Las referencias las saca <c>Oro/generar.js</c> (se regeneran si cambia el diseño).
 /// </summary>
 [Collection(ColeccionDelMotor.Nombre)]
@@ -35,6 +35,7 @@ public class OroTests(ITestOutputHelper salida)
         var p = caso.GetProperty("p").GetInt32();
         using var m = new MotorDePrueba(caso.GetProperty("quieto").GetBoolean() ? ModoAnimaciones.Nunca : ModoAnimaciones.Siempre);
         m.Tiempo.Ms = caso.GetProperty("t").GetDouble();
+        m.MotorDelDiorama.Epoca = caso.GetProperty("epoca").GetString();
         using var sala = m.MotorDelDiorama.CrearSala(caso.GetProperty("sala").GetString()!, Oro.Escala(p), p,
             Oro.LeerTema(caso.GetProperty("tema").GetString()!), Oro.LeerCielo(caso.GetProperty("cielo").GetString()!));
         sala.Cambiar(new EstadoDeSala(Oro.LeerSala(caso.GetProperty("room").GetString()!),
@@ -54,6 +55,8 @@ public class OroTests(ITestOutputHelper salida)
         var barra = caso.GetProperty("barra").GetString() == "oscuro" ? Barra.Oscuro : Barra.Claro;
         Assert.True(Tablas.EstadoIcono.TryValor(caso.GetProperty("estado").GetString()!, out var estado));
         using var m = new MotorDePrueba();
+        // Los del contrato son los de Clawd: el taller, con él, tiene que dar los mismos píxeles
+        m.MotorDelDiorama.PonerMascota("clawd");
         var animacion = m.MotorDelDiorama.Iconos.Animacion(tamano, barra, estado);
         var tira = Oro.Png(caso.GetProperty("png").GetString()!);
         var fallos = new List<string>();
@@ -141,7 +144,7 @@ public class OroTests(ITestOutputHelper salida)
             // Mide caja × P píxeles y caja × P / escala DIP (lo que Mostrar le da a su Image; el tamaño natural no cuenta).
             using (var m = new MotorDePrueba())
             {
-                using var mini = m.MotorDelDiorama.CrearMiniClawd(Oro.Escala(p));
+                using var mini = m.MotorDelDiorama.CrearPose(IdsDeLaApp.PoseMini, Oro.Escala(p));
                 Assert.Equal(caja.Ancho * p / Oro.Escala(p), mini.AnchoDip, 9);
                 Assert.Equal(caja.Ancho * p, ((BitmapSource)mini.Imagen).PixelWidth);
             }

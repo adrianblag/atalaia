@@ -2,7 +2,7 @@
 'use strict';
 /* Dueño: arquitecto.
  *
- * Generador del diorama v2: la fuente única del pixel art de Atalaia.
+ * Generador del diorama: la fuente única del pixel art de Atalaia.
  *
  *   node gen.js           construye, valida y escribe diorama.json, boceto-v2.html y demo.json
  *   node gen.js --check   construye y valida sin escribir; falla también si los
@@ -15,7 +15,7 @@
  * a ella) y es determinista: misma entrada, mismos bytes.
  *
  * Pasos: 1) cada módulo con dueño construye sus datos (src/personajes.js,
- * habitaciones.js, bandeja.js e interfaz.js); 2) se ensamblan (src/formato.js);
+ * habitaciones.js, bandeja.js, mascotas.js e interfaz.js); 2) se ensamblan (src/formato.js);
  * 3) se comprueban (src/validar.js y la función comprobar de cada módulo);
  * 4) se escribe el JSON (y demo.json, los datos ficticios de src/demo.js) y 5) se monta
  * la página con los archivos de pagina/ en orden de nombre (cada uno, con su cabecera,
@@ -23,7 +23,7 @@
  * sin números escritos a mano fuera de «solo página»). Si algo falla, sale con código 1
  * y la lista de errores.
  *
- * src/ solo admite los módulos de la lista (y util, formato, validar y demo): un archivo
+ * src/ solo admite los módulos de la lista (y las ayudas): un archivo
  * más daría datos y comprobaciones que nadie carga, así que es un error.
  */
 const fs = require('fs');
@@ -37,13 +37,15 @@ const SALIDA_HTML = path.join(DIR, 'boceto-v2.html');
 const SALIDA_DEMO = path.join(DIR, 'demo.json');   // datos ficticios del panel (C-10): no son del contrato
 const PAGINA = path.join(DIR, 'pagina');
 const SRC = path.join(DIR, 'src');
-const MODULOS = ['personajes', 'habitaciones', 'bandeja', 'interfaz'];   // en este orden
-const DUENOS = ['arquitecto', 'personajes', 'habitaciones', 'bandeja', 'panel', 'pantallas'];
-const DUENOS_TODO = ['personajes', 'habitaciones', 'bandeja', 'panel', 'pantallas'];
+const COMPARTIDOS = ['taller.js'];   // de src/, también van en la página, antes que sus archivos
+const MODULOS = ['personajes', 'habitaciones', 'bandeja', 'mascotas', 'interfaz'];   // en este orden
+const AYUDAS = ['util', 'formato', 'validar', 'demo', 'taller', 'creador'];   // y estos, que no dan secciones
+const DUENOS = ['arquitecto', 'personajes', 'habitaciones', 'bandeja', 'mascotas', 'panel', 'pantallas'];
+const DUENOS_TODO = DUENOS.slice(1);
 const MARCAS = { estilos: '<!--@estilos-->', datos: '<!--@datos-->', guiones: '<!--@guiones-->' };
 // Nombres globales de la página y su dueño: el resto va dentro de la IIFE de cada archivo. Se declaran con const de
 // nivel superior; también se aceptan asignados con «window.X =» (ESQUEMA §15).
-const GLOBALES = { Pagina: 'arquitecto', Motor: 'habitaciones', Panel: 'panel', Pantallas: 'pantallas' };
+const GLOBALES = { Pagina: 'arquitecto', Taller: 'mascotas', Motor: 'habitaciones', Panel: 'panel', Pantallas: 'pantallas' };
 
 const soloComprobar = process.argv.includes('--check');
 const listar = process.argv.includes('--todos') || process.argv.includes('--contraste');   // listan sin escribir
@@ -62,7 +64,7 @@ let U, F, V;
 try { U = require('./src/util'); F = require('./src/formato'); V = require('./src/validar'); } catch (e) { errores.push('No se pueden cargar las utilidades: ' + e.message); fallar(); }
 const partes = [], mods = {};
 fs.readdirSync(SRC).sort().forEach(n => {
-  if (n.endsWith('.js') && ['util', 'formato', 'validar', 'demo'].concat(MODULOS).indexOf(n.slice(0, -3)) < 0) errores.push('src/' + n + ': gen.js no carga este módulo (los de src/ son ' + MODULOS.join(', ') + ', más util, formato, validar y demo); si es nuevo, que el arquitecto lo añada a MODULOS');
+  if (n.endsWith('.js') && AYUDAS.concat(MODULOS).indexOf(n.slice(0, -3)) < 0) errores.push('src/' + n + ': gen.js no carga este módulo (los de src/ son ' + MODULOS.join(', ') + ', más ' + AYUDAS.join(', ') + '); si es nuevo, que el arquitecto lo añada a MODULOS');
 });
 MODULOS.forEach(nombre => {
   let m;
@@ -328,13 +330,13 @@ const archivosPagina = [];
   }
   sinRed('pagina/' + plantillas[0], plantilla);
   const estilos = ['<style data-origen="diorama.json (tokens, tray.barColors)">\n' + cssTokens(datos.tokens, datos.tray) + '</style>'], guiones = [];
-  nombres.forEach(n => {
+  COMPARTIDOS.concat(nombres).forEach(n => {
     if (n === plantillas[0]) return;
-    const f = path.join(PAGINA, n);
+    const f = path.join(COMPARTIDOS.indexOf(n) >= 0 ? SRC : PAGINA, n);
     if (fs.statSync(f).isDirectory()) { errores.push('pagina/' + n + ': no se admiten carpetas'); return; }
     const ext = path.extname(n);
     if (ext !== '.css' && ext !== '.js') { errores.push('pagina/' + n + ': solo se admiten .css y .js (y la plantilla .html)'); return; }
-    if (!/^\d\d-[a-z0-9-]+\.(css|js)$/.test(n)) errores.push('pagina/' + n + ': el nombre tiene que ser NN-nombre.css o NN-nombre.js');
+    if (COMPARTIDOS.indexOf(n) < 0 && !/^\d\d-[a-z0-9-]+\.(css|js)$/.test(n)) errores.push('pagina/' + n + ': el nombre tiene que ser NN-nombre.css o NN-nombre.js');
     const texto = leer(f);
     archivosPagina.push({ nombre: n, dueno: cabeceraOk('pagina/' + n, texto), texto: ext === '.js' ? texto : null });
     sinRed('pagina/' + n, texto);
@@ -351,7 +353,7 @@ const archivosPagina = [];
   const demoHtml = '<script type="application/json" id="demo">\n' + demoJson.replace(/</g, '\\u003c') + '</script>';
   html = plantilla.replace(MARCAS.estilos, () => estilos.join('\n')).replace(MARCAS.datos, () => datosHtml + '\n' + demoHtml).replace(MARCAS.guiones, () => guiones.join('\n'));
 })();
-['util', 'formato', 'validar', 'demo'].concat(MODULOS).forEach(n => cabeceraOk('src/' + n + '.js', leer(path.join(SRC, n + '.js'))));
+AYUDAS.concat(MODULOS).forEach(n => cabeceraOk('src/' + n + '.js', leer(path.join(SRC, n + '.js'))));
 cabeceraOk('gen.js', leer(__filename));
 
 /* ───────────── TODO por dueño ───────────── */
@@ -387,9 +389,9 @@ if (soloComprobar) {
 
 /* ───────────── resumen ───────────── */
 const n = o => Object.keys(o).length;
-console.log('Diorama v2 · ' + (soloComprobar ? 'comprobado (sin escribir)' : listar ? 'listado (sin escribir)' : 'generado'));
+console.log('Diorama v' + datos.version + ' · ' + (soloComprobar ? 'comprobado (sin escribir)' : listar ? 'listado (sin escribir)' : 'generado'));
 console.log('  datos: ' + n(datos.palettes) + ' paletas, ' + n(datos.sprites) + ' sprites, ' + n(datos.poses) + ' poses, ' + n(datos.rooms) + ' habitaciones, ' +
-  n(datos.glyphs) + ' glifos, ' + n(datos.tokens.colors) + ' colores de interfaz');
+  n(datos.mascots.figures) + ' mascotas, ' + n(datos.glyphs) + ' glifos, ' + n(datos.tokens.colors) + ' colores de interfaz');
 console.log('  diorama.json: ' + Buffer.byteLength(json) + ' bytes (' + kb(Buffer.byteLength(json)) + '), gzip ' + gz(json) + ' bytes (' + kb(gz(json)) + '), ' + json.split('\n').length + ' líneas');
 console.log('  boceto-v2.html: ' + Buffer.byteLength(html) + ' bytes (' + kb(Buffer.byteLength(html)) + '), ' + archivosPagina.length + ' archivos de pagina/');
 console.log('  contraste: ' + v.info.contraste.length + ' comprobaciones (' + datos.tokens.contrast.length + ' pares × 2 temas), mínimo ' +

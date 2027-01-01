@@ -14,6 +14,7 @@
  *   G. Regla de composición.         H. Cielo.            I. Bandeja.
  *   J. Glifos.                       K. Tokens (tipografía y contraste AA; pares sin repetir).
  *   L. Regla P.                      M. Identificadores.  N. Sprites sin usar (aviso).
+ *   P. Gorros de la época en las habitaciones.
  *   O. Poses que la app pide por nombre.  K bis. Movimiento (tokens.motion).
  *   D bis. Poses de una vez: solo en los estados de hueco de un ocupante.
  */
@@ -412,9 +413,19 @@ function validar(D) {
     else if (POS[id].once) err('La pose ' + id + ' la pide la app por nombre y va siempre en bucle (once = false)');
   });
 
+  /* ── P. gorros de la época en las habitaciones ── (las mascotas, en la función comprobar de src/mascotas.js) */
+  for (const e in D.seasons) {
+    if (!/^[a-z]+$/.test(e)) err('Época no válida: ' + e);
+    const H = D.seasons[e].hats;
+    for (const k in H) { if (!SPR[k]) err('Gorro de un sprite que no existe en seasons.' + e + ': ' + k); if (!SPR[H[k].sprite]) err('Sprite inexistente «' + H[k].sprite + '» en seasons.' + e + '.hats.' + k); }
+    // Nadie se queda sin gorro: todo sprite de ocupante que sale en una pose suya lo lleva
+    for (const oc in D.occupants) for (const id in SPR) if (id.startsWith(oc + '.') && SPR[id].rows.length > 10 && !H[id]) err('Sin gorro de ' + e + ': ' + id);
+  }
+
   /* ── N. sprites sin usar (aviso) ── */
   const usados = new Set([B.board, B.plus].concat(B.digits));
   for (const id in POS) POS[id].frames.forEach(fr => fr.forEach(c => usados.add(c.sprite)));
+  for (const e in D.seasons) for (const k in D.seasons[e].hats) usados.add(D.seasons[e].hats[k].sprite);
   const sinUsar = Object.keys(SPR).filter(k => !usados.has(k));
   if (sinUsar.length) avisos.push('Sprites sin usar en ninguna pose (' + sinUsar.length + '): ' + sinUsar.join(', '));
 

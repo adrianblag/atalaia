@@ -1,5 +1,6 @@
 using Atalaia.Diorama;
 using Atalaia.Estado;
+using Atalaia.Mascotas;
 
 namespace Atalaia.Motor;
 
@@ -34,8 +35,6 @@ internal sealed class SalaViva : LienzoVivo, ISalaViva
 
     public override bool SigueAlCielo => _cieloFijo is null && _dependeDelCielo;
 
-    protected override bool SigueAlTema => _temaFijo is null;
-
     public void Cambiar(Cuenta cuenta)
     {
         // Si la habitación guardada ya no está en el contrato, la primera de su ocupante (ESQUEMA §2 y §8).
@@ -69,9 +68,9 @@ internal sealed class SalaViva : LienzoVivo, ISalaViva
         var tema = _temaFijo ?? Motor.Tema;
         // Una habitación que no mira el cielo (el espacio) no lo pide: así no se evalúa por ella.
         var cielo = _cieloFijo ?? (_dependeDelCielo ? Motor.Reloj.Cielo : Cielo.Dia);
-        if (_recomponer || tema != _escena.Tema || cielo != _escena.Cielo || t >= _escena.Cambio)
+        if (_recomponer || tema != _escena.Tema || cielo != _escena.Cielo || Motor.Epoca != _escena.Epoca || t >= _escena.Cambio)
         {
-            Compositor.Componer(Motor.Horno, _sala, _estado, tema, cielo, t, _escena);
+            Compositor.Componer(Motor.Horno, _sala, _estado, tema, cielo, t, _escena, Motor.Epoca);
             _recomponer = false;
         }
         return _escena.Pintar(bufer, Ancho, Alto, t, Motor.Reloj.ConMovimiento);
@@ -82,7 +81,7 @@ internal sealed class SalaViva : LienzoVivo, ISalaViva
             : throw new ArgumentException($"No hay ninguna habitación «{sala}» en el contrato", nameof(sala));
 }
 
-/// <summary>Una pose viva (el mini Clawd): su caja a 1 ×, ampliada P veces, en bucle desde <c>desde</c>.</summary>
+/// <summary>Una pose viva del contrato: su caja a 1 ×, ampliada P veces, en bucle desde <c>desde</c>.</summary>
 internal sealed class PoseViva : LienzoVivo
 {
     private readonly string _pose;
@@ -99,8 +98,6 @@ internal sealed class PoseViva : LienzoVivo
         _temaFijo = tema;
         Repintar();
     }
-
-    protected override bool SigueAlTema => _temaFijo is null;
 
     protected override double Componer(double t, uint[] bufer)
     {
@@ -119,4 +116,46 @@ internal sealed class PoseViva : LienzoVivo
     private static Tamano Caja(MotorDelDiorama motor, string pose) =>
         motor.Contrato.Poses.TryGetValue(pose, out var p) ? p.Caja
             : throw new ArgumentException($"No hay ninguna pose «{pose}» en el contrato", nameof(pose));
+}
+
+/// <summary>
+/// La miniatura de la mascota elegida (la de la cabecera), con el parpadeo de <see cref="IdsDeLaApp.PoseMini"/>. Sus dos
+/// imágenes comparten caja, apoyadas abajo; con otra mascota o con gorro, cambia de tamaño.
+/// </summary>
+internal sealed class MiniViva : LienzoVivo
+{
+    private readonly Pose _parpadeo;
+    private MascotaMontada? _mascota;
+    private string? _epoca;
+    private (Horneado Imagen, int X, int Y)[] _fotos = [];
+
+    public MiniViva(MotorDelDiorama motor, double escala) : base(motor, 1, 1, escala, null)
+    {
+        _parpadeo = motor.Contrato.Poses[IdsDeLaApp.PoseMini];
+        Repintar();
+    }
+
+    protected override void Ajustar()
+    {
+        if (!ReferenceEquals(_mascota, Motor.Mascota) || _epoca != Motor.Epoca) Montar(Motor.Mascota, Motor.Epoca);
+    }
+
+    // Aparte: lo que capturan las lambdas se reserva al entrar, y Ajustar va en cada fotograma
+    private void Montar(MascotaMontada mascota, string? epoca)
+    {
+        (_mascota, _epoca) = (mascota, epoca);
+        var fotos = Array.ConvertAll([false, true], cierra => Taller.Mini(mascota.Figura, cierra, epoca));
+        int izquierda = fotos.Min(f => f.AnclaX), alto = fotos.Max(f => f.AnclaY);
+        _fotos = Array.ConvertAll(fotos, f => (Horno.Hornear(f, mascota.Colores), f.AnclaX - izquierda, alto - f.AnclaY));
+        CambiarTamano(_fotos.Max(f => f.X + f.Imagen.Ancho), alto);
+    }
+
+    protected override double Componer(double t, uint[] bufer)
+    {
+        var conMovimiento = Motor.Reloj.ConMovimiento;
+        var (imagen, x, y) = _fotos[TiempoDePose.Fotograma(_parpadeo, 0, t, conMovimiento)];
+        Array.Clear(bufer);
+        Horno.Estampar(bufer, Ancho, Alto, imagen, x, y);
+        return TiempoDePose.Siguiente(_parpadeo, 0, t, conMovimiento);
+    }
 }

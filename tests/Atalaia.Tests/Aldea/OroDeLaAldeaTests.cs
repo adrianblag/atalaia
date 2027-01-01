@@ -6,6 +6,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using Atalaia.Aldea;
 using Atalaia.Diorama;
+using Atalaia.Mascotas;
 using Atalaia.Motor;
 using Atalaia.Tests.Motor;
 using Xunit.Abstractions;
@@ -14,7 +15,7 @@ namespace Atalaia.Tests.Aldea;
 
 /// <summary>
 /// La aldea de C# frente a la del boceto (<c>design/ventana/a-aldea.js</c>), píxel a píxel: tres horas, dos temas, cinco
-/// épocas, los tres repartos y de 1 a 8 cuentas. Las huellas las saca <c>design/ventana/oro/escenas.js</c>. Con
+/// épocas, los tres repartos, de 1 a 8 cuentas y cada mascota. Las huellas las saca <c>design/ventana/oro/escenas.js</c>. Con
 /// <c>ALDEA_CRUDO</c> = la carpeta de <c>escenas.js --crudo</c>, dice además dónde difieren y guarda las dos imágenes.
 /// </summary>
 public class OroDeLaAldeaTests(ITestOutputHelper salida)
@@ -46,7 +47,7 @@ public class OroDeLaAldeaTests(ITestOutputHelper salida)
         var arte = new Dibujos(horno, Motor.Oro.LeerCielo(Texto(e, "hora")), Motor.Oro.LeerTema(Texto(e, "tema")), Texto(e, "temporada") switch
         {
             "navidad" => Epoca.Navidad, "invierno" => Epoca.Invierno, "primavera" => Epoca.Primavera, "otono" => Epoca.Otono, _ => Epoca.Verano,
-        }, quieto);
+        }, quieto, Taller.Elegir(contrato, e.TryGetProperty("mascota", out var quien) && quien.GetString() is { } id ? id : contrato.Mascotas.DeSerie));
         var trazado = new Trazado(w, h, cuentas, p, 2);
         if (trazado.H != Entero(e, "alto")) { yield return $"mide {trazado.H} de alto y se esperaba {Entero(e, "alto")}"; yield break; }
         var escena = new EscenaDeAldea(horno, arte, trazado, m =>

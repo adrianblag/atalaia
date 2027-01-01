@@ -1,6 +1,7 @@
 using System.IO;
 using System.Text;
 using Atalaia.Ajustes;
+using Atalaia.Diorama;
 using Atalaia.Informe;
 
 namespace Atalaia.Tests.Ajustes;
@@ -400,6 +401,35 @@ public class AlmacenDeAjustesTests
         }
         Assert.Equal(esperado, AlmacenDeAjustes.Leer(ruta));
         Assert.Contains("\"queAbre\": \"ventana\"", File.ReadAllText(ruta));
+    }
+
+    [Fact]
+    public async Task La_mascota_y_el_personaje_se_guardan_y_se_vuelven_a_leer_igual()
+    {
+        using var carpeta = new CarpetaTemporal();
+        var ruta = carpeta.Archivo("ajustes.json");
+        var creador = CargadorDiorama.CargarContrato().Mascotas.Creador;
+        var personaje = creador.DeSerie["adrian"] with { Gafas = "redondas" };
+        var esperado = AjustesApp.PorDefecto with { General = new AjustesGenerales { Mascota = AjustesGenerales.AMedida, Personaje = personaje } };
+        using (var almacen = new AlmacenDeAjustes(ruta))
+        {
+            almacen.Cambiar(_ => esperado);
+            await almacen.VaciarAsync();
+        }
+        Assert.Equal(esperado, AlmacenDeAjustes.Leer(ruta));
+        Assert.Contains("\"glasses\": \"redondas\"", File.ReadAllText(ruta));
+
+        // Tocado a mano o de otra versión: lo que falta o no existe no estropea el resto
+        File.WriteAllText(ruta, """{ "general": { "mascota": "medida", "personaje": { "hair": "rasta", "glasses": "sol", "otra": "x" } } }""");
+        var leido = creador.Ajustar(AlmacenDeAjustes.Leer(ruta).General.Personaje!);
+        Assert.Equal(("sol", creador.Apartados["hair"].Orden[0]), (leido.Gafas, leido.Pelo));
+        File.WriteAllText(ruta, """{ "general": { "atajo": "Win+Shift+J", "personaje": { "glasses": false, "hat": "gorra", "version": 2, "capas": [1, { }] } } }""");
+        var general = AlmacenDeAjustes.Leer(ruta).General;
+        Assert.Equal(("Win+Shift+J", "gorra", ""), (general.Atajo.ToString(), general.Personaje!.Sombrero, general.Personaje.Gafas));
+        File.WriteAllText(ruta, """{ "general": { "mascota": "medida", "personaje": [1, 2] } }""");
+        Assert.Equal((AjustesGenerales.AMedida, null), (AlmacenDeAjustes.Leer(ruta).General.Mascota, AlmacenDeAjustes.Leer(ruta).General.Personaje));
+        File.WriteAllText(ruta, """{ "general": { "mascota": "" } }""");
+        Assert.Equal(((string?)null, (Personaje?)null), (AlmacenDeAjustes.Leer(ruta).General.Mascota, AlmacenDeAjustes.Leer(ruta).General.Personaje));
     }
 
     [Fact]

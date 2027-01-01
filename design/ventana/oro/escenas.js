@@ -8,10 +8,10 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = r
 const V = path.join(__dirname, '..'), lee = f => fs.readFileSync(path.join(V, f), 'utf8').replace(/\r\n/g, '\n');
 
 // Un mundo por escena: el boceto lee la URL al cargarse
-function mundo({ hora, tema, temporada, quieto }) {
+function mundo({ hora, tema, temporada, quieto, mascota }) {
   const nada = () => {}, nodo = () => new Proxy(function () {}, { get: (_, k) => (k === 'style' || k === 'dataset' ? {} : k === 'getContext' ? () => ({ measureText: s => ({ width: s.length * 6.4 }) }) : k === Symbol.toPrimitive ? () => '' : nodo()), set: () => true, apply: () => nodo() });
   const w = { console, URLSearchParams, Uint32Array, Uint8Array, Math, Map, WeakMap, Object, Array, JSON, Date, String, Number, Infinity, parseInt, isNaN, Symbol, Proxy, Set,
-    location: { search: '?hora=' + hora + '&theme=' + tema + '&temporada=' + temporada + (quieto ? '&still=1' : '') }, performance: { now: () => 1e9 }, devicePixelRatio: 1, document: nodo(), addEventListener: nada, matchMedia: () => ({ matches: false, addEventListener: nada }),
+    location: { search: '?hora=' + hora + '&theme=' + tema + '&temporada=' + temporada + (quieto ? '&still=1' : '') + (mascota ? '&mascota=' + mascota : '') }, performance: { now: () => 1e9 }, devicePixelRatio: 1, document: nodo(), addEventListener: nada, matchMedia: () => ({ matches: false, addEventListener: nada }),
     requestAnimationFrame: nada, cancelAnimationFrame: nada, setTimeout: nada, clearTimeout: nada, setInterval: () => 0, clearInterval: nada, WeakRef, ResizeObserver: function () { return { observe: nada, disconnect: nada }; } };
   w.window = w; vm.createContext(w);
   const corre = (t, f) => vm.runInContext(t, w, { filename: f });
@@ -21,7 +21,7 @@ function mundo({ hora, tema, temporada, quieto }) {
   const marca = "  UI.iniciar({ titulo: 'La aldea'", codigo = lee('a-aldea.js');
   if (!codigo.includes(marca)) throw new Error('a-aldea.js ha cambiado: no encuentro dónde empieza la ventana');
   corre(codigo.replace(marca, '  window.OBRA = { plan, pintarFijo, pintarVivo, pintarTablon, mirar, lienzo, elegir: (a, b) => { elegida = a; encima = b; } };\n' + marca), 'a-aldea.js');
-  corre('Motor.iniciar(DIORAMA, { escala: 1, tema: ' + JSON.stringify(tema) + ', quieto: K.quieto, hora: null });', 'inicio.js'); return w;
+  corre('Motor.iniciar(DIORAMA, { escala: 1, tema: ' + JSON.stringify(tema) + ', quieto: K.quieto, hora: null, epoca: TEMP.epoca() });', 'inicio.js'); return w;
 }
 
 const LISTA = [];
@@ -34,6 +34,10 @@ for (const [w, h] of [[640, 333], [480, 289], [373, 229]]) for (const n of [1, 2
 for (const escenario of ['limite', 'calma', 'cerrado']) for (const n of [4, 8]) pon(n + '-' + escenario, { n, escenario, hora: 'noche' });
 for (const t of [0, 1130, 2470, 5210, 9990, 13370, 20500, 31000]) for (const [hora, temporada] of [['dia', 'primavera'], ['noche', 'navidad']]) pon('viva-' + hora + '-' + t, { t, hora, temporada, quieto: false, escenario: t % 20 ? 'normal' : 'calma' });
 pon('elegida', { elegida: 'trabajo2', encima: 'google' }); pon('elegida-oscuro', { elegida: 'personal', encima: 'google', tema: 'dark' }); pon('grande-p4', { w: 640, h: 340, p: 4, n: 4, hora: 'atardecer' });
+
+// Cada mascota, haciendo algo distinto: avisar, otear, cansada o dormida
+const MASCOTAS = JSON.parse(lee('../diorama/diorama.json')).mascots.order, GUARDIA = [['normal', 4300], ['calma', 2000], ['limite', 1500], ['normal', 4125], ['cerrado', 3000]];
+MASCOTAS.forEach((mascota, i) => { const [escenario, t] = GUARDIA[i % 5]; pon('vigia-' + mascota, { mascota, escenario, t, quieto: false, w: 373, h: 229, hora: HORAS[i % 3], temporada: i & 1 ? 'navidad' : 'primavera' }); });
 
 function pinta(e) {
   const m = mundo(e), O = m.OBRA, cs = m.DATOS.cuentas(e.n, e.escenario), d = { cuentas: cs, bitacora: [], vigia: m.K.estadoVigia(cs) };

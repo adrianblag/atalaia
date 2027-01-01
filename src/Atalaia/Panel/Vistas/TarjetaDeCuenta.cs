@@ -500,7 +500,7 @@ public sealed class FilaDeUso : Grid
     }
 }
 
-/// <summary>Una imagen que el Narrador no ve (la sala y el mini Clawd son decoración: <c>aria-hidden</c>).</summary>
+/// <summary>Una imagen que el Narrador no ve (la sala y la mascota son decoración: <c>aria-hidden</c>).</summary>
 public sealed class ImagenMuda : Image
 {
     protected override AutomationPeer OnCreateAutomationPeer() => new Muda(this);

@@ -70,6 +70,8 @@ internal static class Tablas
         (Diorama.EstadoIcono.Espera, "espera"), (Diorama.EstadoIcono.Limite, "limite"), (Diorama.EstadoIcono.Terminado, "terminado"));
     public static readonly TablaDeNombres<TipoContraste> TipoContraste = new(
         (Diorama.TipoContraste.Texto, "texto"), (Diorama.TipoContraste.Glifo, "glifo"));
+    public static readonly TablaDeNombres<PeloVisible> PeloVisible = new(
+        (Diorama.PeloVisible.Todo, "all"), (Diorama.PeloVisible.Lados, "sides"), (Diorama.PeloVisible.Nada, "none"));
     // Los del estado de la app (Estado/), para leer demo.json.
     public static readonly TablaDeNombres<Atalaia.Estado.AppDeCuenta> AppDeCuenta = new(
         (Atalaia.Estado.AppDeCuenta.Claude, "claude"), (Atalaia.Estado.AppDeCuenta.Antigravity, "antigravity"));
@@ -113,6 +115,7 @@ internal sealed class ConvertidorEstadoOcupante() : ConvertidorDeNombres<EstadoO
 internal sealed class ConvertidorLuz() : ConvertidorDeNombres<Luz>(Tablas.Luz);
 internal sealed class ConvertidorEstadoIcono() : ConvertidorDeNombres<EstadoIcono>(Tablas.EstadoIcono);
 internal sealed class ConvertidorTipoContraste() : ConvertidorDeNombres<TipoContraste>(Tablas.TipoContraste);
+internal sealed class ConvertidorPeloVisible() : ConvertidorDeNombres<PeloVisible>(Tablas.PeloVisible);
 internal sealed class ConvertidorAppDeCuenta() : ConvertidorDeNombres<Atalaia.Estado.AppDeCuenta>(Tablas.AppDeCuenta);
 internal sealed class ConvertidorEstadoApp() : ConvertidorDeNombres<Atalaia.Estado.EstadoApp>(Tablas.EstadoApp);
 internal sealed class ConvertidorEstadoSesion() : ConvertidorDeNombres<Atalaia.Estado.EstadoSesion>(Tablas.EstadoSesion);

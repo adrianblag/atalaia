@@ -159,6 +159,7 @@ const BOCAS_ARCO = {
   abierta: y => [[7, y], [8, y], [7, y + 1], [8, y + 1]],
   plana: y => [[7, y + 1], [8, y + 1]]
 };
+const AB = {};
 // Colorea por bandas de columna; las tres últimas filas de la máscara son las patas (azules).
 function hornearArco(mask, cara, boca, fy) {
   const mejillas = [[4, fy + 2], [11, fy + 2]];
@@ -177,7 +178,7 @@ function hornearArco(mask, cara, boca, fy) {
 [
   ['base', 'base', 'normal', 'sonrisa', 4], ['parpadeo', 'base', 'parpadeo', 'sonrisa', 4], ['mira', 'base', 'mira', 'sonrisa', 4],
   ['feliz', 'base', 'feliz', 'abierta', 4], ['dormido', 'base', 'dormido', 'plana', 4], ['cansado', 'caido', 'cansado', 'plana', 4]
-].forEach(([id, m, cara, boca, fy]) => { const r = hornearArco(AM[m], cara, boca, fy); sprite('arco.' + id, 'arco', r, [9, r.length]); });
+].forEach(([id, m, cara, boca, fy]) => { const r = AB[id] = hornearArco(AM[m], cara, boca, fy); sprite('arco.' + id, 'arco', r, [9, r.length]); });
 // Propulsores (debajo de cada pata) y sombra en el suelo.
 sprite('arco.fuego0', 'arco', ['...qq........qq...', '...q9........9q...', '...99........99...', '...0..........0...'], [9, 0]);
 sprite('arco.fuego1', 'arco', ['...qq........qq...', '...9q........q9...', '...99........99...', '....0........0....'], [9, 0]);
@@ -342,5 +343,6 @@ module.exports = {
   construir() {
     return { palettes: PALETAS, sprites: SPRITES, poses: POSES, occupants: OCUPANTES };
   },
-  comprobar
+  comprobar,
+  figuras: { CLAWD: CB, ARCO: AB }   // las usa src/mascotas.js: también pueden hacer la guardia
 };

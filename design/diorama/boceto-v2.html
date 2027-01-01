@@ -9,7 +9,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Atalaia · Diorama v2</title>
+<title>Atalaia · Diorama</title>
 <script>
 /* Antes de pintar nada: franja roja de errores y parámetros de la URL.
  *   ?vista=panel|habitaciones|personajes|bandeja|menu|ajustes|primera|errores|escalas
@@ -646,6 +646,18 @@ button{font:inherit;color:inherit}
 .bandeja-fotos .bandeja-celda-oscuro figcaption{color:#B8B8B8}
 /* fin solo página */
 </style>
+<style data-origen="33-mascotas.css">
+/* Dueño: mascotas.
+ * Vista «mascotas»: una hoja por mascota, sobre el cielo de día de la aldea. */
+/* solo página */
+.mascota-hoja{margin:0 0 18px}
+.mascota-hoja h3{font:600 15px/1.3 var(--pag-fuente);margin:0 2px 6px}
+.mascota-tiras{display:grid;gap:4px;justify-items:start;padding:10px;border-radius:6px;background:#7FB3DE;overflow:auto}
+.mascota-mandos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 2px 10px}
+.mascota-mandos span{display:block;font:12px/1.4 var(--pag-fuente);color:var(--pag-suave)}
+.mascota-mandos select{width:100%;font:13px/1.4 var(--pag-fuente)}
+/* fin solo página */
+</style>
 <style data-origen="40-pantallas.css">
 /* Dueño: pantallas.
  * Menús, cajas flotantes, Ajustes y primera ejecución (40-pantallas.js). Solo tokens: colores,
@@ -929,7 +941,7 @@ button{font:inherit;color:inherit}
 <main id="vistas"></main>
 <script type="application/json" id="datos">
 {
-  "version": 2,
+  "version": 3,
   "pixel": {
     "base": 2,
     "rounding": "awayFromZero",
@@ -1052,6 +1064,203 @@ button{font:inherit;color:inherit}
       "y": ["#FBBC04"]
     },
     "glifo.limite": {"r": ["#D23A26", "#E5533F"], "w": ["#FFFFFF"]},
+    "gorro.arco": {
+      "1": ["#D8344A"],
+      "2": ["#A3203A"],
+      "3": ["#F4737C"],
+      "4": ["#FFF8EC"],
+      "5": ["#D5CDE0"],
+      "o": ["#1C2547"]
+    },
+    "gorro.clawd": {
+      "1": ["#D8344A"],
+      "2": ["#A3203A"],
+      "3": ["#F4737C"],
+      "4": ["#FFF8EC"],
+      "5": ["#D5CDE0"],
+      "o": ["#4A1D10"]
+    },
+    "mascota.anima": {
+      "A": ["#9DB4F7"],
+      "B": ["#F2BE48"],
+      "Y": ["#FFF6CF"],
+      "a": ["#5C78D6"],
+      "b": ["#B87A22"],
+      "d": ["#3E54A6"],
+      "n": ["#141733"],
+      "o": ["#11132B"],
+      "q": ["#FFB03A"],
+      "y": ["#FFD467"]
+    },
+    "mascota.arco": {
+      "B": ["#2C5DC2"],
+      "G": ["#97C93A"],
+      "L": ["#E4FFB8"],
+      "b": ["#4A8BF5"],
+      "e": ["#1C2547"],
+      "g": ["#2FAE66"],
+      "k": ["#FF8FA0"],
+      "n": ["#F38A2E"],
+      "o": ["#1C2547"],
+      "r": ["#E5483B"],
+      "w": ["#FFFFFF"],
+      "y": ["#F5C431"]
+    },
+    "mascota.clawd": {
+      "c": ["#D77757"],
+      "e": ["#2A110A"],
+      "h": ["#F4A584"],
+      "o": ["#4A1D10"],
+      "s": ["#A64F35"]
+    },
+    "mascota.faro": {
+      "N": ["#7383B8"],
+      "R": ["#FF8570"],
+      "Y": ["#FFF6CF"],
+      "d": ["#A62C34"],
+      "e": ["#2A1B33"],
+      "n": ["#3B4470"],
+      "o": ["#2A1B33"],
+      "p": ["#F2936A"],
+      "q": ["#F5B63C"],
+      "r": ["#E04B3C"],
+      "s": ["#CFC2D2"],
+      "w": ["#FFF8EA"],
+      "y": ["#FFDB6E"]
+    },
+    "mascota.gorro": {
+      "1": ["#D8344A"],
+      "2": ["#A3203A"],
+      "3": ["#F4737C"],
+      "4": ["#FFF8EC"],
+      "5": ["#D5CDE0"]
+    },
+    "mascota.lince": {
+      "C": ["#E9CFA6"],
+      "Y": ["#DDF59A"],
+      "a": ["#E2A650"],
+      "c": ["#FFF1D6"],
+      "d": ["#B87734"],
+      "e": ["#241318"],
+      "k": ["#D96A5A"],
+      "l": ["#F9CF86"],
+      "o": ["#3A1F1A"],
+      "p": ["#F0B0A0"],
+      "s": ["#94592B"],
+      "y": ["#8FD14A"]
+    },
+    "mascota.marineiro": {
+      "A": ["#FFE88F"],
+      "K": ["#C4621C"],
+      "Q": ["#A8641A"],
+      "Y": ["#FFDD78"],
+      "a": ["#FFC531"],
+      "b": ["#5A70A8"],
+      "d": ["#3D4F82"],
+      "e": ["#17142B"],
+      "f": ["#FBEBCB"],
+      "g": ["#DDBF92"],
+      "k": ["#F08A2C"],
+      "l": ["#8FA6D6"],
+      "o": ["#1A1D3A"],
+      "q": ["#D98E1F"],
+      "w": ["#FFFFFF"],
+      "y": ["#FFB931"]
+    },
+    "mascota.meiga": {
+      "B": ["#C98A2A"],
+      "H": ["#FFA766"],
+      "S": ["#EDB491"],
+      "V": ["#A88BF2"],
+      "b": ["#F2BE48"],
+      "e": ["#241533"],
+      "h": ["#EE7A3C"],
+      "j": ["#C2562A"],
+      "o": ["#1D1433"],
+      "p": ["#F59A8A"],
+      "s": ["#FFE0C4"],
+      "v": ["#6A4BB8"],
+      "w": ["#FFFFFF"],
+      "x": ["#4A3389"]
+    },
+    "mascota.moucho": {
+      "K": ["#C4621C"],
+      "Y": ["#FFDD78"],
+      "b": ["#5A70A8"],
+      "d": ["#3D4F82"],
+      "e": ["#17142B"],
+      "f": ["#FBEBCB"],
+      "g": ["#DDBF92"],
+      "k": ["#F08A2C"],
+      "l": ["#8FA6D6"],
+      "o": ["#1A1D3A"],
+      "w": ["#FFFFFF"],
+      "y": ["#FFB931"]
+    },
+    "mascota.ollo": {
+      "I": ["#FFCB57"],
+      "T": ["#76E0C8"],
+      "W": ["#CFE6F2"],
+      "Y": ["#FFF6CF"],
+      "d": ["#1C7479"],
+      "e": ["#1A1230"],
+      "i": ["#F29A2E"],
+      "o": ["#0F2A3A"],
+      "q": ["#F5B63C"],
+      "t": ["#2FA79B"],
+      "w": ["#FFFFFF"],
+      "y": ["#FFD467"]
+    },
+    "mascota.torre": {
+      "D": ["#6B3A22"],
+      "L": ["#DCE1EF"],
+      "M": ["#4F8240"],
+      "S": ["#767E9F"],
+      "Y": ["#FFF0B5"],
+      "c": ["#A9B1CC"],
+      "d": ["#9A5A34"],
+      "e": ["#1B1730"],
+      "j": ["#8B93B2"],
+      "k": ["#F2BE48"],
+      "m": ["#7DB356"],
+      "o": ["#23263E"],
+      "p": ["#E9A0A0"],
+      "w": ["#FFFFFF"],
+      "y": ["#FFD467"]
+    },
+    "mascota.trasno": {
+      "B": ["#C98A2A"],
+      "G": ["#BFE58A"],
+      "H": ["#EE7A50"],
+      "T": ["#B98658"],
+      "b": ["#F2BE48"],
+      "d": ["#5E9142"],
+      "e": ["#1A1A2A"],
+      "g": ["#8CC063"],
+      "h": ["#C8492F"],
+      "o": ["#1B2A24"],
+      "p": ["#E58F7A"],
+      "t": ["#8A5C3C"],
+      "u": ["#5E3C26"],
+      "w": ["#FFFFFF"],
+      "x": ["#8E2B25"],
+      "y": ["#FFE27A"]
+    },
+    "mascota.vagalume": {
+      "A": ["#B07FE0"],
+      "Q": ["#D98A1C"],
+      "V": ["#A9D4F0"],
+      "Y": ["#FFF9D6"],
+      "a": ["#7B45B0"],
+      "d": ["#532C82"],
+      "e": ["#180F2C"],
+      "o": ["#22123A"],
+      "p": ["#F59AB0"],
+      "q": ["#F7B52E"],
+      "v": ["#E4F6FF"],
+      "w": ["#FFFFFF"],
+      "y": ["#FFE06B"]
+    },
     "sala.despacho": {
       "0": ["#D7E4F2", "#2E4E62"],
       "1": ["#DDE9F4", "#3D5E72"],
@@ -4309,6 +4518,58 @@ button{font:inherit;color:inherit}
         "ZZZZ"
       ]
     },
+    "gorro.navidad.arco0": {
+      "palette": "gorro.arco",
+      "anchor": [0, 0],
+      "rows": [
+        "....ooooo...",
+        "...o33111o..",
+        "..o3111112o.",
+        ".o311111244o",
+        "o3111111244o",
+        "o4444444444o",
+        ".5444444455."
+      ]
+    },
+    "gorro.navidad.clawd0": {
+      "palette": "gorro.clawd",
+      "anchor": [0, 0],
+      "rows": [
+        "....ooooo.....",
+        "...o33111o....",
+        "..o3111111ooo.",
+        ".o31111112o44o",
+        ".o31111122444o",
+        "o444444444445o",
+        ".544444444455."
+      ]
+    },
+    "gorro.navidad.clawd1": {
+      "palette": "gorro.clawd",
+      "anchor": [0, 0],
+      "rows": [
+        "....ooooo....",
+        "...o33111o...",
+        "..o3111111ooo",
+        ".o31111112o44",
+        ".o31111122444",
+        "o444444444445",
+        ".544444444455"
+      ]
+    },
+    "gorro.navidad.clawd2": {
+      "palette": "gorro.clawd",
+      "anchor": [0, 0],
+      "rows": [
+        "...ooooo.....",
+        "..o33111o....",
+        ".o3111111ooo.",
+        "o31111112o44o",
+        "o31111122444o",
+        "444444444445.",
+        "544444444455."
+      ]
+    },
     "mini.base": {
       "palette": "clawd",
       "anchor": [0, 0],
@@ -7139,6 +7400,5802 @@ button{font:inherit;color:inherit}
       {"size": 48, "from": 24, "scale": 2, "pad": 0}
     ]
   },
+  "seasons": {
+    "navidad": {
+      "hats": {
+        "arco.base": {"sprite": "gorro.navidad.arco0", "x": -6, "y": -19},
+        "arco.cansado": {"sprite": "gorro.navidad.arco0", "x": -6, "y": -18},
+        "arco.dormido": {"sprite": "gorro.navidad.arco0", "x": -6, "y": -19},
+        "arco.feliz": {"sprite": "gorro.navidad.arco0", "x": -6, "y": -19},
+        "arco.mira": {"sprite": "gorro.navidad.arco0", "x": -6, "y": -19},
+        "arco.parpadeo": {"sprite": "gorro.navidad.arco0", "x": -6, "y": -19},
+        "clawd.aterriza": {"sprite": "gorro.navidad.clawd2", "x": -6, "y": -15},
+        "clawd.base": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -17},
+        "clawd.brazoArriba": {"sprite": "gorro.navidad.clawd1", "x": -7, "y": -17},
+        "clawd.brazoArribaP": {"sprite": "gorro.navidad.clawd1", "x": -7, "y": -17},
+        "clawd.brazoEstiron": {"sprite": "gorro.navidad.clawd1", "x": -7, "y": -18},
+        "clawd.brazoMedio": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -17},
+        "clawd.cama.0": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -15},
+        "clawd.cama.1": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -16},
+        "clawd.cansado0": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -16},
+        "clawd.cansado1": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -15},
+        "clawd.feliz": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -17},
+        "clawd.felizRespira": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -16},
+        "clawd.mesa0": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -14},
+        "clawd.mesa1": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -15},
+        "clawd.parpadeo": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -17},
+        "clawd.respira": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -16},
+        "clawd.salto": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -18},
+        "clawd.saltoV": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -17},
+        "clawd.tecleaD": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -17},
+        "clawd.tecleaI": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -17}
+      }
+    }
+  },
+  "mascots": {
+    "default": "moucho",
+    "order": [
+      "moucho",
+      "marineiro",
+      "lince",
+      "vagalume",
+      "meiga",
+      "trasno",
+      "anima",
+      "ollo",
+      "faro",
+      "torre",
+      "clawd",
+      "arco",
+      "adrian"
+    ],
+    "hat": "mascota.gorro",
+    "figures": {
+      "anima": {
+        "rows": [
+          "..........Aa......",
+          "........AAaad.....",
+          "......AAaaaaad....",
+          ".....AAaaaaaaad...",
+          "....AAaannnnaaad..",
+          "....Aaannnnnnaad..",
+          "...AAannnnnnnnad..",
+          "...AannYynnYynad..",
+          "...Aannyynnyynad..",
+          "...Aannyynnyynad..",
+          ".BAAaannnnnnnaad..",
+          "BBB.AAaannnaaaad..",
+          "bYb.Aaaaaaaaaaad..",
+          "byb.Aaaaaaaaaaadd.",
+          "bqb.Aadaaaaadaaad.",
+          "bbb.Aadaaaaadaaadd",
+          "...Aad.aaad.aad.dd"
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 6,
+              "y": 7,
+              "rows": [
+                " nn",
+                " nn",
+                "yyy"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 7,
+              "rows": [
+                "nn ",
+                "nn ",
+                "yyy"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 6,
+              "y": 7,
+              "rows": [
+                " nn",
+                "nyy",
+                " qq"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 7,
+              "rows": [
+                "nn ",
+                "yyn",
+                "qq "
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 6,
+              "y": 7,
+              "rows": [
+                " yn",
+                "yny",
+                " nn"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 7,
+              "rows": [
+                "ny ",
+                "yny",
+                "nn "
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 4,
+              "y": -2,
+              "rows": [
+                "      44    ",
+                "     4445   ",
+                "     4455   ",
+                "    3311    ",
+                "  3311112   ",
+                " 331111112  ",
+                "444444444445",
+                "555555555555"
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.anima",
+        "waist": 12,
+        "spyglass": [4, -13],
+        "arms": {
+          "half": [
+            {
+              "x": 15,
+              "y": 6,
+              "rows": [
+                "   BBB ",
+                "  BYYyb",
+                "  BYyyb",
+                "  Byqqb",
+                " Aabbb ",
+                "aaad   ",
+                "ad     "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 15,
+              "y": 2,
+              "rows": [
+                "  BBB ",
+                " BYYyb",
+                " BYyyb",
+                " BYyyb",
+                " Byqqb",
+                "  bbb ",
+                "   A  ",
+                "  Aad ",
+                " Aad  ",
+                "aad   ",
+                "ad    "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            ".........Aa...",
+            ".......AAad...",
+            ".....AAaaaad..",
+            "....AAannnaad.",
+            "....Aannnnnad.",
+            "....AnYnnYnad.",
+            "....Anynnynad.",
+            "BBB.Aannnnnad.",
+            "bYb.AAaannaad.",
+            "byb.Aaaaaaaad.",
+            "bqb.Aadaaadaad",
+            "bbb.Aad.aad.ad"
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 5,
+                "y": 5,
+                "rows": [
+                  " n",
+                  "yy"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 5,
+                "rows": [
+                  "n ",
+                  "yy"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 6,
+                "y": 5,
+                "rows": ["n"]
+              },
+              {
+                "x": 9,
+                "y": 5,
+                "rows": ["n"]
+              }
+            ],
+            "happy": [
+              {
+                "x": 5,
+                "y": 5,
+                "rows": [
+                  " y ",
+                  "yny"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 5,
+                "rows": [
+                  " y ",
+                  "yny"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 3,
+                "y": -1,
+                "rows": [
+                  "     44   ",
+                  "     44   ",
+                  "  33112   ",
+                  " 31111122 ",
+                  "4444444444"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "arco": {
+        "rows": [
+          ".....yyyyyy.....",
+          "...GLLyyyyynn...",
+          "..gGGyyyyyynnr..",
+          ".ggGGyyyyyynnrr.",
+          ".ggGGweyywennrr.",
+          ".ggGGeeyyeennrr.",
+          ".ggGkyeyyeyknrr.",
+          ".ggGGyyeeyynnrr.",
+          ".ggGGyyyyyynnrr.",
+          ".ggGGy....ynnrr.",
+          ".ggGG......nnrr.",
+          ".Bbbb......bbbB.",
+          ".BBBB......BBBB."
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 5,
+              "y": 4,
+              "rows": ["yy  yy"]
+            }
+          ],
+          "tired": [
+            {
+              "x": 5,
+              "y": 3,
+              "rows": [
+                " e  e ",
+                "yy  yy",
+                "      ",
+                " y  y "
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 4,
+              "y": 4,
+              "rows": [
+                " e   e  ",
+                "eyyeeyye",
+                "  yeey  "
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 3,
+              "y": -4,
+              "rows": [
+                "...33111..",
+                "..3111112.",
+                ".311111244",
+                "3111111244",
+                "4444444444",
+                "5444444455"
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.arco",
+        "waist": 10,
+        "spyglass": [4, -11],
+        "arms": {
+          "half": [
+            {
+              "x": 14,
+              "y": 3,
+              "rows": [
+                "   bb ",
+                "  bbbB",
+                " bbbB ",
+                "bbB   ",
+                "B     "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 14,
+              "y": -2,
+              "rows": [
+                "   bb ",
+                "  bbbB",
+                "  bbbB",
+                "  bbB ",
+                "  bB  ",
+                " bbB  ",
+                "bbB   ",
+                "B     "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            ".....yyyy.....",
+            "...LLyyyynn...",
+            "..gGGyyyynnr..",
+            ".ggGGyyyynnrr.",
+            ".ggGweyywenrr.",
+            ".ggGeeyyeenrr.",
+            ".ggkGyeeynkrr.",
+            ".ggGGyyyynnrr.",
+            ".ggGGyyyynnrr.",
+            ".bbbb....bbbb.",
+            ".bbbB....bbbB.",
+            ".BBBB....BBBB."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 4,
+                "y": 4,
+                "rows": ["Gy"]
+              },
+              {
+                "x": 8,
+                "y": 4,
+                "rows": ["yn"]
+              },
+              {
+                "x": 4,
+                "y": 5,
+                "rows": ["ee"]
+              },
+              {
+                "x": 8,
+                "y": 5,
+                "rows": ["ee"]
+              }
+            ],
+            "tired": [
+              {
+                "x": 4,
+                "y": 4,
+                "rows": ["Gy"]
+              },
+              {
+                "x": 8,
+                "y": 4,
+                "rows": ["yn"]
+              }
+            ],
+            "happy": [
+              {
+                "x": 3,
+                "y": 4,
+                "rows": [
+                  "GeeG",
+                  "eyye"
+                ]
+              },
+              {
+                "x": 7,
+                "y": 4,
+                "rows": [
+                  "yeen",
+                  "eyye"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 2,
+                "y": -3,
+                "rows": [
+                  "..3311....",
+                  ".31111244.",
+                  "3111111244",
+                  "4444444444",
+                  "5444444445"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "clawd": {
+        "rows": [
+          "....................",
+          "....................",
+          "....hhhhhhhhhhhh....",
+          "....cccccccccccs....",
+          "....cceccccccecs....",
+          "....cceccccccecs....",
+          "..hhcccccccccccchh..",
+          "..ssccccccccccccss..",
+          "....cccccccccccs....",
+          "....scscsssscscs....",
+          ".....s.s....s.s.....",
+          ".....s.s....s.s....."
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 5,
+              "y": 4,
+              "rows": [
+                " c      c ",
+                "e        e"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 6,
+              "y": 4,
+              "rows": ["ccccccccc"]
+            },
+            {
+              "x": 6,
+              "y": 5,
+              "rows": ["ee     ee"]
+            }
+          ],
+          "happy": [
+            {
+              "x": 5,
+              "y": 5,
+              "rows": ["ece    ece"]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 4,
+              "y": -3,
+              "rows": [
+                "   33111    ",
+                "  3111111   ",
+                " 31111112 44",
+                " 31111122444",
+                "444444444445",
+                "544444444455"
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.clawd",
+        "waist": 9,
+        "spyglass": [5, -12],
+        "arms": {
+          "half": [
+            {
+              "x": 17,
+              "y": 3,
+              "rows": [
+                "hh",
+                "cs",
+                "cs",
+                "cs"
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 16,
+              "y": 0,
+              "rows": [
+                "hhh",
+                "scs",
+                " cs",
+                " cs",
+                " cs",
+                " cs",
+                " cs"
+              ]
+            }
+          ]
+        },
+        "drawn": {
+          "cansado0": {
+            "drop": 1,
+            "rows": [
+              "....................",
+              "....................",
+              "....................",
+              "....hhhhhhhhhhhh....",
+              "....cccecccceccs....",
+              "....cccccccccccs....",
+              "....cceecccceecs....",
+              "....cccccccccccs....",
+              "...hcccccccccccch...",
+              "...sccccccccccccs...",
+              "....cscsssssscss....",
+              "....s.s......s.s...."
+            ]
+          },
+          "cansado1": {
+            "drop": 2,
+            "rows": [
+              "....................",
+              "....................",
+              "....................",
+              "....................",
+              "....hhhhhhhhhhhh....",
+              "....cccecccceccs....",
+              "....cccccccccccs....",
+              "....cceecccceecs....",
+              "...hcccccccccccch...",
+              "...sccccccccccccs...",
+              "....cscsssssscss....",
+              "....s.s......s.s...."
+            ]
+          },
+          "mesa0": {
+            "drop": 3,
+            "rows": [
+              "....................",
+              "....................",
+              "....................",
+              "....................",
+              "....................",
+              "....hhhhhhhhhhhh....",
+              "....cccccccccccs....",
+              "....cececccceces....",
+              "....cceccccccecs....",
+              "....cccccccccccs....",
+              ".hhhcccccccccccchhh.",
+              ".ssssssssssssssssss."
+            ]
+          },
+          "mesa1": {
+            "drop": 2,
+            "rows": [
+              "....................",
+              "....................",
+              "....................",
+              "....................",
+              "....hhhhhhhhhhhh....",
+              "....cccccccccccs....",
+              "....cececccceces....",
+              "....cceccccccecs....",
+              "....cccccccccccs....",
+              "....cccccccccccs....",
+              ".hhhcccccccccccchhh.",
+              ".ssssssssssssssssss."
+            ]
+          },
+          "respira": {
+            "drop": 1,
+            "rows": [
+              "....................",
+              "....................",
+              "....................",
+              "....hhhhhhhhhhhh....",
+              "....cccccccccccs....",
+              "....cceccccccecs....",
+              "....cceccccccecs....",
+              "..hhcccccccccccchh..",
+              "..ssccccccccccccss..",
+              "....cccccccccccs....",
+              "....scscsssscscs....",
+              ".....s.s....s.s....."
+            ]
+          }
+        },
+        "mini": {
+          "rows": [
+            "..hhhhhhhhhh..",
+            "..cceccccecc..",
+            "..cceccccecc..",
+            "hhcccccccccchh",
+            "cccccccccccccc",
+            "..cccccccccc..",
+            "...c.c..c.c...",
+            "...c.c..c.c..."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 3,
+                "y": 1,
+                "rows": [
+                  " c    c ",
+                  "e      e"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 4,
+                "y": 1,
+                "rows": ["c    c"]
+              }
+            ],
+            "happy": [
+              {
+                "x": 3,
+                "y": 2,
+                "rows": ["ece  ece"]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 2,
+                "y": -3,
+                "rows": [
+                  "..3311....",
+                  ".31111244.",
+                  "3111111244",
+                  "4444444444",
+                  "5444444445"
+                ]
+              }
+            ]
+          },
+          "moves": {
+            "saludo": [
+              {
+                "x": 12,
+                "y": 0,
+                "rows": [
+                  " h",
+                  " c",
+                  " c",
+                  " c",
+                  ".."
+                ]
+              }
+            ],
+            "tecleoD": [
+              {
+                "x": 12,
+                "y": 2,
+                "rows": [
+                  "hh",
+                  "cc",
+                  ".."
+                ]
+              }
+            ],
+            "tecleoI": [
+              {
+                "x": 0,
+                "y": 2,
+                "rows": [
+                  "hh",
+                  "cc",
+                  ".."
+                ]
+              }
+            ]
+          }
+        },
+        "sizes": {
+          "20": {
+            "rows": [
+              "...hhhhhhhhhhhh...",
+              "...cccccccccccc...",
+              "...cceccccccecc...",
+              "...cceccccccecc...",
+              ".hhcccccccccccchh.",
+              ".cccccccccccccccc.",
+              "...cccccccccccc...",
+              "...cccccccccccc...",
+              "....c.c....c.c....",
+              "....c.c....c.c...."
+            ],
+            "eyes": {
+              "closed": [
+                {
+                  "x": 4,
+                  "y": 2,
+                  "rows": [
+                    " c      c ",
+                    "e        e"
+                  ]
+                }
+              ],
+              "tired": [
+                {
+                  "x": 5,
+                  "y": 2,
+                  "rows": ["c      c"]
+                }
+              ],
+              "happy": [
+                {
+                  "x": 4,
+                  "y": 3,
+                  "rows": ["ece    ece"]
+                }
+              ]
+            },
+            "hats": {
+              "navidad": [
+                {
+                  "x": 3,
+                  "y": -4,
+                  "rows": [
+                    "...33111....",
+                    "..311111244.",
+                    ".31111112444",
+                    "311111111244",
+                    "444444444444",
+                    "544444444445"
+                  ]
+                }
+              ]
+            },
+            "moves": {
+              "saludo": [
+                {
+                  "x": 15,
+                  "y": 0,
+                  "rows": [
+                    " h",
+                    " c",
+                    " c",
+                    " c",
+                    " c",
+                    ".."
+                  ]
+                }
+              ],
+              "tecleoD": [
+                {
+                  "x": 15,
+                  "y": 3,
+                  "rows": [
+                    "hh",
+                    "cc",
+                    ".."
+                  ]
+                }
+              ],
+              "tecleoI": [
+                {
+                  "x": 1,
+                  "y": 3,
+                  "rows": [
+                    "hh",
+                    "cc",
+                    ".."
+                  ]
+                }
+              ]
+            }
+          },
+          "24": {
+            "rows": [
+              "....hhhhhhhhhhhhhh....",
+              "....cccccccccccccs....",
+              "....cccccccccccccs....",
+              "....cccecccccceccs....",
+              "....cccecccccceccs....",
+              "....cccecccccceccs....",
+              ".hhhcccccccccccccchhh.",
+              ".sssccccccccccccccsss.",
+              "....cccccccccccccs....",
+              "....scscsssssscscs....",
+              ".....s.s......s.s.....",
+              ".....s.s......s.s.....",
+              ".....s.s......s.s....."
+            ],
+            "eyes": {
+              "closed": [
+                {
+                  "x": 6,
+                  "y": 3,
+                  "rows": [
+                    " c      c ",
+                    " c      c ",
+                    "e        e"
+                  ]
+                }
+              ],
+              "tired": [
+                {
+                  "x": 7,
+                  "y": 3,
+                  "rows": [
+                    "c      c",
+                    "c      c"
+                  ]
+                }
+              ],
+              "happy": [
+                {
+                  "x": 6,
+                  "y": 3,
+                  "rows": [
+                    " c      c ",
+                    "          ",
+                    "ece    ece"
+                  ]
+                }
+              ]
+            },
+            "hats": {
+              "navidad": [
+                {
+                  "x": 4,
+                  "y": -4,
+                  "rows": [
+                    "...333111.....",
+                    "..31111112244.",
+                    ".3111111122444",
+                    "31111111112244",
+                    "44444444444444",
+                    "54444444444445"
+                  ]
+                }
+              ]
+            },
+            "moves": {
+              "saludo": [
+                {
+                  "x": 17,
+                  "y": 1,
+                  "rows": [
+                    "  hh",
+                    "  hh",
+                    "  cs",
+                    "  cs",
+                    "  cs",
+                    "  ss",
+                    "s..."
+                  ]
+                }
+              ],
+              "tecleoD": [
+                {
+                  "x": 17,
+                  "y": 5,
+                  "rows": [
+                    "chhh",
+                    " sss",
+                    "s..."
+                  ]
+                }
+              ],
+              "tecleoI": [
+                {
+                  "x": 1,
+                  "y": 5,
+                  "rows": [
+                    "hhh",
+                    "sss",
+                    "..."
+                  ]
+                }
+              ]
+            }
+          },
+          "28": {
+            "rows": [
+              "....hhhhhhhhhhhhhhhhhh....",
+              "....cccccccccccccccccs....",
+              "....cccccccccccccccccs....",
+              "....ccceecccccccceeccs....",
+              "....ccceecccccccceeccs....",
+              "....ccceecccccccceeccs....",
+              ".hhhcccccccccccccccccchhh.",
+              ".cccccccccccccccccccccccs.",
+              ".sssccccccccccccccccccsss.",
+              "....cccccccccccccccccs....",
+              "....cccccccccccccccccs....",
+              "....sccssccssssccssccs....",
+              ".....cs..cs....cs..cs.....",
+              ".....cs..cs....cs..cs.....",
+              ".....ss..ss....ss..ss....."
+            ],
+            "eyes": {
+              "closed": [
+                {
+                  "x": 6,
+                  "y": 3,
+                  "rows": [
+                    " cc        cc ",
+                    " cc        cc ",
+                    "e            e"
+                  ]
+                }
+              ],
+              "tired": [
+                {
+                  "x": 7,
+                  "y": 3,
+                  "rows": [
+                    "cc        cc",
+                    "cc        cc"
+                  ]
+                }
+              ],
+              "happy": [
+                {
+                  "x": 6,
+                  "y": 3,
+                  "rows": [
+                    " cc        cc ",
+                    "              ",
+                    "ecce      ecce"
+                  ]
+                }
+              ]
+            },
+            "hats": {
+              "navidad": [
+                {
+                  "x": 4,
+                  "y": -5,
+                  "rows": [
+                    "....3331111.......",
+                    "...311111112......",
+                    "..31111111122.44..",
+                    ".31111111111224444",
+                    "311111111111122445",
+                    "444444444444444444",
+                    "554444444444444455"
+                  ]
+                }
+              ]
+            },
+            "moves": {
+              "saludo": [
+                {
+                  "x": 21,
+                  "y": 1,
+                  "rows": [
+                    "  hh",
+                    "  hh",
+                    "  cs",
+                    "  cs",
+                    "  cs",
+                    "  ss",
+                    "s...",
+                    "s..."
+                  ]
+                }
+              ],
+              "tecleoD": [
+                {
+                  "x": 21,
+                  "y": 5,
+                  "rows": [
+                    "chhh",
+                    " ccs",
+                    " ss ",
+                    "s..."
+                  ]
+                }
+              ],
+              "tecleoI": [
+                {
+                  "x": 1,
+                  "y": 5,
+                  "rows": [
+                    "hhh",
+                    "ccc",
+                    "sss",
+                    "..."
+                  ]
+                }
+              ]
+            }
+          },
+          "32": {
+            "rows": [
+              ".....hhhhhhhhhhhhhhhhhhhh.....",
+              ".....cccccccccccccccccccs.....",
+              ".....cccccccccccccccccccs.....",
+              ".....cccccccccccccccccccs.....",
+              ".....ccceecccccccccceeccs.....",
+              ".....ccceecccccccccceeccs.....",
+              ".....ccceecccccccccceeccs.....",
+              ".....ccceecccccccccceeccs.....",
+              ".hhhhcccccccccccccccccccchhhh.",
+              ".cccccccccccccccccccccccccccs.",
+              ".ssssccccccccccccccccccccssss.",
+              ".....cccccccccccccccccccs.....",
+              ".....cccccccccccccccccccs.....",
+              ".....sccssccssssssccssccs.....",
+              "......cs..cs......cs..cs......",
+              "......cs..cs......cs..cs......",
+              "......cs..cs......cs..cs......",
+              "......ss..ss......ss..ss......"
+            ],
+            "eyes": {
+              "closed": [
+                {
+                  "x": 7,
+                  "y": 4,
+                  "rows": [
+                    " cc          cc ",
+                    " cc          cc ",
+                    " cc          cc ",
+                    "e              e"
+                  ]
+                }
+              ],
+              "tired": [
+                {
+                  "x": 8,
+                  "y": 4,
+                  "rows": [
+                    "cc          cc",
+                    "cc          cc"
+                  ]
+                }
+              ],
+              "happy": [
+                {
+                  "x": 6,
+                  "y": 4,
+                  "rows": [
+                    "  cc          cc  ",
+                    "                  ",
+                    " ecce        ecce ",
+                    "e cc e      e cc e"
+                  ]
+                }
+              ]
+            },
+            "hats": {
+              "navidad": [
+                {
+                  "x": 5,
+                  "y": -6,
+                  "rows": [
+                    ".....3331111........",
+                    "...33111111112......",
+                    "..3311111111122.44..",
+                    ".3311111111111224444",
+                    ".3111111111111122445",
+                    "31111111111111122.55",
+                    "44444444444444444444",
+                    "55444444444444444455"
+                  ]
+                }
+              ]
+            },
+            "moves": {
+              "saludo": [
+                {
+                  "x": 24,
+                  "y": 2,
+                  "rows": [
+                    "  hh ",
+                    "  hh ",
+                    "  cs ",
+                    "  cs ",
+                    "  cs ",
+                    "  cs ",
+                    "  ss ",
+                    "s....",
+                    "s...."
+                  ]
+                }
+              ],
+              "tecleoD": [
+                {
+                  "x": 24,
+                  "y": 7,
+                  "rows": [
+                    "chhhh",
+                    " cccs",
+                    " sss ",
+                    "s...."
+                  ]
+                }
+              ],
+              "tecleoI": [
+                {
+                  "x": 1,
+                  "y": 7,
+                  "rows": [
+                    "hhhh",
+                    "cccc",
+                    "ssss",
+                    "...."
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "faro": {
+        "rows": [
+          "........Rr........",
+          ".......RRrr.......",
+          ".....RRRrrrrd.....",
+          "...RRRrrrrrrrdd...",
+          "...NNNNNNNNNnnn...",
+          "...NYYYyyyyyyqn...",
+          "...NYeeyyyyeeqn...",
+          "...NYeeyyyyeeqn...",
+          "...Nypyyeeyypqn...",
+          "..NNNNNNNNNNNnnn..",
+          "....nnnnnnnnnn....",
+          "....wwwwwwwwws....",
+          "....wwwwwwwwss....",
+          "....Rrrrrrrrrd....",
+          "...RRrrrrrrrrdd...",
+          "...wwwwwwwwwwss...",
+          "...wwwwwwwwwwss...",
+          "...nnn......nnn..."
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 5,
+              "y": 6,
+              "rows": [
+                "yy",
+                "ee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "yy",
+                "ee"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 5,
+              "y": 6,
+              "rows": [
+                "pp",
+                "ee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "pp",
+                "ee"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 4,
+              "y": 6,
+              "rows": [
+                " ee ",
+                "eyye"
+              ]
+            },
+            {
+              "x": 10,
+              "y": 6,
+              "rows": [
+                " ee ",
+                "eyye"
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 3,
+              "y": -3,
+              "rows": [
+                "    33111      ",
+                "  331111112    ",
+                " 33111111122   ",
+                " 3111111112 44 ",
+                "331111111122445",
+                "31111111111124 ",
+                "4444444444455  ",
+                "5555555555555  "
+              ]
+            }
+          ]
+        },
+        "off": {"Y": "N", "p": "N", "q": "n", "y": "N"},
+        "palette": "mascota.faro",
+        "waist": 12,
+        "spyglass": [4, -15],
+        "arms": {
+          "half": [
+            {
+              "x": 15,
+              "y": 6,
+              "rows": [
+                "    ww ",
+                "   wwws",
+                "  Nwws ",
+                "NNn    "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 15,
+              "y": 2,
+              "rows": [
+                "   ww ",
+                "  wwws",
+                "  wwws",
+                "   ws ",
+                "   Nn ",
+                "   Nn ",
+                "  Nn  ",
+                "NNn   "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            "......Rr......",
+            "....RRrrrd....",
+            "..RRRrrrrrdd..",
+            ".NNNNNNNNnnnn.",
+            ".NYYYyyyyyyqn.",
+            ".NYYeyyyyeyqn.",
+            ".NYyeyyyyeyqn.",
+            ".Nypyyeeyypqn.",
+            "NNNNNNNNNNnnnn",
+            "..wwwwwwwwws..",
+            "..RRrrrrrrdd..",
+            "..wwwwwwwwss.."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 3,
+                "y": 5,
+                "rows": [
+                  " y ",
+                  "eee"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 5,
+                "rows": [
+                  " y ",
+                  "eee"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 4,
+                "y": 5,
+                "rows": [
+                  "y ",
+                  "ee"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 5,
+                "rows": [
+                  " y",
+                  "ee"
+                ]
+              }
+            ],
+            "happy": [
+              {
+                "x": 3,
+                "y": 5,
+                "rows": [
+                  " e ",
+                  "eye"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 5,
+                "rows": [
+                  " e ",
+                  "eye"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 1,
+                "y": -2,
+                "rows": [
+                  "   3311     ",
+                  "  31111244  ",
+                  " 3111111244 ",
+                  "444444444444",
+                  "555555555555"
+                ]
+              }
+            ]
+          },
+          "off": {"Y": "N", "p": "N", "q": "n", "y": "N"}
+        }
+      },
+      "lince": {
+        "rows": [
+          ".e..............e.",
+          ".ee............ee.",
+          ".eaa..........aae.",
+          ".lapa.llaadd.apad.",
+          ".lappalassadappad.",
+          "..laasaassaasaad..",
+          "..laaaaaaaaaaaad..",
+          "..lccccaaaaccccd..",
+          "..ceeecaaaaceeec..",
+          ".ccyeycaaaacyeycc.",
+          "cccyeyccccccyeyccc",
+          ".ccccccckkccccccc.",
+          "c.cccccceecccccc.c",
+          "..csccecccceccsc..",
+          "....laccccccad....",
+          "...lsaccccccasd...",
+          "...laaccccccaad...",
+          "...cccaccccaccc..."
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 4,
+              "y": 8,
+              "rows": [
+                "ccc",
+                "ccc",
+                "eee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "rows": [
+                "ccc",
+                "ccc",
+                "eee"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 4,
+              "y": 8,
+              "rows": [
+                "ccc",
+                "eee",
+                "yey"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "rows": [
+                "ccc",
+                "eee",
+                "yey"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 4,
+              "y": 8,
+              "rows": [
+                "ccc",
+                "cec",
+                "ece"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "rows": [
+                "ccc",
+                "cec",
+                "ece"
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 4,
+              "y": -3,
+              "rows": [
+                "   331    ",
+                "  31112   ",
+                " 3111122  ",
+                " 311112 44",
+                "4444444444",
+                " 54444445 "
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.lince",
+        "waist": 15,
+        "spyglass": [4, -13],
+        "arms": {
+          "half": [
+            {
+              "x": 14,
+              "y": 10,
+              "rows": [
+                "     cc",
+                "    aac",
+                "   aad ",
+                "  aad  ",
+                "aaad   "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 14,
+              "y": 6,
+              "rows": [
+                "    cc ",
+                "    ccc",
+                "    aad",
+                "    aad",
+                "    aad",
+                "    aad",
+                "   aad ",
+                "  aad  ",
+                "aaad   "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            "e............e",
+            "ea..........ae",
+            "lpa.llaadd.apd",
+            "lppalassadappd",
+            ".laasaaaasaad.",
+            ".lcccaaaacccd.",
+            ".ceeecaaceeec.",
+            "ccyeyccccyeycc",
+            "cccccckkcccccc",
+            ".ccccceeccccc.",
+            "..lceccccecd..",
+            "..ccaccccacc.."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 2,
+                "y": 6,
+                "rows": [
+                  "ccc",
+                  "eee"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 6,
+                "rows": [
+                  "ccc",
+                  "eee"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 2,
+                "y": 6,
+                "rows": [
+                  "ccc",
+                  "eee",
+                  " y "
+                ]
+              },
+              {
+                "x": 9,
+                "y": 6,
+                "rows": [
+                  "ccc",
+                  "eee",
+                  " y "
+                ]
+              }
+            ],
+            "happy": [
+              {
+                "x": 2,
+                "y": 6,
+                "rows": [
+                  "cec",
+                  "ece"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 6,
+                "rows": [
+                  "cec",
+                  "ece"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 2,
+                "y": -2,
+                "rows": [
+                  "..3311....",
+                  ".31111244.",
+                  "3111111244",
+                  "4444444444",
+                  "5444444445"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "marineiro": {
+        "rows": [
+          ".b..............d.",
+          ".bb............bd.",
+          ".lbbbllllllbbbbbd.",
+          ".lbbbbblbbbbbbbbd.",
+          ".bbffffbbbbffffbd.",
+          ".bffYyffbbffYyffd.",
+          ".bfYweyffffYweyfd.",
+          ".bfyeeyfkkfyeeyfd.",
+          ".bffyyffkkffyyffd.",
+          ".bbffffbKKbffffbd.",
+          "lbbbbbbffffbbbbbbd",
+          "lbdbbgfgffgfgbdbbd",
+          "lbdbbfgffffgfbdbbd",
+          "lbdbbffgffgffbdbbd",
+          ".bdbbfffggfffbdbd.",
+          "..bbbbffffffbbbd..",
+          "....kkk....kkk...."
+        ],
+        "over": [
+          {
+            "x": 0,
+            "y": 0,
+            "rows": [
+              "..................",
+              ".................."
+            ]
+          },
+          {
+            "x": -1,
+            "y": 2,
+            "rows": [
+              " AAAAaaaaaaaaaaaaqq ",
+              "AAaaaaaaaaaaaaaaaaqq",
+              "QQ                QQ"
+            ]
+          },
+          {
+            "x": 3,
+            "y": -3,
+            "rows": [
+              "   AAAaaa   ",
+              " AAAaaaaaaq ",
+              "AAaaaaaaaaqq",
+              "Aaaaaaaaaaaq",
+              "qqqqqqqqqqqq"
+            ]
+          }
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 3,
+              "y": 5,
+              "rows": [
+                "bbbb",
+                "bbbb",
+                "ebbe",
+                "feef"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 5,
+              "rows": [
+                "bbbb",
+                "bbbb",
+                "ebbe",
+                "feef"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 3,
+              "y": 5,
+              "rows": [
+                "bbbb",
+                "eeee",
+                "yeey"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 5,
+              "rows": [
+                "bbbb",
+                "eeee",
+                "yeey"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 3,
+              "y": 5,
+              "rows": [
+                "ffff",
+                "feef",
+                "effe",
+                "ffff"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 5,
+              "rows": [
+                "ffff",
+                "feef",
+                "effe",
+                "ffff"
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 0,
+              "y": 0,
+              "rows": [
+                "..................",
+                ".................."
+              ]
+            },
+            {
+              "x": -1,
+              "y": 2,
+              "rows": [
+                " 444444444444444445 ",
+                "44444444444444444455",
+                "55                55"
+              ]
+            },
+            {
+              "x": 3,
+              "y": -3,
+              "rows": [
+                "   333111   ",
+                " 3331111112 ",
+                "331111111122",
+                "311111111112",
+                "222222222222"
+              ]
+            },
+            {
+              "x": 7,
+              "y": -5,
+              "rows": [
+                " 44 ",
+                "4445"
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.marineiro",
+        "waist": 12,
+        "spyglass": [4, -15],
+        "arms": {
+          "half": [
+            {
+              "x": 16,
+              "y": 10,
+              "rows": [
+                "bbbd",
+                "bbd ",
+                "d.  ",
+                "d.  ",
+                "..  "
+              ]
+            },
+            {
+              "x": 18,
+              "y": 6,
+              "rows": [
+                "  lbd",
+                " lbbd",
+                "lbbd ",
+                "bbd  "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 16,
+              "y": 10,
+              "rows": [
+                "bbbd",
+                "bbd ",
+                "d.  ",
+                "d.  ",
+                "..  "
+              ]
+            },
+            {
+              "x": 18,
+              "y": 2,
+              "rows": [
+                " lb ",
+                "lbbd",
+                "lbbd",
+                "lbbd",
+                "lbbd",
+                "lbbd",
+                "bbd ",
+                "bbd "
+              ]
+            }
+          ]
+        },
+        "icon": [
+          {
+            "x": -1,
+            "y": 3,
+            "rows": ["."]
+          },
+          {
+            "x": -1,
+            "y": 4,
+            "rows": ["."]
+          },
+          {
+            "x": 18,
+            "y": 3,
+            "rows": ["."]
+          },
+          {
+            "x": 18,
+            "y": 4,
+            "rows": ["."]
+          }
+        ],
+        "mini": {
+          "rows": [
+            "....AAaaaa....",
+            "...AAaaaaaq...",
+            "...qqqqqqqq...",
+            "AAAaaaaaaaaaqq",
+            "bfYyyfbbfYyyfd",
+            "bfyeyfkkfyeyfd",
+            "bfyyyfkkfyyyfd",
+            "bbfffbKKbfffbd",
+            "bbbbbffffbbbbd",
+            "bdbbgffffgbbdd",
+            ".bbbbffffbbbd.",
+            "...kk....kk..."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 2,
+                "y": 4,
+                "rows": [
+                  "bbb",
+                  "bbb",
+                  "eee"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 4,
+                "rows": [
+                  "bbb",
+                  "bbb",
+                  "eee"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 2,
+                "y": 4,
+                "rows": [
+                  "bbb",
+                  "eee",
+                  "yey"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 4,
+                "rows": [
+                  "bbb",
+                  "eee",
+                  "yey"
+                ]
+              }
+            ],
+            "happy": [
+              {
+                "x": 2,
+                "y": 4,
+                "rows": [
+                  "fff",
+                  "fef",
+                  "efe"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 4,
+                "rows": [
+                  "fff",
+                  "fef",
+                  "efe"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 0,
+                "y": 0,
+                "rows": [
+                  "    331111    ",
+                  "   33111112   ",
+                  "   22222222   ",
+                  "44444444444455"
+                ]
+              },
+              {
+                "x": 6,
+                "y": -2,
+                "rows": [
+                  "44",
+                  "45"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "meiga": {
+        "rows": [
+          "...........Vvx....",
+          ".........VVvxx....",
+          ".......VVvvx......",
+          "......VVvvvx......",
+          ".....VVvvvvvx.....",
+          "....VVvvvvvvvx....",
+          "....bbbbbbbbbB....",
+          "VVVVvvvvvvvvvvvxxx",
+          "..HhSSSSSSSSSShj..",
+          "..HhsssssssssShj..",
+          "..Hhseesssseeshj..",
+          "..Hhseesssseeshj..",
+          "..Hhpssssssssphj..",
+          "..Hhhsssssssshhj..",
+          "...hVVvvbbvvxxj...",
+          "...VVvvvvvvvvxx...",
+          "..VVvvvvvvvvvvxx..",
+          "....xxx....xxx...."
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 4,
+              "y": 10,
+              "rows": [
+                " ss",
+                "eee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 10,
+              "rows": [
+                "ss ",
+                "eee"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 4,
+              "y": 10,
+              "rows": [
+                " SS",
+                "eee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 10,
+              "rows": [
+                "SS ",
+                "eee"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 4,
+              "y": 10,
+              "rows": [
+                " ee",
+                "ess"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 10,
+              "rows": [
+                "ee ",
+                "sse"
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 0,
+              "y": -1,
+              "rows": [
+                "             44   ",
+                "           34445  ",
+                "         3112455  ",
+                "       331112     ",
+                "      331112      ",
+                "     33111112     ",
+                "    3311111112    ",
+                " 4444444444444444 ",
+                "444444444444444455"
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.meiga",
+        "waist": 15,
+        "spyglass": [4, -13],
+        "arms": {
+          "half": [
+            {
+              "x": 15,
+              "y": 11,
+              "rows": [
+                "    ss",
+                "  VvvS",
+                " Vvx  ",
+                "vvx   "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 15,
+              "y": 8,
+              "rows": [
+                "   ss",
+                "   sS",
+                "  Vvx",
+                "  Vvx",
+                "  Vx ",
+                "  vx ",
+                " vx  ",
+                "vx   "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            "........Vvx...",
+            "......VVvx....",
+            ".....VVvvx....",
+            "....bbbbbbB...",
+            "VVVvvvvvvvvxxx",
+            "..hSSSSSSSSh..",
+            "..hsessssesh..",
+            "..hsessssesh..",
+            "..hpsssssspj..",
+            "..hhsssssshj..",
+            "...VVvbbvxx...",
+            "..VVvvvvvvxx.."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 3,
+                "y": 6,
+                "rows": [
+                  " s ",
+                  "eee"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 6,
+                "rows": [
+                  " s ",
+                  "eee"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 4,
+                "y": 6,
+                "rows": [
+                  "s ",
+                  "ee"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 6,
+                "rows": [
+                  " s",
+                  "ee"
+                ]
+              }
+            ],
+            "happy": [
+              {
+                "x": 3,
+                "y": 6,
+                "rows": [
+                  " e ",
+                  "ese"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 6,
+                "rows": [
+                  " e ",
+                  "ese"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 9,
+                "y": -1,
+                "rows": [
+                  "44",
+                  "44",
+                  "  "
+                ]
+              },
+              {
+                "x": 5,
+                "y": 1,
+                "rows": [
+                  "  33",
+                  " 311",
+                  "33112"
+                ]
+              },
+              {
+                "x": 0,
+                "y": 4,
+                "rows": ["44444444444444"]
+              }
+            ]
+          }
+        }
+      },
+      "moucho": {
+        "rows": [
+          ".b..............d.",
+          ".bb............bd.",
+          ".lbbbllllllbbbbbd.",
+          ".lbbbbblbbbbbbbbd.",
+          ".bbffffbbbbffffbd.",
+          ".bffYyffbbffYyffd.",
+          ".bfYweyffffYweyfd.",
+          ".bfyeeyfkkfyeeyfd.",
+          ".bffyyffkkffyyffd.",
+          ".bbffffbKKbffffbd.",
+          "lbbbbbbffffbbbbbbd",
+          "lbdbbgfgffgfgbdbbd",
+          "lbdbbfgffffgfbdbbd",
+          "lbdbbffgffgffbdbbd",
+          ".bdbbfffggfffbdbd.",
+          "..bbbbffffffbbbd..",
+          "....kkk....kkk...."
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 3,
+              "y": 5,
+              "rows": [
+                "bbbb",
+                "bbbb",
+                "ebbe",
+                "feef"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 5,
+              "rows": [
+                "bbbb",
+                "bbbb",
+                "ebbe",
+                "feef"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 3,
+              "y": 5,
+              "rows": [
+                "bbbb",
+                "eeee",
+                "yeey"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 5,
+              "rows": [
+                "bbbb",
+                "eeee",
+                "yeey"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 3,
+              "y": 5,
+              "rows": [
+                "ffff",
+                "feef",
+                "effe",
+                "ffff"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 5,
+              "rows": [
+                "ffff",
+                "feef",
+                "effe",
+                "ffff"
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 3,
+              "y": -5,
+              "rows": [
+                "    33111    ",
+                "   3111111   ",
+                "  31111112   ",
+                "  31111122 4 ",
+                " 31111112 444",
+                " 311111112 45",
+                "4444444444445",
+                "5444444444455"
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.moucho",
+        "waist": 12,
+        "spyglass": [4, -15],
+        "arms": {
+          "half": [
+            {
+              "x": 16,
+              "y": 10,
+              "rows": [
+                "bbbd",
+                "bbd ",
+                "d.  ",
+                "d.  ",
+                "..  "
+              ]
+            },
+            {
+              "x": 18,
+              "y": 6,
+              "rows": [
+                "  lbd",
+                " lbbd",
+                "lbbd ",
+                "bbd  "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 16,
+              "y": 10,
+              "rows": [
+                "bbbd",
+                "bbd ",
+                "d.  ",
+                "d.  ",
+                "..  "
+              ]
+            },
+            {
+              "x": 18,
+              "y": 2,
+              "rows": [
+                " lb ",
+                "lbbd",
+                "lbbd",
+                "lbbd",
+                "lbbd",
+                "lbbd",
+                "bbd ",
+                "bbd "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            "b............d",
+            "bb..llllll..bd",
+            "lbbbbbbbbbbbbd",
+            "bfYyyfbbfYyyfd",
+            "bfyeyfkkfyeyfd",
+            "bfyyyfkkfyyyfd",
+            "bbfffbKKbfffbd",
+            "bbbbbffffbbbbd",
+            "bdbbgffffgbbdd",
+            "bdbbfgffgfbbdd",
+            ".bbbbffffbbbd.",
+            "...kk....kk..."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 2,
+                "y": 3,
+                "rows": [
+                  "bbb",
+                  "bbb",
+                  "eee"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 3,
+                "rows": [
+                  "bbb",
+                  "bbb",
+                  "eee"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 2,
+                "y": 3,
+                "rows": [
+                  "bbb",
+                  "eee",
+                  "yey"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 3,
+                "rows": [
+                  "bbb",
+                  "eee",
+                  "yey"
+                ]
+              }
+            ],
+            "happy": [
+              {
+                "x": 2,
+                "y": 3,
+                "rows": [
+                  "fff",
+                  "fef",
+                  "efe"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 3,
+                "rows": [
+                  "fff",
+                  "fef",
+                  "efe"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 2,
+                "y": -3,
+                "rows": [
+                  "..3311....",
+                  ".31111244.",
+                  "3111111244",
+                  "4444444444",
+                  "5444444445"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "ollo": {
+        "rows": [
+          ".........dddd.....",
+          "........d...Yy....",
+          "........d...yq....",
+          ".....TTTTtttt.....",
+          "...TTTttttttttd...",
+          "..TTttwwwwwwttdd..",
+          "..Tttwwwwwwwwttd..",
+          ".TTtwwwIIiiwwwtdd.",
+          ".TttwwIIeeiiwwttd.",
+          ".TttwwIweeeiwwttd.",
+          ".Tttwwieeeeiwwttd.",
+          ".TttWwiieeiiwWttd.",
+          "..tttWWiiiiWWttd..",
+          "..ttttWWWWWWttdd..",
+          "...tttttttttddd...",
+          ".....ttttdddd.....",
+          "....dd......dd...."
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 4,
+              "y": 5,
+              "rows": [
+                "  tttttt  ",
+                " tttttttt ",
+                "tttttttttt",
+                "tttttttttt",
+                "tttttttttt",
+                "etttttttte",
+                "teetttteet",
+                " tteeeett ",
+                "  tttttt  "
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 4,
+              "y": 5,
+              "rows": [
+                "  tttttt  ",
+                " tttttttt ",
+                "dddddddddd",
+                "eeeeeeeeee"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 4,
+              "y": 9,
+              "rows": [
+                "wwIweeeiww",
+                "wttttttttw",
+                "tttttttttt",
+                " tttttttt ",
+                "  tttttt  "
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 3,
+              "y": 0,
+              "rows": [
+                "     ....... ",
+                "     ....... ",
+                "     ....... ",
+                "4444444444445",
+                " 55555555555 "
+              ]
+            },
+            {
+              "x": 4,
+              "y": -3,
+              "rows": [
+                "   33111    ",
+                "  3111111   ",
+                " 31111112   ",
+                " 31111122 4 ",
+                "31111112 444",
+                "311111112 45"
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.ollo",
+        "waist": 14,
+        "spyglass": [3, -13],
+        "arms": {
+          "half": [
+            {
+              "x": 17,
+              "y": 7,
+              "rows": [
+                "   Tt ",
+                "  Tttd",
+                " tttd ",
+                "td    "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 17,
+              "y": 3,
+              "rows": [
+                "  Tt ",
+                " Tttd",
+                " Tttd",
+                "  td ",
+                "  td ",
+                " ttd ",
+                " td  ",
+                "td   "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            "......dddYy...",
+            "......d..yq...",
+            "...TTTttttt...",
+            "..TTtttttttd..",
+            ".TTtwwwwwwttd.",
+            ".TtwwIIiiwwtd.",
+            ".TtwIweeeiwtd.",
+            ".TtwIeeeeiwtd.",
+            ".TtWwieeiwWtd.",
+            "..ttWWWWWWtd..",
+            "...ttttttdd...",
+            "....dd..dd...."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 3,
+                "y": 4,
+                "rows": [
+                  " tttttt ",
+                  "tttttttt",
+                  "tttttttt",
+                  "etttttte",
+                  "teeeeeet",
+                  " tttttt "
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 3,
+                "y": 4,
+                "rows": [
+                  " tttttt ",
+                  "dddddddd",
+                  "eeeeeeee"
+                ]
+              }
+            ],
+            "happy": [
+              {
+                "x": 3,
+                "y": 7,
+                "rows": [
+                  "wIweeeiw",
+                  "wttttttw",
+                  " tttttt "
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 6,
+                "y": 0,
+                "rows": [
+                  ".....",
+                  "....."
+                ]
+              },
+              {
+                "x": 2,
+                "y": -2,
+                "rows": [
+                  "..3311....",
+                  ".31111244.",
+                  "3111111244",
+                  "4444444444",
+                  "5444444445"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "torre": {
+        "rows": [
+          ".LLLL..LLLL..LLLL.",
+          ".LccS..LccS..LccS.",
+          ".LccSLLLccSLLLccS.",
+          ".LccccccccccccccS.",
+          "..SSSSSSSSSSSSSS..",
+          "..LccccccccccccS..",
+          "..LcYyyccccYyycS..",
+          "..LcyweccccywecS..",
+          "..LcyeeccccyeecS..",
+          "..LpccccccccccpS..",
+          "..LcjjcccccccjjS..",
+          "..LccccdddDccccS..",
+          "..LMccddddDDcjjS..",
+          "..mMmcdddkDDcccS..",
+          ".mMmMcddddDDccccS.",
+          ".LmcccddddDDccccS.",
+          "...SSS......SSS..."
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 4,
+              "y": 6,
+              "rows": [
+                "SSS",
+                "SSS",
+                "eee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "SSS",
+                "SSS",
+                "eee"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 4,
+              "y": 6,
+              "rows": [
+                "SSS",
+                "eee",
+                "yee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "SSS",
+                "eee",
+                "yee"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 4,
+              "y": 6,
+              "rows": [
+                "ccc",
+                "cec",
+                "ece"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "ccc",
+                "cec",
+                "ece"
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 0,
+              "y": -5,
+              "rows": [
+                "      33111       ",
+                "    33111111      ",
+                "   3311111112     ",
+                "  331111111122    ",
+                "  3111111111 22   ",
+                " 31111111112  444 ",
+                " 44444444444444445",
+                "444444444444444455",
+                " 5555555555555555 "
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.torre",
+        "waist": 10,
+        "spyglass": [4, -13],
+        "arms": {
+          "half": [
+            {
+              "x": 16,
+              "y": 6,
+              "rows": [
+                "   LLS",
+                "   LcS",
+                "  LcS ",
+                "LccS  ",
+                "cS    "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 16,
+              "y": 1,
+              "rows": [
+                "   LL ",
+                "  LccS",
+                "  LccS",
+                "   cS ",
+                "   cS ",
+                "   cS ",
+                "  LcS ",
+                " LcS  ",
+                "LcS   ",
+                "cS    "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            "LLLL.LLLL.LLLL",
+            "LccS.LccS.LccS",
+            "LccSLLccSLLccS",
+            "LccccccccccccS",
+            ".SSSSSSSSSSSS.",
+            ".LcYyccccYycS.",
+            ".LcyeccccyecS.",
+            ".LcyeccccyecS.",
+            ".LccccccccccS.",
+            ".LccccddDcccS.",
+            ".LcjccddDcccS.",
+            ".LcccddddDccS."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 3,
+                "y": 5,
+                "rows": [
+                  "SS",
+                  "SS",
+                  "ee"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 5,
+                "rows": [
+                  "SS",
+                  "SS",
+                  "ee"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 3,
+                "y": 5,
+                "rows": [
+                  "SS",
+                  "ee"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 5,
+                "rows": [
+                  "SS",
+                  "ee"
+                ]
+              }
+            ],
+            "happy": [
+              {
+                "x": 3,
+                "y": 5,
+                "rows": [
+                  "cc",
+                  "ee",
+                  "cc"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 5,
+                "rows": [
+                  "cc",
+                  "ee",
+                  "cc"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 0,
+                "y": -3,
+                "rows": [
+                  "    33111     ",
+                  "  3311111112  ",
+                  " 331111111122 ",
+                  "44444444444444",
+                  "55555555555555"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "trasno": {
+        "rows": [
+          ".............HHx....",
+          "...........HHhhxx...",
+          ".........HHhhx..x...",
+          "........Hhhhx.......",
+          "......HHhhhhhx......",
+          ".....HHhhhhhhhx.....",
+          "....bbbbbbbbbbbB....",
+          "GG..GGggggggggdd..dd",
+          "GpgGGggggggggggddgpd",
+          ".Gpgwwwggggggwwwgpd.",
+          "..ggweeggggggeewgd..",
+          "....weeggggggeew....",
+          "....gpgggddgggpd....",
+          ".....eggggggggee....",
+          "......eewweeed......",
+          ".....GTTttttuud.....",
+          "....gg.bbbbbb.dd....",
+          "......tt....uu......"
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 4,
+              "y": 9,
+              "rows": [
+                "ggg",
+                "ggg",
+                "eee"
+              ]
+            },
+            {
+              "x": 13,
+              "y": 9,
+              "rows": [
+                "ggg",
+                "ggg",
+                "eee"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 4,
+              "y": 9,
+              "rows": [
+                "ggg",
+                "eee",
+                "wee"
+              ]
+            },
+            {
+              "x": 13,
+              "y": 9,
+              "rows": [
+                "ggg",
+                "eee",
+                "eew"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 4,
+              "y": 9,
+              "rows": [
+                "geg",
+                "ege",
+                "ggg"
+              ]
+            },
+            {
+              "x": 13,
+              "y": 9,
+              "rows": [
+                "geg",
+                "ege",
+                "ggg"
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 4,
+              "y": 5,
+              "rows": [
+                "444444444444",
+                "444444444445",
+                "555555555555"
+              ]
+            },
+            {
+              "x": 12,
+              "y": -1,
+              "rows": [
+                " 44 ",
+                "4444",
+                "4445",
+                " 455"
+              ]
+            },
+            {
+              "x": 16,
+              "y": 1,
+              "rows": [
+                "..",
+                ".."
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.trasno",
+        "waist": 15,
+        "spyglass": [5, -13],
+        "arms": {
+          "half": [
+            {
+              "x": 15,
+              "y": 12,
+              "rows": [
+                "    Ggd",
+                "   ggg ",
+                "  gd   ",
+                "ggd    "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 15,
+              "y": 10,
+              "rows": [
+                "     Gg",
+                "    Ggd",
+                "    gg ",
+                "   gd  ",
+                "  gd   ",
+                "ggd    "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            "........HHx...",
+            "......HHhx.x..",
+            "....HHhhhx....",
+            "...bbbbbbbB...",
+            "G..Gggggggd..d",
+            "GgGgggggggggdd",
+            ".pgwwggggwwdp.",
+            "..gweggggewd..",
+            "..ggggddgggd..",
+            "...geewweed...",
+            "...TTttttuu...",
+            "....tt..uu...."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 2,
+                "y": 6,
+                "rows": [
+                  " gg ",
+                  "geeg"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 6,
+                "rows": [
+                  " gg ",
+                  "geeg"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 3,
+                "y": 6,
+                "rows": ["gg"]
+              },
+              {
+                "x": 9,
+                "y": 6,
+                "rows": ["gg"]
+              }
+            ],
+            "happy": [
+              {
+                "x": 2,
+                "y": 6,
+                "rows": [
+                  " ee ",
+                  "egge"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 6,
+                "rows": [
+                  " ee ",
+                  "egge"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 11,
+                "y": 0,
+                "rows": [
+                  "44",
+                  "44"
+                ]
+              },
+              {
+                "x": 3,
+                "y": 3,
+                "rows": ["444444444"]
+              }
+            ]
+          }
+        }
+      },
+      "vagalume": {
+        "rows": [
+          "..yq..........yq..",
+          "...d..........d...",
+          "...dd.AAAAaa.dd...",
+          "....dAAAaaaadd....",
+          "...AAAaaaaaaaad...",
+          "..AAaaaaaaaaaadd..",
+          "..Aawwwaaaawwwad..",
+          "..Aaweeaaaaweead..",
+          "..Aaweeaaaaweead..",
+          "..Aawwwaaaawwwad..",
+          "..Aapaaeaaeaapdd..",
+          "...aaaaaeeaaadd...",
+          ".....aaaaaadd.....",
+          ".....YYyyyyyq.....",
+          ".....Yyyyyyyq.....",
+          ".....yyyyyyqq.....",
+          "......yyyqqQ......"
+        ],
+        "behind": [
+          {
+            "x": -3,
+            "y": 4,
+            "rows": [
+              "vv    ",
+              "vVvv  ",
+              "vvVVv ",
+              " vvVVv",
+              "  vvVV",
+              "   vvV",
+              "    vV"
+            ]
+          },
+          {
+            "x": 15,
+            "y": 4,
+            "rows": [
+              "    vv",
+              "  vvVv",
+              " vVVvv",
+              "vVVvv ",
+              "VVvv  ",
+              "Vvv   ",
+              "Vv    "
+            ]
+          }
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 4,
+              "y": 6,
+              "rows": [
+                "aaa",
+                "aaa",
+                "eee",
+                "aaa"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "aaa",
+                "aaa",
+                "eee",
+                "aaa"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 4,
+              "y": 6,
+              "rows": [
+                "ddd",
+                "eee",
+                "wee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "ddd",
+                "eee",
+                "wee"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 4,
+              "y": 6,
+              "rows": [
+                "aaa",
+                "aea",
+                "eae",
+                "aaa"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "aaa",
+                "aea",
+                "eae",
+                "aaa"
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 2,
+              "y": 0,
+              "rows": [
+                "..",
+                "..",
+                "..."
+              ]
+            },
+            {
+              "x": 14,
+              "y": 0,
+              "rows": [
+                "..",
+                ".."
+              ]
+            },
+            {
+              "x": 13,
+              "y": 2,
+              "rows": [".."]
+            },
+            {
+              "x": 3,
+              "y": -4,
+              "rows": [
+                "    33111    ",
+                "   3111111   ",
+                "  31111112   ",
+                "  31111122 4 ",
+                " 31111112 444",
+                " 311111112 45",
+                "4444444444445",
+                "5444444444455"
+              ]
+            }
+          ]
+        },
+        "off": {"Y": "q", "q": "Q", "y": "Q"},
+        "palette": "mascota.vagalume",
+        "waist": 11,
+        "spyglass": [4, -13],
+        "arms": {
+          "half": [
+            {
+              "x": 15,
+              "y": 8,
+              "rows": [
+                "    Aa",
+                "   Aad",
+                "  ad  ",
+                "aad   "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 15,
+              "y": 5,
+              "rows": [
+                "   Aa ",
+                "   Aad",
+                "   Aad",
+                "   ad ",
+                "   ad ",
+                "  ad  ",
+                "aad   "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            ".yq........yq.",
+            "..d........d..",
+            "..d.AAAaaa.d..",
+            "v..AAaaaaad..v",
+            "vV.Aaaaaaad.Vv",
+            "vVvAwwaawwdvVv",
+            ".vVAweaawedVv.",
+            "..vAaaaaaadv..",
+            "...aaaeeadd...",
+            "....YYyyyq....",
+            "....Yyyyyq....",
+            ".....yyqq....."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 4,
+                "y": 5,
+                "rows": [
+                  "aa",
+                  "ee"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 5,
+                "rows": [
+                  "aa",
+                  "ee"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 4,
+                "y": 5,
+                "rows": ["dd"]
+              },
+              {
+                "x": 8,
+                "y": 5,
+                "rows": ["dd"]
+              }
+            ],
+            "happy": [
+              {
+                "x": 3,
+                "y": 5,
+                "rows": [
+                  " ee ",
+                  "eaae"
+                ]
+              },
+              {
+                "x": 7,
+                "y": 5,
+                "rows": [
+                  " ee ",
+                  "eaae"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 1,
+                "y": 0,
+                "rows": [
+                  "..",
+                  "..",
+                  ".."
+                ]
+              },
+              {
+                "x": 11,
+                "y": 0,
+                "rows": [
+                  "..",
+                  "..",
+                  ".."
+                ]
+              },
+              {
+                "x": 2,
+                "y": -2,
+                "rows": [
+                  "..3311....",
+                  ".31111244.",
+                  "3111111244",
+                  "4444444444",
+                  "5444444445"
+                ]
+              }
+            ]
+          },
+          "off": {"Y": "q", "q": "Q", "y": "Q"}
+        }
+      }
+    },
+    "builder": {
+      "inks": {
+        "I": "#5E7FB0",
+        "U": "#5A3722",
+        "W": "#D5CDE0",
+        "e": "#231526",
+        "i": "#2A3350",
+        "l": "#3A3346",
+        "o": "#2B1C33",
+        "u": "#8A5A35",
+        "v": "#CFEAF7",
+        "w": "#FFF8EC",
+        "y": "#C98A2E"
+      },
+      "ramps": {
+        "bottom": "bBc",
+        "extra": "aAn",
+        "hair": "hHk",
+        "hat": "gGq",
+        "skin": "sSzxr",
+        "top": "tTd"
+      },
+      "colors": {
+        "bottom": {
+          "amarillo": ["#F2BE3C", "#FFE07E", "#BC8A24"],
+          "azul": ["#3F78D2", "#6EA4F2", "#28509A"],
+          "blanco": ["#F2EFF4", "#FFFFFF", "#C5BFD0"],
+          "gris": ["#62748C", "#8B9DB3", "#3F4D62"],
+          "marino": ["#39435C", "#56658A", "#252C42"],
+          "marron": ["#8F6240", "#B5855C", "#633F28"],
+          "morado": ["#7D55BE", "#A881E2", "#563790"],
+          "naranja": ["#EC8433", "#FFAE62", "#B55C1F"],
+          "negro": ["#2B2E38", "#4A4F5C", "#191B23"],
+          "rojo": ["#D0413F", "#EF6F61", "#962A35"],
+          "rosa": ["#E57AA8", "#FBA9C9", "#B2507F"],
+          "turquesa": ["#2FA79B", "#6AD3C2", "#1C7479"],
+          "verde": ["#3F9D5B", "#6CC67E", "#286E44"]
+        },
+        "extra": {
+          "amarillo": ["#F2BE3C", "#FFE07E", "#BC8A24"],
+          "azul": ["#3F78D2", "#6EA4F2", "#28509A"],
+          "blanco": ["#F2EFF4", "#FFFFFF", "#C5BFD0"],
+          "gris": ["#62748C", "#8B9DB3", "#3F4D62"],
+          "marino": ["#39435C", "#56658A", "#252C42"],
+          "marron": ["#8F6240", "#B5855C", "#633F28"],
+          "morado": ["#7D55BE", "#A881E2", "#563790"],
+          "naranja": ["#EC8433", "#FFAE62", "#B55C1F"],
+          "negro": ["#2B2E38", "#4A4F5C", "#191B23"],
+          "rojo": ["#D0413F", "#EF6F61", "#962A35"],
+          "rosa": ["#E57AA8", "#FBA9C9", "#B2507F"],
+          "turquesa": ["#2FA79B", "#6AD3C2", "#1C7479"],
+          "verde": ["#3F9D5B", "#6CC67E", "#286E44"]
+        },
+        "hair": {
+          "azul": ["#4779D6", "#78A7F2", "#2D52A0"],
+          "blanco": ["#E9E6EE", "#FFFFFF", "#BDB8CA"],
+          "castano": ["#543829", "#7A543C", "#2C1D18"],
+          "gris": ["#9498A8", "#BFC3CF", "#6C7082"],
+          "marron": ["#8A5632", "#AF7748", "#5F3820"],
+          "morado": ["#8A5AC8", "#B489EA", "#613B96"],
+          "negro": ["#2E2A3A", "#4C4A62", "#1C1826"],
+          "pelirrojo": ["#CF5F2E", "#EE8A4C", "#96401F"],
+          "rosa": ["#EE7FB0", "#FFADCF", "#BC5385"],
+          "rubio": ["#E3B04B", "#F8D883", "#B47F2C"],
+          "verde": ["#4DAA6A", "#80D294", "#2F7A4B"]
+        },
+        "hat": {
+          "amarillo": ["#F2BE3C", "#FFE07E", "#BC8A24"],
+          "azul": ["#3F78D2", "#6EA4F2", "#28509A"],
+          "blanco": ["#F2EFF4", "#FFFFFF", "#C5BFD0"],
+          "gris": ["#62748C", "#8B9DB3", "#3F4D62"],
+          "marino": ["#39435C", "#56658A", "#252C42"],
+          "marron": ["#8F6240", "#B5855C", "#633F28"],
+          "morado": ["#7D55BE", "#A881E2", "#563790"],
+          "naranja": ["#EC8433", "#FFAE62", "#B55C1F"],
+          "negro": ["#2B2E38", "#4A4F5C", "#191B23"],
+          "rojo": ["#D0413F", "#EF6F61", "#962A35"],
+          "rosa": ["#E57AA8", "#FBA9C9", "#B2507F"],
+          "turquesa": ["#2FA79B", "#6AD3C2", "#1C7479"],
+          "verde": ["#3F9D5B", "#6CC67E", "#286E44"]
+        },
+        "skin": {
+          "azul": ["#7FB2E8", "#A9D2F7", "#5585C4", "#345A94", "#C98BC4"],
+          "canela": ["#C28552", "#D9A26E", "#9A6338", "#6E4223", "#BF6845"],
+          "castana": ["#7F4E31", "#9A6644", "#5E3721", "#3E2214", "#8A4330"],
+          "clara": ["#F6CBA8", "#FFE0C4", "#DDA27D", "#AC7052", "#F09A85"],
+          "cobriza": ["#A2683F", "#BD8357", "#7B4A2A", "#54301A", "#A5523A"],
+          "dorada": ["#DDA571", "#F0C292", "#BA7F4E", "#875531", "#D77F58"],
+          "melocoton": ["#EFC09A", "#FBD8B8", "#CF8F6C", "#9C6247", "#E68E72"],
+          "oscura": ["#5F3A28", "#7A5039", "#452818", "#2C180E", "#70362A"],
+          "porcelana": ["#FBE0CC", "#FFF0E2", "#E8B99E", "#B9806A", "#F7AFA0"],
+          "verde": ["#8FC46A", "#B4E08A", "#649A48", "#3F6E33", "#D98C7A"]
+        },
+        "top": {
+          "amarillo": ["#F2BE3C", "#FFE07E", "#BC8A24"],
+          "azul": ["#3F78D2", "#6EA4F2", "#28509A"],
+          "blanco": ["#F2EFF4", "#FFFFFF", "#C5BFD0"],
+          "gris": ["#62748C", "#8B9DB3", "#3F4D62"],
+          "marino": ["#39435C", "#56658A", "#252C42"],
+          "marron": ["#8F6240", "#B5855C", "#633F28"],
+          "morado": ["#7D55BE", "#A881E2", "#563790"],
+          "naranja": ["#EC8433", "#FFAE62", "#B55C1F"],
+          "negro": ["#2B2E38", "#4A4F5C", "#191B23"],
+          "rojo": ["#D0413F", "#EF6F61", "#962A35"],
+          "rosa": ["#E57AA8", "#FBA9C9", "#B2507F"],
+          "turquesa": ["#2FA79B", "#6AD3C2", "#1C7479"],
+          "verde": ["#3F9D5B", "#6CC67E", "#286E44"]
+        }
+      },
+      "colorOrder": {
+        "bottom": [
+          "negro",
+          "gris",
+          "blanco",
+          "rojo",
+          "naranja",
+          "amarillo",
+          "verde",
+          "turquesa",
+          "azul",
+          "marino",
+          "morado",
+          "rosa",
+          "marron"
+        ],
+        "extra": [
+          "negro",
+          "gris",
+          "blanco",
+          "rojo",
+          "naranja",
+          "amarillo",
+          "verde",
+          "turquesa",
+          "azul",
+          "marino",
+          "morado",
+          "rosa",
+          "marron"
+        ],
+        "hair": [
+          "negro",
+          "castano",
+          "marron",
+          "rubio",
+          "pelirrojo",
+          "gris",
+          "blanco",
+          "rosa",
+          "azul",
+          "verde",
+          "morado"
+        ],
+        "hat": [
+          "negro",
+          "gris",
+          "blanco",
+          "rojo",
+          "naranja",
+          "amarillo",
+          "verde",
+          "turquesa",
+          "azul",
+          "marino",
+          "morado",
+          "rosa",
+          "marron"
+        ],
+        "skin": [
+          "porcelana",
+          "clara",
+          "melocoton",
+          "dorada",
+          "canela",
+          "cobriza",
+          "castana",
+          "oscura",
+          "verde",
+          "azul"
+        ],
+        "top": [
+          "negro",
+          "gris",
+          "blanco",
+          "rojo",
+          "naranja",
+          "amarillo",
+          "verde",
+          "turquesa",
+          "azul",
+          "marino",
+          "morado",
+          "rosa",
+          "marron"
+        ]
+      },
+      "layers": ["bottom", "top", "extra", "face", "beard", "hair", "hat", "glasses"],
+      "slots": {
+        "beard": {
+          "order": ["ninguna", "dias", "bigote", "perilla", "barba", "larga"],
+          "options": {
+            "barba": {
+              "body": [
+                {
+                  "x": 3,
+                  "y": 7,
+                  "rows": [
+                    "h          k",
+                    "hhhhhhhhhhkk",
+                    "Hhhhhrrhhhhk",
+                    " Hhhhhhhhkk ",
+                    "  kkkkkkkk  "
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 1,
+                    "y": 5,
+                    "rows": [
+                      "h          k",
+                      "hhhhhhhhhhkk",
+                      "Hhhhhrrhhhhk",
+                      " Hhhhhhhhkk "
+                    ]
+                  }
+                ]
+              }
+            },
+            "bigote": {
+              "body": [
+                {
+                  "x": 6,
+                  "y": 8,
+                  "rows": [
+                    " hhhk ",
+                    "hh  hk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 4,
+                    "y": 6,
+                    "rows": [
+                      " hhhk ",
+                      "hh  hk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "dias": {
+              "body": [
+                {
+                  "x": 3,
+                  "y": 7,
+                  "rows": [
+                    "z          z",
+                    "zz        zz",
+                    "zzzzzxxzzzzz",
+                    ".zzzzzzzzzz."
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 1,
+                    "y": 5,
+                    "rows": [
+                      "z          z",
+                      "zz        zz",
+                      "zzzzzxxzzzzz",
+                      ".zzzzzzzzzz."
+                    ]
+                  }
+                ]
+              }
+            },
+            "larga": {
+              "body": [
+                {
+                  "x": 3,
+                  "y": 7,
+                  "rows": [
+                    "h          k",
+                    "hhhhhhhhhhkk",
+                    "Hhhhhrrhhhhk",
+                    "Hhhhhhhhhhkk",
+                    " Hhhhhhhhkk ",
+                    "  Hhhhhhkk  ",
+                    "   hhhhkk   ",
+                    "    hhk     "
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 1,
+                    "y": 5,
+                    "rows": [
+                      "h          k",
+                      "hhhhhhhhhhkk",
+                      "Hhhhhrrhhhhk",
+                      "Hhhhhhhhhhkk",
+                      " Hhhhhhhhkk ",
+                      "  hhhhhhkk  ",
+                      "   hhhkk    "
+                    ]
+                  }
+                ]
+              }
+            },
+            "ninguna": {"mini": {}},
+            "perilla": {
+              "body": [
+                {
+                  "x": 7,
+                  "y": 10,
+                  "rows": [
+                    "hhhk",
+                    " hk "
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 5,
+                    "y": 8,
+                    "rows": [
+                      "hhhk",
+                      " hk "
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "bottom": {
+          "order": ["pantalon", "corto", "falda"],
+          "options": {
+            "corto": {
+              "body": [
+                {
+                  "x": 5,
+                  "y": 17,
+                  "rows": ["Sss  ssz"]
+                }
+              ],
+              "mini": {}
+            },
+            "falda": {
+              "body": [
+                {
+                  "x": 5,
+                  "y": 15,
+                  "rows": ["Bbbbbbbc"]
+                },
+                {
+                  "x": 3,
+                  "y": 16,
+                  "rows": ["Bbbcbbcbbbcc"]
+                },
+                {
+                  "x": 5,
+                  "y": 17,
+                  "rows": ["Sss..ssz"]
+                }
+              ],
+              "mini": {}
+            },
+            "pantalon": {"mini": {}}
+          }
+        },
+        "extra": {
+          "order": ["nada", "mochila", "bufanda", "pajarita", "capa"],
+          "options": {
+            "bufanda": {
+              "body": [
+                {
+                  "x": 4,
+                  "y": 10,
+                  "rows": [
+                    "AAaaaaaaaa",
+                    "aAAaaaaann"
+                  ]
+                },
+                {
+                  "x": 10,
+                  "y": 12,
+                  "rows": [
+                    "Aan",
+                    "Aan",
+                    "n n"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 2,
+                    "y": 8,
+                    "rows": [
+                      "AAaaaaaaaa",
+                      "aAAaaaaann"
+                    ]
+                  },
+                  {
+                    "x": 8,
+                    "y": 10,
+                    "rows": [
+                      "Aan",
+                      "n n"
+                    ]
+                  }
+                ]
+              }
+            },
+            "capa": {
+              "body": [
+                {
+                  "x": 4,
+                  "y": 11,
+                  "rows": ["AAaa  aann"]
+                }
+              ],
+              "behind": [
+                {
+                  "x": 1,
+                  "y": 11,
+                  "rows": [
+                    ".AAaaaaaaaaaann.",
+                    "AAaaaaaaaaaaaann",
+                    "AAaaaaaaaaaaaann",
+                    "Aaaaaaaaaaaaaann",
+                    "Aaaaaaaaaaaaaann",
+                    "aaaaaaaaaaaaannn",
+                    "aannaaannaaannnn"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 2,
+                    "y": 9,
+                    "rows": ["AAaa  aann"]
+                  }
+                ],
+                "behind": [
+                  {
+                    "x": 0,
+                    "y": 9,
+                    "rows": [
+                      ".Aaaaaaaaaaan.",
+                      "Aaaaaaaaaaaann",
+                      "aaaaaaaaaaaann"
+                    ]
+                  }
+                ]
+              }
+            },
+            "mochila": {
+              "body": [
+                {
+                  "x": 5,
+                  "y": 11,
+                  "rows": [
+                    "A      a",
+                    "A      n",
+                    "A      n",
+                    "a      n"
+                  ]
+                }
+              ],
+              "behind": [
+                {
+                  "x": 2,
+                  "y": 10,
+                  "rows": [
+                    "..AAAAaaaaaa..",
+                    "AAaaaaaaaaaann",
+                    "Aaaaaaaaaaaaan",
+                    "Aaaaaaaaaaaann",
+                    "aaaaaaaaaaaann"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 3,
+                    "y": 9,
+                    "rows": [
+                      "A      a",
+                      "A      n",
+                      "a      n"
+                    ]
+                  }
+                ],
+                "behind": [
+                  {
+                    "x": 0,
+                    "y": 9,
+                    "rows": [
+                      "AAaaaaaaaaaann",
+                      "Aaaaaaaaaaaann",
+                      "aaaaaaaaaaaann"
+                    ]
+                  }
+                ]
+              }
+            },
+            "nada": {"mini": {}},
+            "pajarita": {
+              "body": [
+                {
+                  "x": 6,
+                  "y": 11,
+                  "rows": [
+                    "AannAn",
+                    "an  an"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 4,
+                    "y": 9,
+                    "rows": [
+                      "AannAn",
+                      "an  an"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "face": {
+          "order": ["normal", "pestanas", "cejas", "pecas"],
+          "options": {
+            "cejas": {
+              "body": [
+                {
+                  "x": 5,
+                  "y": 4,
+                  "rows": ["kk    kk"]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 3,
+                    "y": 2,
+                    "rows": ["kk    kk"]
+                  }
+                ]
+              }
+            },
+            "normal": {"mini": {}},
+            "pecas": {
+              "body": [
+                {
+                  "x": 4,
+                  "y": 8,
+                  "rows": ["z z"]
+                },
+                {
+                  "x": 11,
+                  "y": 8,
+                  "rows": ["z z"]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 2,
+                    "y": 6,
+                    "rows": ["z z"]
+                  },
+                  {
+                    "x": 9,
+                    "y": 6,
+                    "rows": ["z z"]
+                  }
+                ]
+              }
+            },
+            "pestanas": {
+              "body": [
+                {
+                  "x": 4,
+                  "y": 6,
+                  "rows": ["e"]
+                },
+                {
+                  "x": 13,
+                  "y": 6,
+                  "rows": ["e"]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 2,
+                    "y": 4,
+                    "rows": ["e"]
+                  },
+                  {
+                    "x": 11,
+                    "y": 4,
+                    "rows": ["e"]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "glasses": {
+          "order": ["ninguna", "redondas", "cuadradas", "sol"],
+          "options": {
+            "cuadradas": {
+              "front": [
+                {
+                  "x": 3,
+                  "y": 5,
+                  "rows": [
+                    "lllll  lllll",
+                    "lv  llll  vl",
+                    "lv  l  l  vl",
+                    "lllll  lllll"
+                  ]
+                }
+              ],
+              "mini": {
+                "front": [
+                  {
+                    "x": 1,
+                    "y": 3,
+                    "rows": [
+                      "lllll  lllll",
+                      "lv  llll  vl",
+                      "lv  l  l  vl",
+                      "lllll  lllll"
+                    ]
+                  }
+                ]
+              }
+            },
+            "ninguna": {"mini": {}},
+            "redondas": {
+              "front": [
+                {
+                  "x": 3,
+                  "y": 5,
+                  "rows": [
+                    " yyy    yyy ",
+                    "yv  yyyy  vy",
+                    "yv  y  y  vy",
+                    " yyy    yyy "
+                  ]
+                }
+              ],
+              "mini": {
+                "front": [
+                  {
+                    "x": 1,
+                    "y": 3,
+                    "rows": [
+                      " yyy    yyy ",
+                      "yv  yyyy  vy",
+                      "yv  y  y  vy",
+                      " yyy    yyy "
+                    ]
+                  }
+                ]
+              }
+            },
+            "sol": {
+              "front": [
+                {
+                  "x": 3,
+                  "y": 5,
+                  "rows": [
+                    "llllllllllll",
+                    " iIIi  iIIi ",
+                    " iIii  iIii ",
+                    "  ii    ii  "
+                  ]
+                }
+              ],
+              "mini": {
+                "front": [
+                  {
+                    "x": 1,
+                    "y": 3,
+                    "rows": [
+                      "llllllllllll",
+                      " iIIi  iIIi ",
+                      " iIii  iIii ",
+                      "  ii    ii  "
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "hair": {
+          "order": [
+            "corto",
+            "raya",
+            "despeinado",
+            "flequillo",
+            "melena",
+            "largo",
+            "rizado",
+            "afro",
+            "coleta",
+            "mono",
+            "trenzas",
+            "cresta",
+            "rapado",
+            "calvo"
+          ],
+          "options": {
+            "afro": {
+              "body": [
+                {
+                  "x": 0,
+                  "y": 4,
+                  "rows": ["hhhk           hkk"]
+                },
+                {
+                  "x": 0,
+                  "y": 5,
+                  "rows": [
+                    "hhhk          hhkk",
+                    "hhk            hkk",
+                    ".hk            kk."
+                  ]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 0,
+                  "y": -5,
+                  "rows": [
+                    ".....HHHHhhhh.....",
+                    "...HHHHhhhhhhhk...",
+                    "..HHHhhhhhhhhhhk..",
+                    ".HHHhhhhhhhhhhhhk.",
+                    ".HHhhhhhhhhhhhhhk.",
+                    "HHhhhhhhhhhhhhhhkk",
+                    "HHhhhhhhhhhhhhhhkk",
+                    "Hhhhhhhhhhhhhhhhkk",
+                    "Hhhhkkhhhhhkkhhhkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["hhk        khk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": [
+                      "hk          hk",
+                      "h            k"
+                    ]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      ".HHHHHhhhhhhk.",
+                      "HHHhhhhhhhhhhk",
+                      "HHhhhhhhhhhhkk",
+                      "Hhhhhhhhhhhhkk",
+                      "Hhhkkhhhhkkhkk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "calvo": {"mini": {}},
+            "coleta": {
+              "body": [
+                {
+                  "x": 2,
+                  "y": 4,
+                  "rows": ["hhkk       khk"]
+                },
+                {
+                  "x": 2,
+                  "y": 5,
+                  "rows": ["hk          hk"]
+                },
+                {
+                  "x": 3,
+                  "y": 6,
+                  "rows": ["h          k"]
+                }
+              ],
+              "behind": [
+                {
+                  "x": 16,
+                  "y": -1,
+                  "rows": [
+                    ".Hh.",
+                    "Hhhk",
+                    "khhk",
+                    "khhk",
+                    ".hhk",
+                    ".hhk",
+                    ".hhk",
+                    ".hk.",
+                    ".k.."
+                  ]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -1,
+                  "rows": [
+                    "...HHHHhhhh...",
+                    ".HHHhhhhhhhhk.",
+                    "HHhhhhhhhhhhkk",
+                    "HHhhhhhhhkhhhk",
+                    "Hhhhhhkkk  hkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["hhkk       khk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": ["hk          hk"]
+                  },
+                  {
+                    "x": 1,
+                    "y": 4,
+                    "rows": ["h          k"]
+                  }
+                ],
+                "behind": [
+                  {
+                    "x": 13,
+                    "y": -1,
+                    "rows": [
+                      ".Hh",
+                      "Hhk",
+                      "khk",
+                      "khk",
+                      ".hk",
+                      ".hk",
+                      ".k."
+                    ]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -2,
+                    "rows": [
+                      "...HHHHhhhh...",
+                      ".HHHhhhhhhhhk.",
+                      "HHhhhhhhhhhhkk",
+                      "Hhhhhhhkkkhhkk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "corto": {
+              "body": [
+                {
+                  "x": 2,
+                  "y": 4,
+                  "rows": ["hhk  kk    khk"]
+                },
+                {
+                  "x": 2,
+                  "y": 5,
+                  "rows": ["hk          hk"]
+                },
+                {
+                  "x": 3,
+                  "y": 6,
+                  "rows": ["h          k"]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -1,
+                  "rows": [
+                    "...HHHhhhhh...",
+                    ".HHHhhhhhhhhk.",
+                    "HHhhhhhhhhhhkk",
+                    "Hhhhhhhhhhhhhk",
+                    "Hhhkhhhhhkhhkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["hhk  kk    khk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": ["hk          hk"]
+                  },
+                  {
+                    "x": 1,
+                    "y": 4,
+                    "rows": ["h          k"]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -2,
+                    "rows": [
+                      "...HHHhhhhh...",
+                      ".HHHhhhhhhhhk.",
+                      "HHhhhhhhhhhhkk",
+                      "Hhhkhhhhhkhhkk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "cresta": {
+              "body": [
+                {
+                  "x": 3,
+                  "y": 4,
+                  "rows": [
+                    "k          k",
+                    "k          k"
+                  ]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -5,
+                  "rows": [
+                    "......HH......",
+                    ".....HHhh.....",
+                    ".....HHhhk....",
+                    "....HHhhhk....",
+                    "....HHhhhk....",
+                    "....HHhhhk....",
+                    "    HHhhhk    ",
+                    "     Hhhk     ",
+                    "      kk      "
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 1,
+                    "y": 2,
+                    "rows": [
+                      "k          k",
+                      "k          k"
+                    ]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      ".....HHh......",
+                      "....HHhhk.....",
+                      "....HHhhhk....",
+                      "    HHhhhk    ",
+                      "     Hhhk     ",
+                      "      kk      "
+                    ]
+                  }
+                ]
+              }
+            },
+            "despeinado": {
+              "body": [
+                {
+                  "x": 1,
+                  "y": 4,
+                  "rows": [" hk kk   k   khk"]
+                },
+                {
+                  "x": 2,
+                  "y": 5,
+                  "rows": [
+                    "hk          hk",
+                    "h            k"
+                  ]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 1,
+                  "y": -3,
+                  "rows": [
+                    "....H...h..h....",
+                    "..H.HH.Hhh.hh...",
+                    "..HHHhHhhhhhhkk.",
+                    ".HHHhhhhhhhhhhk.",
+                    "HHHhhhhhhhhhhhkk",
+                    ".Hhhhhhkhhhkhhk.",
+                    ".hhkhhk hhk khkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["hhk k   k  khk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": ["hk          hk"]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      "..H..H..hh.h..",
+                      "..HHHhHhhhhhk.",
+                      ".HHhhhhhhhhhkk",
+                      "HHhhhhkhhhhhhk",
+                      ".hhkhk hhkhkk."
+                    ]
+                  }
+                ]
+              }
+            },
+            "flequillo": {
+              "body": [
+                {
+                  "x": 2,
+                  "y": 5,
+                  "rows": ["hhkhhkhhkhhkkk"]
+                },
+                {
+                  "x": 2,
+                  "y": 6,
+                  "rows": [
+                    "hk          kk",
+                    "hk          kk"
+                  ]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -1,
+                  "rows": [
+                    "...HHHHhhhh...",
+                    ".HHHhhhhhhhhk.",
+                    "HHhhhhhhhhhhkk",
+                    "Hhhhhhhhhhhhhk",
+                    "Hhhhhhhhhhhhkk",
+                    "hhhhhhhhhhhhkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": ["hhkhhkhhkhhkkk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 4,
+                    "rows": ["hk          kk"]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -2,
+                    "rows": [
+                      "...HHHHhhhh...",
+                      ".HHHhhhhhhhhk.",
+                      "HHhhhhhhhhhhkk",
+                      "Hhhhhhhhhhhhkk",
+                      "hhhhhhhhhhhhkk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "largo": {
+              "body": [
+                {
+                  "x": 2,
+                  "y": 4,
+                  "rows": ["Hhhk     khhkk"]
+                },
+                {
+                  "x": 1,
+                  "y": 5,
+                  "rows": [
+                    ".hhk        khk.",
+                    "Hhk          khk",
+                    "Hhk          hhk",
+                    "Hhhk        khhk",
+                    "Hhhk        khkk",
+                    "Hhhk        khkk",
+                    "hhk          khk",
+                    "hhk          khk",
+                    "hk            kk"
+                  ]
+                }
+              ],
+              "behind": [
+                {
+                  "x": 1,
+                  "y": 11,
+                  "rows": [
+                    "hhhhhhhhhhhhhhhk",
+                    "hhhhhhhhhhhhhhhk",
+                    "hhhhhhhhhhhhhhkk",
+                    ".hhkhhhhhhhkhhk."
+                  ]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -1,
+                  "rows": [
+                    "...HHHHhhhh...",
+                    ".HHHhhhkhhhhk.",
+                    "HHhhhhkhhhhhkk",
+                    "HHhhhkkhhhhhkk",
+                    "Hhhhk   khhhkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["Hhhk     khhkk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": [
+                      "hhk        khk",
+                      "hk          kk",
+                      "hk          kk",
+                      "hhk        khk",
+                      "hhk        khk",
+                      "hhk        khk",
+                      "hhk        khk",
+                      "hk          kk"
+                    ]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -2,
+                    "rows": [
+                      "...HHHHhhhh...",
+                      ".HHHhhkhhhhhk.",
+                      "HHhhhhkhhhhhkk",
+                      "Hhhhkk khhhhkk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "melena": {
+              "body": [
+                {
+                  "x": 2,
+                  "y": 4,
+                  "rows": ["Hhhk     khhkk"]
+                },
+                {
+                  "x": 1,
+                  "y": 5,
+                  "rows": [
+                    ".hhk        khk.",
+                    "Hhk          khk",
+                    "Hhk          hhk",
+                    "Hhhk        khhk",
+                    "hhhk        khkk",
+                    ".hkk        khk."
+                  ]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -1,
+                  "rows": [
+                    "...HHHHhhhh...",
+                    ".HHHhhhkhhhhk.",
+                    "HHhhhhkhhhhhkk",
+                    "HHhhhkkhhhhhkk",
+                    "Hhhhk   khhhkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["Hhhk     khhkk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": [
+                      "hhk        khk",
+                      "hk          kk",
+                      "hk          kk",
+                      "hhk        khk",
+                      "hhk        khk",
+                      ".kk        kk."
+                    ]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -2,
+                    "rows": [
+                      "...HHHHhhhh...",
+                      ".HHHhhkhhhhhk.",
+                      "HHhhhhkhhhhhkk",
+                      "Hhhhkk khhhhkk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "mono": {
+              "body": [
+                {
+                  "x": 2,
+                  "y": 4,
+                  "rows": ["hhk        khk"]
+                },
+                {
+                  "x": 2,
+                  "y": 5,
+                  "rows": ["hk          hk"]
+                },
+                {
+                  "x": 3,
+                  "y": 6,
+                  "rows": ["h          k"]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -5,
+                  "rows": [
+                    ".....Hhhh.....",
+                    "....HHhhhk....",
+                    "....Hhhhhk....",
+                    ".....khhk.....",
+                    "...HHHhhhhh...",
+                    ".HHHhhhhhhhhk.",
+                    "HHhhhhhhhhhhkk",
+                    "Hhhhhhkkhhhhhk",
+                    "Hhhhkk  kkhhkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["hhk        khk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": ["hk          hk"]
+                  },
+                  {
+                    "x": 1,
+                    "y": 4,
+                    "rows": ["h          k"]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      ".....HHhk.....",
+                      "....HHhhhk....",
+                      "..HHHkhhkhhh..",
+                      ".HHhhhhhhhhhk.",
+                      "Hhhhkkkkkhhhkk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "rapado": {
+              "body": [
+                {
+                  "x": 3,
+                  "y": 4,
+                  "rows": [
+                    "hk        kk",
+                    "h          k"
+                  ]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 3,
+                  "y": 1,
+                  "rows": [
+                    "..HHhhhhhh..",
+                    ".Hhhhhhhhhk.",
+                    "Hhhhhhhhhhhk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 1,
+                    "y": 2,
+                    "rows": [
+                      "hhk      khk",
+                      "h          k"
+                    ]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 1,
+                    "y": 0,
+                    "rows": [
+                      "...HHhhhh...",
+                      ".Hhhhhhhhhk."
+                    ]
+                  }
+                ]
+              }
+            },
+            "raya": {
+              "body": [
+                {
+                  "x": 2,
+                  "y": 4,
+                  "rows": ["hhk    khhhhkk"]
+                },
+                {
+                  "x": 2,
+                  "y": 5,
+                  "rows": ["hk          kk"]
+                },
+                {
+                  "x": 3,
+                  "y": 6,
+                  "rows": ["h          k"]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -1,
+                  "rows": [
+                    "...HHHHhhhh...",
+                    ".HHHHhhhhhhhk.",
+                    "HHHhhhkhhhhhkk",
+                    "HHhhhkhhhhhhhk",
+                    "Hhhkk hhhhhhkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["hk     khhhhkk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": ["hk          kk"]
+                  },
+                  {
+                    "x": 1,
+                    "y": 4,
+                    "rows": ["h          k"]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -2,
+                    "rows": [
+                      "...HHHHhhhh...",
+                      ".HHHhkhhhhhhk.",
+                      "HHhhkhhhhhhhkk",
+                      "Hhkk khhhhhhkk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "rizado": {
+              "body": [
+                {
+                  "x": 1,
+                  "y": 4,
+                  "rows": [" hhk  k   k khk "]
+                },
+                {
+                  "x": 1,
+                  "y": 5,
+                  "rows": [
+                    "hhk          hhk",
+                    "hhk          khk",
+                    ".hk          kk."
+                  ]
+                },
+                {
+                  "x": 3,
+                  "y": 6,
+                  "rows": ["h          k"]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 1,
+                  "y": -3,
+                  "rows": [
+                    "....HH.Hhh.hh...",
+                    "..HHHhHhhhhhhhk.",
+                    ".HHhkhhhkhhhkhk.",
+                    "HHhhhhkhhhkhhhhk",
+                    "Hhkhhhhhhhhhkhhk",
+                    "Hhhhkhhhkhhhhhkk",
+                    "hhkhhkk khhkhhhk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["hhk  k  k  khk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": [
+                      "hk          hk",
+                      "h            k"
+                    ]
+                  },
+                  {
+                    "x": 1,
+                    "y": 4,
+                    "rows": ["h          k"]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      "...HH.Hhh.hh..",
+                      ".HHHhHhhhhhhk.",
+                      "HHhkhhhkhhkhhk",
+                      "Hhhhhkhhhhhhkk",
+                      "hhkhkk khhkhhk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "trenzas": {
+              "body": [
+                {
+                  "x": 2,
+                  "y": 4,
+                  "rows": ["hhk        khk"]
+                },
+                {
+                  "x": 1,
+                  "y": 5,
+                  "rows": [
+                    ".hk          hk.",
+                    "hhk          hhk",
+                    "Hhk          hkk",
+                    "khk          khk",
+                    "Hhk          hhk",
+                    "khk          kkk",
+                    "aaa          aan"
+                  ]
+                },
+                {
+                  "x": 1,
+                  "y": 12,
+                  "rows": ["hk            kk"]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -1,
+                  "rows": [
+                    "...HHHkhhhh...",
+                    ".HHHhhkhhhhhk.",
+                    "HHhhhhkhhhhhkk",
+                    "Hhhhhkkkhhhhhk",
+                    "Hhhkk   kkhhkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["hhk        khk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": [
+                      "hk          hk",
+                      "hk          hk",
+                      "hk          kk",
+                      "hk          hk",
+                      "kh          kk",
+                      "aa          an",
+                      "hk          kk"
+                    ]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -2,
+                    "rows": [
+                      "...HHHkhhhh...",
+                      ".HHHhhkhhhhhk.",
+                      "HHhhhkkkhhhhkk",
+                      "Hhhkk   kkhhkk"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "hat": {
+          "order": [
+            "nada",
+            "gorra",
+            "lana",
+            "sombrero",
+            "boina",
+            "panuelo",
+            "cascos",
+            "corona",
+            "lazo"
+          ],
+          "options": {
+            "boina": {
+              "crown": [
+                {
+                  "x": 0,
+                  "y": -3,
+                  "rows": [
+                    "........gq........",
+                    "....GGGGggggg.....",
+                    "..GGGggggggggggq..",
+                    ".GGgggggggggggggq.",
+                    ".Ggggggggggggggqq.",
+                    "..qgggggggggggqq..",
+                    "   qqqqqqqqqqqq   "
+                  ]
+                }
+              ],
+              "shows": "sides",
+              "mini": {
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      "......gq......",
+                      "..GGGgggggg...",
+                      "GGGggggggggggq",
+                      "Ggggggggggggqq",
+                      ".qqqqqqqqqqqq."
+                    ]
+                  }
+                ]
+              }
+            },
+            "cascos": {
+              "crown": [
+                {
+                  "x": 1,
+                  "y": -2,
+                  "rows": [
+                    "    GGGgggggq   ",
+                    "  GGg      gqq  ",
+                    " GG          qq ",
+                    " G            q ",
+                    " G            q ",
+                    " G            q "
+                  ]
+                }
+              ],
+              "front": [
+                {
+                  "x": 0,
+                  "y": 5,
+                  "rows": [
+                    " GG            gq ",
+                    "GGg            ggq",
+                    "GGg            ggq",
+                    " gq            qq "
+                  ]
+                }
+              ],
+              "shows": "all",
+              "mini": {
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      "   GGGggggq   ",
+                      "  G        q  ",
+                      " G          q ",
+                      "G            q"
+                    ]
+                  }
+                ],
+                "front": [
+                  {
+                    "x": -1,
+                    "y": 3,
+                    "rows": [
+                      " G            q ",
+                      "GG            gq",
+                      "GG            gq",
+                      " g            q "
+                    ]
+                  }
+                ]
+              }
+            },
+            "corona": {
+              "crown": [
+                {
+                  "x": 4,
+                  "y": -4,
+                  "rows": [
+                    "G...Gg...g",
+                    "GG.GGgg.gq",
+                    "GgGggggggq",
+                    "GggwggWggq",
+                    "qqqqqqqqqq"
+                  ]
+                }
+              ],
+              "shows": "all",
+              "mini": {
+                "crown": [
+                  {
+                    "x": 2,
+                    "y": -3,
+                    "rows": [
+                      "G...Gg...g",
+                      "GG.GGgg.gq",
+                      "GggwggWggq",
+                      "qqqqqqqqqq"
+                    ]
+                  }
+                ]
+              }
+            },
+            "gorra": {
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -2,
+                  "rows": [
+                    "....GGqGgg....",
+                    "..GGGgqGgggq..",
+                    ".GGgggqGggggq.",
+                    ".GGgggqGggggq.",
+                    ".Gggggggggggq.",
+                    "GGGGGGGggggggq",
+                    "gggggggggggqqq",
+                    " qqqqqqqqqqqq "
+                  ]
+                }
+              ],
+              "shows": "sides",
+              "mini": {
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      "....GGqGgg....",
+                      "..GGGgqGgggq..",
+                      ".GGgggqGggggq.",
+                      "GGGGGGGggggggq",
+                      "gggggggggggqqq",
+                      " qqqqqqqqqqqq "
+                    ]
+                  }
+                ]
+              }
+            },
+            "lana": {
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -4,
+                  "rows": [
+                    ".....wwwW.....",
+                    ".....wwWW.....",
+                    "....GGgggg....",
+                    "..GGGgggggqq..",
+                    ".GGgggggggggq.",
+                    ".Gggggggggggq.",
+                    "GGqGgqggqgqgqq",
+                    "Ggqggqggqgqgqq",
+                    "ggqggqggqgqgqq"
+                  ]
+                }
+              ],
+              "shows": "sides",
+              "mini": {
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      "....GwwWgg....",
+                      "..GGgwWgggqq..",
+                      ".GGgggggggggq.",
+                      "GGqGgqggqgqgqq",
+                      "ggqggqggqgqgqq"
+                    ]
+                  }
+                ]
+              }
+            },
+            "lazo": {
+              "crown": [
+                {
+                  "x": 9,
+                  "y": -3,
+                  "rows": [
+                    "Gg     gq",
+                    "GggG Gggq",
+                    "GgggqGggq",
+                    "GggqqqGgq",
+                    "gq     qq"
+                  ]
+                }
+              ],
+              "shows": "all",
+              "mini": {
+                "crown": [
+                  {
+                    "x": 6,
+                    "y": -3,
+                    "rows": [
+                      "Gg    gq",
+                      "GggGGggq",
+                      "GggqqGgq",
+                      "gq    qq"
+                    ]
+                  }
+                ]
+              }
+            },
+            "nada": {"shows": "all", "mini": {}},
+            "panuelo": {
+              "body": [
+                {
+                  "x": 2,
+                  "y": 5,
+                  "rows": [
+                    "Gg          gq",
+                    "Gg          gq",
+                    "Gg          gq",
+                    "Ggg        ggq",
+                    "gggq      qggq",
+                    ".ggggqqqqgggq.",
+                    ".GGggggggggqq.",
+                    "  ggggggggqq  ",
+                    "   qqqqqqq    "
+                  ]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -1,
+                  "rows": [
+                    "...GGGggggg...",
+                    ".GGGggggggggq.",
+                    "GGggggggggggqq",
+                    "Gggggggggggggq",
+                    "Gggqqqqqqqqggq",
+                    "Ggq        qgq"
+                  ]
+                }
+              ],
+              "shows": "none",
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": [
+                      "Gg          gq",
+                      "Gg          gq",
+                      "Gg          gq",
+                      "Ggg        ggq",
+                      "gggq      qggq",
+                      ".ggggqqqqgggq.",
+                      ".GGggggggggqq.",
+                      "  ggggggggqq  "
+                    ]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -2,
+                    "rows": [
+                      "...GGGggggg...",
+                      ".GGGggggggggq.",
+                      "GGggggggggggqq",
+                      "Gggqqqqqqqqggq",
+                      "Ggq        qgq"
+                    ]
+                  }
+                ]
+              }
+            },
+            "sombrero": {
+              "crown": [
+                {
+                  "x": 0,
+                  "y": -3,
+                  "rows": [
+                    ".....GGg.gggq.....",
+                    "....GGggqgggqq....",
+                    "....GGgggggggq....",
+                    "....Gggggggggq....",
+                    "....llllllllll....",
+                    ".GGGGggggggggggqq.",
+                    "GGgggggggggggggqqq",
+                    ".qqqqqqqqqqqqqqqq."
+                  ]
+                }
+              ],
+              "shows": "sides",
+              "mini": {
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      "...GGgqgggq...",
+                      "...Gggggggq...",
+                      "...llllllll...",
+                      "GGGggggggggqqq",
+                      "qqqqqqqqqqqqqq"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "top": {
+          "order": [
+            "camiseta",
+            "rayas",
+            "sudadera",
+            "camisa",
+            "chaqueta",
+            "bata",
+            "peto",
+            "tirantes"
+          ],
+          "options": {
+            "bata": {
+              "body": [
+                {
+                  "x": 5,
+                  "y": 11,
+                  "rows": [
+                    "wwt  tww",
+                    "wwWttWww",
+                    "wwWttWwW",
+                    "wwwWWwwW",
+                    "wwwWWwwW",
+                    "ww    wW"
+                  ]
+                }
+              ],
+              "sleeves": {"F": "W", "M": "W", "f": "w", "m": "w"},
+              "mini": {
+                "body": [
+                  {
+                    "x": 3,
+                    "y": 9,
+                    "rows": [
+                      "wwt  tww",
+                      "wwWttWwW",
+                      "wwWttWwW"
+                    ]
+                  }
+                ]
+              }
+            },
+            "camisa": {
+              "body": [
+                {
+                  "x": 6,
+                  "y": 11,
+                  "rows": ["ww  wW"]
+                },
+                {
+                  "x": 7,
+                  "y": 12,
+                  "rows": ["wddW"]
+                },
+                {
+                  "x": 8,
+                  "y": 13,
+                  "rows": [
+                    "d",
+                    "d"
+                  ]
+                }
+              ],
+              "sleeves": {"F": "d", "M": "d", "f": "t", "m": "t"},
+              "mini": {
+                "body": [
+                  {
+                    "x": 4,
+                    "y": 9,
+                    "rows": ["ww  wW"]
+                  },
+                  {
+                    "x": 5,
+                    "y": 10,
+                    "rows": ["wddW"]
+                  },
+                  {
+                    "x": 6,
+                    "y": 11,
+                    "rows": ["d"]
+                  }
+                ]
+              }
+            },
+            "camiseta": {"sleeves": {"F": "z", "M": "d", "f": "s", "m": "t"}, "mini": {}},
+            "chaqueta": {
+              "body": [
+                {
+                  "x": 6,
+                  "y": 11,
+                  "rows": ["Tw  wT"]
+                },
+                {
+                  "x": 6,
+                  "y": 12,
+                  "rows": [
+                    "TwwwWd",
+                    "dwwwWd",
+                    "dwwwWd"
+                  ]
+                }
+              ],
+              "sleeves": {"F": "d", "M": "d", "f": "t", "m": "t"},
+              "mini": {
+                "body": [
+                  {
+                    "x": 4,
+                    "y": 9,
+                    "rows": ["Tw  wT"]
+                  },
+                  {
+                    "x": 4,
+                    "y": 10,
+                    "rows": [
+                      "TwwwWd",
+                      "dwwwWd"
+                    ]
+                  }
+                ]
+              }
+            },
+            "peto": {
+              "body": [
+                {
+                  "x": 5,
+                  "y": 11,
+                  "rows": [
+                    " b    b ",
+                    " b    c ",
+                    " bbbbbc ",
+                    "BbbBbbbc"
+                  ]
+                }
+              ],
+              "sleeves": {"F": "z", "M": "d", "f": "s", "m": "t"},
+              "mini": {
+                "body": [
+                  {
+                    "x": 3,
+                    "y": 9,
+                    "rows": [
+                      " b    b ",
+                      " b    c ",
+                      " bbbbbc "
+                    ]
+                  }
+                ]
+              }
+            },
+            "rayas": {
+              "body": [
+                {
+                  "x": 5,
+                  "y": 12,
+                  "rows": ["wwwwwwwW"]
+                },
+                {
+                  "x": 5,
+                  "y": 14,
+                  "rows": ["wwwwwwWW"]
+                }
+              ],
+              "sleeves": {"F": "z", "M": "d", "f": "s", "m": "t"},
+              "mini": {
+                "body": [
+                  {
+                    "x": 3,
+                    "y": 10,
+                    "rows": ["wwwwwwWW"]
+                  }
+                ]
+              }
+            },
+            "sudadera": {
+              "body": [
+                {
+                  "x": 5,
+                  "y": 11,
+                  "rows": ["TTd  dTd"]
+                },
+                {
+                  "x": 7,
+                  "y": 12,
+                  "rows": ["w  w"]
+                },
+                {
+                  "x": 6,
+                  "y": 14,
+                  "rows": ["dttttd"]
+                }
+              ],
+              "sleeves": {"F": "d", "M": "d", "f": "t", "m": "t"},
+              "mini": {
+                "body": [
+                  {
+                    "x": 3,
+                    "y": 9,
+                    "rows": ["TTd  dTd"]
+                  },
+                  {
+                    "x": 5,
+                    "y": 10,
+                    "rows": ["w  w"]
+                  }
+                ]
+              }
+            },
+            "tirantes": {
+              "body": [
+                {
+                  "x": 5,
+                  "y": 11,
+                  "rows": ["stssssds"]
+                }
+              ],
+              "sleeves": {"F": "z", "M": "z", "f": "s", "m": "s"},
+              "mini": {
+                "body": [
+                  {
+                    "x": 3,
+                    "y": 9,
+                    "rows": ["stssssds"]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "body": {
+        "rows": [
+          "..................",
+          ".....SSssssss.....",
+          "....Ssssssssss....",
+          "...Sssssssssssz...",
+          "...Sssssssssssz...",
+          "...Sssssssssssz...",
+          "..ssswesssswessz..",
+          "..zsseesssseeszz..",
+          "...srssssssssrz...",
+          "...zssssxxssszz...",
+          "....zzssssszzz....",
+          "....mtttxxtttM....",
+          "...mmttttttttMM...",
+          "...mmTtttttddMM...",
+          "...ffTtttttddFF...",
+          "...ssBbbbbbbczz...",
+          ".....Bbb..bbc.....",
+          ".....Bbb..bbc.....",
+          ".....uuU..uuU....."
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 5,
+              "y": 6,
+              "rows": [
+                "ss",
+                "ee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "ss",
+                "ee"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 5,
+              "y": 6,
+              "rows": [
+                "zz",
+                "ee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "zz",
+                "ee"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 4,
+              "y": 6,
+              "rows": [
+                "sees",
+                "esse"
+              ]
+            },
+            {
+              "x": 10,
+              "y": 6,
+              "rows": [
+                "sees",
+                "esse"
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 2,
+              "y": -4,
+              "rows": [
+                "....33111.....",
+                "...3111111....",
+                "..311111112.44",
+                "..311111122444",
+                ".3111111122445",
+                ".311111111122.",
+                "44444444444444",
+                "44444444444455"
+              ]
+            }
+          ]
+        },
+        "waist": 13,
+        "spyglass": [4, -13],
+        "arms": {
+          "half": [
+            {
+              "x": 13,
+              "y": 9,
+              "rows": [
+                "    ss",
+                "   fsz",
+                "M mfF ",
+                "mmMF  ",
+                "..    ",
+                "..    ",
+                "..    "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 13,
+              "y": 3,
+              "rows": [
+                "   ss ",
+                "   ssz",
+                "   sz ",
+                "   fF ",
+                "   fF ",
+                "   fF ",
+                "   mM ",
+                "  mmM ",
+                "MmmM  ",
+                "mMM   ",
+                "..    ",
+                "..    ",
+                "..    "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            "....SSssss....",
+            "..Ssssssssss..",
+            ".Sssssssssssz.",
+            ".Sssssssssssz.",
+            "ssswesssswessz",
+            "zsseesssseeszz",
+            ".srssssssssrz.",
+            ".zssssxxssszz.",
+            "..zzssssszzz..",
+            "..mtttxxtttM..",
+            ".mmTtttttddMM.",
+            ".ffTtttttddFF."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 3,
+                "y": 4,
+                "rows": [
+                  "ss",
+                  "ee"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 4,
+                "rows": [
+                  "ss",
+                  "ee"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 3,
+                "y": 4,
+                "rows": [
+                  "zz",
+                  "ee"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 4,
+                "rows": [
+                  "zz",
+                  "ee"
+                ]
+              }
+            ],
+            "happy": [
+              {
+                "x": 2,
+                "y": 4,
+                "rows": [
+                  "sees",
+                  "esse"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 4,
+                "rows": [
+                  "sees",
+                  "esse"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 1,
+                "y": -3,
+                "rows": [
+                  "...33111....",
+                  "..31111124..",
+                  ".31111112244",
+                  "444444444444",
+                  "544444444445"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "presets": {
+        "adrian": {
+          "skin": "melocoton",
+          "hair": "corto",
+          "hairColor": "castano",
+          "face": "normal",
+          "beard": "ninguna",
+          "glasses": "ninguna",
+          "hat": "gorra",
+          "hatColor": "gris",
+          "top": "camiseta",
+          "topColor": "negro",
+          "bottom": "pantalon",
+          "bottomColor": "marino",
+          "extra": "mochila",
+          "extraColor": "gris"
+        },
+        "inicio": {
+          "skin": "dorada",
+          "hair": "despeinado",
+          "hairColor": "castano",
+          "face": "normal",
+          "beard": "ninguna",
+          "glasses": "ninguna",
+          "hat": "nada",
+          "hatColor": "rojo",
+          "top": "sudadera",
+          "topColor": "turquesa",
+          "bottom": "pantalon",
+          "bottomColor": "marino",
+          "extra": "nada",
+          "extraColor": "rojo"
+        }
+      }
+    }
+  },
   "glyphs": {
     "antigravity": {
       "mono": false,
@@ -8177,6 +14234,162 @@ button{font:inherit;color:inherit}
   }
 }
 </script>
+<script data-origen="taller.js">
+'use strict';
+/* Dueño: mascotas.
+ *
+ * El taller de las mascotas: de un dibujo base y unos parches (src/mascotas.js) salen todas las poses del vigía, la
+ * miniatura de la cabecera y los iconos de la bandeja, con o sin el gorro de la época. Sin dependencias y sin estado:
+ * lo usan gen.js (que comprueba todas las mascotas), la aldea del boceto (design/ventana, a través de base/armar.js) y
+ * el muestrario (design/mascotas). La app hace lo mismo en src/Atalaia/Mascotas/Taller.cs, y las pruebas comparan los
+ * dos píxel a píxel: un cambio aquí se hace también allí.
+ *
+ * Una figura (ESQUEMA §17) lleva filas de caracteres sin contorno. Un parche es {x, y, rows} en coordenadas del dibujo
+ * base (puede salirse de él, hasta MARGEN píxeles): un carácter pinta, «.» borra y el espacio deja lo que había.
+ */
+const Taller = (() => {
+  const MARGEN = 10;
+  const POSES = ['base', 'parpadeo', 'respira', 'brazoMedio', 'brazoArriba', 'feliz', 'mesa0', 'mesa1', 'cansado0', 'cansado1'];
+  // Cada pose: los ojos, el brazo, cuántas filas encoge y si se le apaga la luz (la del faro y la de la luciérnaga, al dormir).
+  const RECETA = {
+    base: {}, parpadeo: { ojos: 'closed' }, respira: { encoge: 1 }, brazoMedio: { brazo: 'half' }, brazoArriba: { brazo: 'up' }, feliz: { ojos: 'happy' },
+    mesa0: { ojos: 'closed', encoge: 2, apaga: true }, mesa1: { ojos: 'closed', encoge: 1, apaga: true }, cansado0: { ojos: 'tired', encoge: 1 }, cansado1: { ojos: 'tired', encoge: 2 }
+  };
+  // Las variantes del icono (las de src/bandeja.js): los ojos y lo que sube o baja al moverse.
+  const CARAS = { base: null, cerrados: 'closed', cansados: 'tired', felices: 'happy', tecleoI: null, tecleoD: null, saludo: null };
+
+  const VECINOS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  const vacia = (w, h) => Array.from({ length: h }, () => Array(w).fill('.'));
+  const lleno = (g, x, y) => y >= 0 && y < g.length && x >= 0 && x < g[0].length && g[y][x] !== '.';
+  // Pone unos parches; con «debajo», solo donde no hay nada.
+  function parchear(g, lista, debajo) {
+    for (const p of lista || []) p.rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) {
+      const c = r[i], X = p.x + i + MARGEN, Y = p.y + j + MARGEN; if (c === ' ' || (debajo && g[Y][X] !== '.')) continue; g[Y][X] = c;
+    } });
+  }
+  function contorno(g, c) { const s = g.map(r => r.slice()); g.forEach((r, y) => r.forEach((k, x) => { if (k === '.' && VECINOS.some(([a, b]) => lleno(g, x + a, y + b))) s[y][x] = c; })); return s; }
+  // La caja de lo pintado: [x0, y0, x1, y1], inclusiva.
+  function caja(g) { let a = [Infinity, Infinity, -1, -1]; g.forEach((r, y) => r.forEach((c, x) => { if (c !== '.') a = [Math.min(a[0], x), Math.min(a[1], y), Math.max(a[2], x), Math.max(a[3], y)]; })); return a; }
+  const recorte = (g, [x0, y0, x1, y1]) => g.slice(y0, y1 + 1).map(r => r.slice(x0, x1 + 1).join(''));
+
+  /* El dibujo con sus parches, sin contorno, en una rejilla con MARGEN por cada lado. D es la figura o su «mini».
+   * Orden: el brazo, lo de detrás, lo de encima (el sombrero propio, que cede el sitio al gorro), la cara, lo de delante
+   * (gafas) y el gorro. Al encoger se quitan filas por el talle y el cuerpo baja. */
+  function montar(D, receta, epoca) {
+    const gorro = epoca && D.hats[epoca], g = vacia(D.rows[0].length + 2 * MARGEN, D.rows.length + 2 * MARGEN);
+    // Una pose con su propio dibujo (las de Clawd): ya trae la cara y el cuerpo; el gorro baja lo que baja la cabeza
+    if (receta.propia) { parchear(g, [{ x: 0, y: 0, rows: receta.propia.rows }]); if (gorro) parchear(g, gorro.map(p => ({ x: p.x, y: p.y + receta.propia.drop, rows: p.rows }))); return g; }
+    parchear(g, [{ x: 0, y: 0, rows: D.rows }]); if (receta.brazo) parchear(g, D.arms[receta.brazo]); parchear(g, D.behind, true); if (!gorro) parchear(g, D.over);
+    if (receta.ojos) parchear(g, D.eyes[receta.ojos]); if (receta.gesto) parchear(g, D.moves[receta.gesto]);
+    parchear(g, D.front); if (gorro) parchear(g, gorro);
+    if (receta.recorta) parchear(g, D.icon);
+    for (let i = 0; i < (receta.encoge || 0); i++) { g.splice(D.waist + MARGEN, 1); g.unshift(Array(g[0].length).fill('.')); }
+    if (receta.apaga && D.off) g.forEach(r => r.forEach((c, x) => { if (D.off[c]) r[x] = D.off[c]; }));
+    return g;
+  }
+
+  /* Una pose del vigía con su contorno: {rows, anchor}; el ancla, en los pies y en el centro del dibujo base. */
+  function pose(F, nombre, epoca) {
+    const receta = F.drawn && F.drawn[nombre] ? { propia: F.drawn[nombre] } : RECETA[nombre], g = contorno(montar(F, receta, epoca), 'o'), c = caja(g), pies = F.rows.length + MARGEN + 1;
+    return { rows: recorte(g, [c[0], c[1], c[2], Math.min(c[3], pies - 1)]), anchor: [(F.rows[0].length >> 1) + MARGEN - c[0], pies - c[1]] };
+  }
+  /* La miniatura de la cabecera, con contorno: {rows, anchor}; «cierra», parpadeando. El ancla, abajo a la izquierda. */
+  function mini(F, cierra, epoca) {
+    const M = F.mini, g = contorno(montar(M, { ojos: cierra ? 'closed' : null }, epoca), 'o'), c = caja(g);
+    return { rows: recorte(g, c), anchor: [c[0] - MARGEN + 1, M.rows.length + MARGEN + 1 - c[1]] };
+  }
+
+  /* ── el personaje a medida ──
+   * De las piezas (mascots.builder) y una elección {skin, hair, hairColor, …} sale una figura como las demás, y sus
+   * colores: {figure, colors: {letra: '#RRGGBB'}}. El sombrero decide cuánto pelo se ve; la ropa, si la manga es tela. */
+  function armar(B, e) {
+    const op = a => B.slots[a].options[e[a]], visto = op('hat').shows, mangas = op('top').sleeves, colors = Object.assign({}, B.inks);
+    const juntar = (base, de) => {
+      const g = base.rows.map(r => [...r]), D = Object.assign({}, base, { behind: [], over: [], front: [] });
+      B.layers.forEach(a => {
+        const d = de(op(a)); if (a === 'hair' && visto === 'none') return;
+        (d.body || []).forEach(q => q.rows.forEach((r, j) => [...r].forEach((c, i) => { if (c !== ' ') g[q.y + j][q.x + i] = c; })));
+        D.behind.push(...d.behind || []); D.front.push(...d.front || []); if (a !== 'hair' || visto === 'all') D.over.push(...d.crown || []);
+      });
+      D.rows = g.map(r => r.join('')); return D;
+    };
+    Object.keys(B.ramps).forEach(k => { const gama = B.colors[k][e[k === 'skin' ? k : k + 'Color']]; [...B.ramps[k]].forEach((c, i) => { colors[c] = gama[i]; }); });
+    Object.keys(mangas).forEach(c => { colors[c] = colors[mangas[c]]; });
+    return { figure: Object.assign(juntar(B.body, o => o), { mini: juntar(B.body.mini, o => o.mini) }), colors };
+  }
+
+  /* Quién hace la guardia: {figure, colors}. «quien» es una de mascots.order; «medida», el personaje de «eleccion». */
+  function elegir(datos, quien, eleccion) {
+    const M = datos.mascots, dia = id => Object.fromEntries(Object.entries(datos.palettes[id]).map(([c, v]) => [c, v[0]])), F = M.figures[quien];
+    const R = F ? { figure: F, colors: dia(F.palette) } : armar(M.builder, M.builder.presets[quien] || eleccion);
+    return { figure: R.figure, colors: Object.assign({}, dia(M.hat), R.colors) };
+  }
+
+  /* ── colores ── */
+  const canal = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16);
+  const lineal = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  const luz = c => 0.2126 * lineal(canal(c, 0)) + 0.7152 * lineal(canal(c, 1)) + 0.0722 * lineal(canal(c, 2));
+  const contraste = (a, b) => { const x = luz(a), y = luz(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  // Un color llevado hacia el blanco, de 16 en 16 partes, hasta que se vea sobre el fondo (3:1).
+  function aclarar(c, fondo) {
+    for (let k = 0; k <= 16; k++) { const q = '#' + [0, 1, 2].map(i => { const v = canal(c, i); return (v + Math.floor((255 - v) * k / 16)).toString(16).padStart(2, '0'); }).join('').toUpperCase(); if (contraste(q, fondo) >= 3) return q; }
+    return '#FFFFFF';
+  }
+
+  /* ── el icono de la bandeja ──
+   * La mascota se pone en el sitio del Clawd de src/bandeja.js: los avisos, los puntos, el destello y los tiempos son los
+   * suyos. A 16 px va la mini y a 32, la mini ×2; a 20, 24 y 28, el dibujo entero; una figura puede traer el suyo para
+   * cualquiera de esos cuatro tamaños (sizes). 36 sale del de 32, y 40 y 48, de los de 20 y 24 ×2.
+   * Con algo que decir, se agacha lo justo para que el aviso no le tape los ojos (lo que no cabe se corta por abajo).
+   * Barra clara: con contorno. Barra oscura: sin él, y el canto que se perdería contra la barra, aclarado. Clawd, que tiene
+   * su propio dibujo y sus gestos en cada tamaño (moves), se queda como es: en la barra oscura, desde 20 px, contorno y una
+   * línea clara alrededor. */
+  const BASES = { 16: [16, 1, 0], 20: [20, 1, 0], 24: [24, 1, 0], 28: [28, 1, 0], 32: [32, 1, 0], 36: [32, 1, 2], 40: [20, 2, 0], 48: [24, 2, 0] };
+  // Lo que se dibuja en cada tamaño: {D, k}; k = 2, la mini y los avisos de 16 px al doble.
+  const talla = (F, N) => (F.sizes && F.sizes[N] ? { D: F.sizes[N], k: 1 } : N === 16 ? { D: F.mini, k: 1 } : N === 32 ? { D: F.mini, k: 2 } : { D: F, k: 1 });
+  // El dibujo del icono, sin contorno: {rows, ojos}, con la fila de arriba de los ojos dentro de «rows».
+  function busto(D, variante, epoca, dormida) {
+    const g = montar(D, { ojos: CARAS[variante], gesto: D.moves && D.moves[variante] ? variante : null, apaga: dormida, recorta: true }, epoca), c = caja(g);
+    return { rows: recorte(g, c), ojos: Math.min(...D.eyes.closed.map(p => p.y)) + MARGEN - c[1] };
+  }
+  /* N × N colores ('#RRGGBB' o null), de arriba abajo. Con datos = el contrato, pal = los colores de la figura
+   * {carácter: '#RRGGBB'}, N = 16, 20, 24, 28 o 32, barra 'claro' u 'oscuro', i = el fotograma de la pose. */
+  function icono(datos, F, pal, N, barra, estado, i, epoca) {
+    const { D, k } = talla(F, N); if (k === 1) return pintar(datos, D, pal, N, barra, estado, i, epoca);
+    const g = pintar(datos, D, pal, N / k, barra, estado, i, epoca), out = []; for (let y = 0; y < N; y++) out.push(Array.from({ length: N }, (_, x) => g[Math.floor(y / k)][Math.floor(x / k)])); return out;
+  }
+  function pintar(datos, D, pal, N, barra, estado, i, epoca) {
+    const T = datos.tray, PB = datos.palettes.bandeja, propia = !!D.moves, claro = barra === 'claro', pegatina = !claro && propia && N > 16, conBorde = claro || pegatina;
+    const capas = datos.poses[T.icons[N][pegatina ? 'oscuro' : 'claro'][estado]].frames[i].filter(c => c.sprite.split('.')[2] !== 'borde').map(c => { const s = datos.sprites[c.sprite]; return { id: c.sprite.split('.')[2], v: c.sprite.split('.')[3], x: c.x - s.anchor[0], y: c.y - s.anchor[1], rows: s.rows }; });
+    const ella = capas.find(c => c.id === 'clawd'), avisos = capas.filter(c => c.id !== 'clawd');
+    if (!propia) avisos.forEach(c => { if (c.id === 'punto') c.y = 0; });   // los puntos, arriba del todo: ella es más alta que Clawd
+    const B = busto(D, ella.v, epoca, estado === 'reposo'), m = conBorde || propia ? 1 : 0, h = B.rows.length + 2 * m, w = B.rows[0].length + 2 * m;
+    // Hasta dónde baja lo de arriba: los puntos no la tocan; la insignia y la señal le pueden tapar la frente, pero no los ojos.
+    const techo = avisos.reduce((t, c) => Math.max(t, c.id === 'punto' ? c.y + c.rows.length + (claro ? 0 : 1) : c.id === 'chispa' ? 0 : c.y + c.rows.length - B.ojos - m), 0);
+    const mueve = propia ? 0 : ella.v === 'tecleoI' ? 1 : ella.v === 'base' && estado === 'espera' ? -1 : 0;   // sin gestos propios, cabecea y da saltitos
+    const x0 = Math.floor((N - w) / 2), y0 = (propia && !epoca ? N - h - (pegatina ? 1 : 0) : Math.max(N - h - (pegatina ? 1 : 0), techo)) + mueve, g = vacia(N, N);
+    B.rows.forEach((r, j) => { for (let k = 0; k < r.length; k++) { const X = x0 + m + k, Y = y0 + m + j; if (r[k] !== '.' && X >= m && X < N - m && Y >= 0 && Y < N - m) g[Y][X] = r[k]; } });
+    const figura = conBorde || propia ? contorno(g, 'o') : g, out = figura.map(r => r.map(c => (c === '.' ? null : pal[c])));
+    // Los avisos, encima; en la barra oscura, sin el contorno que da a la barra (o con todo, y una línea clara alrededor)
+    const av = vacia(N, N), linea = vacia(N, N);
+    avisos.forEach(c => c.rows.forEach((r, j) => { for (let k = 0; k < r.length; k++) if (r[k] !== '.' && c.x + k >= 0 && c.x + k < N && c.y + j < N) { av[c.y + j][c.x + k] = r[k]; if (c.id === 'insignia' || c.id === 'pausa') linea[c.y + j][c.x + k] = '1'; } }));
+    const hay = (x, y) => lleno(av, x, y) || lleno(figura, x, y);
+    if (!conBorde) {
+      for (let cambia = true; cambia;) {
+        cambia = false; const q = []; av.forEach((r, y) => r.forEach((c, x) => { if ((c === 'K' || c === 'X' || (c === '.' && figura[y][x] === 'o' && propia)) && VECINOS.some(([a, b]) => !hay(x + a, y + b))) q.push([x, y]); }));
+        q.forEach(([x, y]) => { av[y][x] = '.'; figura[y][x] = '.'; out[y][x] = null; cambia = true; });
+      }
+      figura.forEach((r, y) => r.forEach((c, x) => { if (c !== '.' && av[y][x] === '.' && VECINOS.some(([a, b]) => !hay(x + a, y + b))) out[y][x] = aclarar(out[y][x], T.barColors.oscuro); }));
+    }
+    if (pegatina) figura.forEach((r, y) => r.forEach((c, x) => { if (!hay(x, y) && VECINOS.some(([a, b]) => lleno(figura, x + a, y + b) || lleno(linea, x + a, y + b))) out[y][x] = PB.L[0]; }));
+    av.forEach((r, y) => r.forEach((c, x) => { if (c !== '.') { const p = PB[c]; out[y][x] = claro || p.length < 2 ? p[0] : p[1]; } }));
+    return out;
+  }
+
+  return { MARGEN, POSES, BASES, montar, pose, mini, armar, elegir, icono, contraste, aclarar };
+})();
+if (typeof module !== 'undefined') module.exports = Taller;
+</script>
 <script data-origen="01-arranque.js">
 /* Dueño: arquitecto.
  *
@@ -8191,7 +14404,8 @@ button{font:inherit;color:inherit}
  * Si construir lanza un error, la vista muestra el fallo y sale la franja roja.
  *
  * Ámbito: cada archivo de pagina/ va dentro de una IIFE. Los únicos nombres globales son
- * Pagina (este archivo), Motor (10-motor.js) y Panel (20-panel.js); gen.js lo comprueba.
+ * Pagina (este archivo), Taller (src/taller.js, que gen.js pone delante), Motor (10-motor.js) y Panel
+ * (20-panel.js); gen.js lo comprueba.
  * --p (CSS) = P píxeles físicos en px de CSS: lo fija montar() en la raíz (y el panel en
  * cada copia con otra escala); las medidas de tokens.pixels son múltiplos de --p.
  */
@@ -8228,8 +14442,8 @@ const Pagina = (() => {
   // Cabecera de la página completa: título y mandos (son enlaces: cada cambio recarga).
   function cabecera() {
     const q = new URLSearchParams(location.search), cab = el('header', 'cabecera');
-    const logo = Motor.lienzoPose('mini.parpadeo', { P: 2 * Motor.P() });
-    const t = el('div', 'cabecera-texto', '<h1>Atalaia · Diorama v2</h1><p>Contrato <b>diorama.json</b> v' + datos.version +
+    const logo = Motor.lienzoMini({ P: 2 * Motor.P() });
+    const t = el('div', 'cabecera-texto', '<h1>Atalaia · Diorama v' + datos.version + '</h1><p>Contrato <b>diorama.json</b> v' + datos.version +
       ' y motor de referencia. Escala ' + Math.round(Motor.escala * 100) + ' % · P = ' + Motor.P() + ' · cielo «' + Motor.cielo() + '».</p>');
     cab.appendChild(logo); cab.appendChild(t);
     const mandos = el('nav', 'mandos');
@@ -8244,6 +14458,7 @@ const Pagina = (() => {
     };
     grupo('Tema', 'theme', [[null, 'Sistema'], ['light', 'Claro'], ['dark', 'Oscuro']]);
     grupo('Cielo', 'hora', [[null, 'Real'], ['dia', 'Día'], ['atardecer', 'Atardecer'], ['noche', 'Noche']]);
+    grupo('Época', 'temporada', [[null, 'Ninguna']].concat(Object.keys(datos.seasons).map(e => [e, e[0].toUpperCase() + e.slice(1)])));
     grupo('Escala', 'escala', [[null, 'Real'], ['1', '100 %'], ['1.25', '125 %'], ['1.5', '150 %'], ['1.75', '175 %']]);
     grupo('Movimiento', 'still', [[null, 'Sí'], ['1', 'No']]);
     const indice = el('div', 'mando', '<span>Vistas</span>');
@@ -8272,7 +14487,7 @@ const Pagina = (() => {
   function montar() {
     Motor.iniciar(datos, {
       escala: PARAM.escala || window.devicePixelRatio || 1,
-      tema: tema(), quieto: PARAM.quieto, hora: PARAM.hora
+      tema: tema(), quieto: PARAM.quieto, hora: PARAM.hora, epoca: new URLSearchParams(location.search).get('temporada')
     });
     R.style.setProperty('--p', Motor.css(Motor.P()) + 'px');   // P píxeles físicos (tokens.pixels)
     const host = document.getElementById('vistas');
@@ -8309,11 +14524,12 @@ const Pagina = (() => {
  *
  * API para las vistas (estable: el panel, la bandeja, las escalas y las pantallas la usan a la vez;
  * se puede ampliar, pero no cambiar ni quitar nada de lo que sigue):
- *   Motor.iniciar(datos, {escala, tema, quieto, hora})   lo llama el arranque
+ *   Motor.iniciar(datos, {escala, tema, quieto, hora, epoca})   lo llama el arranque
  *   Motor.datos · Motor.escala · Motor.quieto            (solo lectura)
  *   Motor.P(escala?)                píxeles físicos por píxel de arte
  *   Motor.css(px, escala?)          píxeles físicos → px de CSS (px / escala)
  *   Motor.tema() · Motor.ponerTema(t)    'light' | 'dark'; ponerTema repinta todo
+ *   Motor.epoca() · Motor.ponerEpoca(e)  una de seasons, o null; con ella, Clawd y Arco llevan su gorro
  *   Motor.cielo(fecha?)             'dia' | 'atardecer' | 'noche' (o el de ?hora)
  *   Motor.color(valor, tema?)       ["#claro", "#oscuro"] → "#RRGGBB"
  *   Motor.componer(sala, estado, {tema, cielo, t})   la regla, pura → {capas, ocupantes, luces, mas, cielo, tema, cambio}
@@ -8321,7 +14537,9 @@ const Pagina = (() => {
  *   Motor.lienzoSala(sala, estado, {escala, cielo, tema})  <canvas> con .cambiar(estado); con «tema» el
  *                                   lienzo se queda en ese tema (si no, sigue a Motor.tema())
  *   Motor.lienzoPose(pose, {escala, P, desde, rejilla, tema})   <canvas>
- *   Motor.lienzoIcono(tamano, barra, estado, {escala})          <canvas> de tamano × tamano px físicos
+ *   Motor.lienzoIcono(tamano, barra, estado, {escala})          <canvas> de tamano × tamano px físicos (el de Clawd;
+ *                                   el de las demás mascotas lo hace el Taller con sus avisos y sus tiempos)
+ *   Motor.lienzoMini({quien, eleccion, escala, P, epoca})       <canvas>: la miniatura de una mascota, parpadeando
  *   Motor.glifoSVG(id, {escala, etiqueta, color})    cadena <svg> (los monocromos usan currentColor)
  *   Motor.arrancar() · Motor.parar()                 reloj único
  * Estado de una habitación: {room: 'activa', slots: [{state: 'trabajando', desde: ms}]}.
@@ -8331,7 +14549,7 @@ const Pagina = (() => {
  */
 'use strict';
 const Motor = (() => {
-  let D = null, escalaBase = 1, temaActual = 'light', quieto = false, horaFija = null;
+  let D = null, escalaBase = 1, temaActual = 'light', quieto = false, horaFija = null, epocaActual = null;
   const horneados = new Map();          // sprite|paleta|tema → horneado
   const deParches = new WeakMap();      // parche → Map(paleta|tema → horneado)
   const vivos = [];                     // lienzos animados o que dependen del tema o del cielo
@@ -8441,6 +14659,11 @@ const Motor = (() => {
     return Infinity;
   }
   const duracion = Po => Po.seq.length * 1000 / Po.fps;
+  // El gorro de la época, encima del sprite que lo lleva (x, y: donde cae su ancla). Por encima del corte de la luz: no cambia.
+  function gorro(B, spriteId, x, y, tema) {
+    const g = epocaActual && D.seasons[epocaActual].hats[spriteId]; if (!g) return;
+    const b = hornear(g.sprite, null, tema); estampar(B, b, x + g.x - b.ax, y + g.y - b.ay, null, 0);
+  }
   // Pinta un fotograma con la esquina de la caja de la pose en (x0, y0). Las
   // coordenadas de cada sprite en el fotograma son las de su ancla.
   function pintarPose(B, poseId, x0, y0, desde, t, tema, luz) {
@@ -8449,6 +14672,7 @@ const Motor = (() => {
       const S = D.sprites[c.sprite], b = hornear(c.sprite, S.palette, tema);
       const otro = luz && S.palette === luz.de ? hornear(c.sprite, luz.a, tema) : null;
       estampar(B, b, x0 + c.x - b.ax, y0 + c.y - b.ay, otro, luz ? luz.corte : Infinity);
+      gorro(B, c.sprite, x0 + c.x, y0 + c.y, tema);
     });
   }
 
@@ -8610,6 +14834,24 @@ const Motor = (() => {
     return cv;
   }
 
+  // La miniatura de la cabecera: la mascota de «quien» (sin él, la oficial; con «eleccion», un personaje a medida), con el
+  // parpadeo de la pose mini.parpadeo. Las dos imágenes comparten caja, apoyadas abajo.
+  function lienzoMini(op) {
+    op = op || {};
+    const Q = Taller.elegir(D, op.quien || (op.eleccion ? '' : D.mascots.default), op.eleccion), Po = D.poses['mini.parpadeo'], p = op.P || P(op.escala);
+    const epoca = op.epoca === undefined ? epocaActual : op.epoca, fotos = [false, true].map(c => Taller.mini(Q.figure, c, epoca));
+    const izq = Math.min(...fotos.map(f => f.anchor[0])), alto = Math.max(...fotos.map(f => f.anchor[1])), w = Math.max(...fotos.map(f => f.anchor[0] - izq + f.rows[0].length));
+    const paleta = Object.fromEntries(Object.entries(Q.colors).map(([c, v]) => [c, [v]])), cv = lienzo(w * p, alto * p, op.escala), B = bufer(w, alto);
+    const horneadas = fotos.map(f => hornearFilas(f.rows, paleta, 'light', 0, 0));
+    cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Atalaia');
+    vivo(cv, t => {
+      const i = Po.seq[paso(Po, 0, t)];
+      B.px.fill(0); estampar(B, horneadas[i], fotos[i].anchor[0] - izq, alto - fotos[i].anchor[1], null, 0); volcar(cv, B, p);
+      return siguiente(Po, 0, t);
+    });
+    return cv;
+  }
+
   // Icono de la bandeja: N × N píxeles físicos. 36 = el de 32 con 2 px de margen;
   // 40 y 48 = los de 20 y 24 al doble. El tema del icono es el de la barra.
   function lienzoIcono(tamano, barra, estado, op) {
@@ -8691,17 +14933,15 @@ const Motor = (() => {
     D = datos; op = op || {};
     escalaBase = op.escala || 1; temaActual = op.tema || 'light'; quieto = !!op.quieto;
     horaFija = D.sky.names.indexOf(op.hora) >= 0 ? op.hora : null;
+    epocaActual = op.epoca && D.seasons[op.epoca] ? op.epoca : null;
   }
-  function ponerTema(t) {
-    temaActual = t;
-    const ahora = performance.now();
-    vivos.forEach(v => v.repintar(ahora));
-    programar();
-  }
+  function repintarTodo() { const ahora = performance.now(); vivos.forEach(v => v.repintar(ahora)); programar(); }
+  function ponerTema(t) { temaActual = t; repintarTodo(); }
+  function ponerEpoca(e) { epocaActual = e && D.seasons[e] ? e : null; repintarTodo(); }
 
   return {
-    iniciar, P, css, color, cielo, componer, lienzoSala, lienzoPose, lienzoIcono, glifoSVG, arrancar, parar, ponerTema,
-    tema: () => temaActual,
+    iniciar, P, css, color, cielo, componer, lienzoSala, lienzoPose, lienzoMini, lienzoIcono, glifoSVG, arrancar, parar, ponerTema, ponerEpoca,
+    tema: () => temaActual, epoca: () => epocaActual,
     get datos() { return D; }, get escala() { return escalaBase; }, get quieto() { return quieto; }
   };
 })();
@@ -8854,7 +15094,7 @@ const Panel = (() => {
 
     /* cabecera de una línea */
     const head = el('div', 'p-head');
-    head.appendChild(Motor.lienzoPose('mini.parpadeo', { escala }));
+    head.appendChild(Motor.lienzoMini({ escala }));
     head.lastChild.setAttribute('aria-hidden', 'true'); head.lastChild.title = 'Atalaia';
     head.appendChild(el('h3', null, 'Atalaia'));
     const nEspera = lista.reduce((n, c) => n + cuantas(c, 'espera'), 0), nLimite = lista.filter(c => c.limite).length;
@@ -9666,6 +15906,54 @@ const Panel = (() => {
   });
 })();
 </script>
+<script data-origen="33-mascotas.js">
+/* Dueño: mascotas.
+ * Vista «mascotas»: la librería de vigías, sacada del contrato (mascots) con el Taller, como lo hace la app.
+ *   1. Cada mascota, sin gorro y con el de Navidad: sus diez poses, su miniatura y su icono en las dos barras.
+ *   2. El creador: el personaje a medida, con todas sus piezas y colores.
+ * Los dibujos van a 3 y 2 píxeles físicos por píxel de arte; los iconos, a tamaño real y al doble.
+ */
+'use strict';
+(() => {
+  const NOMBRE = { moucho: 'Moucho, la oficial', marineiro: 'Moucho mariñeiro', lince: 'Lince', vagalume: 'Vagalume', meiga: 'Meiga', trasno: 'Trasno', anima: 'Ánima', ollo: 'Ollo', faro: 'Faro', torre: 'Torre', clawd: 'Clawd', arco: 'Arco', adrian: 'Adrián' };
+  const APARTADO = { skin: 'Piel', hair: 'Pelo', hairColor: 'Color del pelo', face: 'Cara', beard: 'Barba', glasses: 'Gafas', hat: 'Sombrero', hatColor: 'Color del sombrero', top: 'Ropa', topColor: 'Color de la ropa', bottom: 'Abajo', bottomColor: 'Color de abajo', extra: 'Accesorio', extraColor: 'Color del accesorio' };
+  const ESTADOS = ['reposo', 'trabajando', 'espera', 'limite', 'terminado'], TAMANOS = [16, 20, 24, 28, 32];
+  const dpr = window.devicePixelRatio || 1;
+
+  function lienzo(w, h) {
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.className = 'pixel'; cv.style.width = w / dpr + 'px'; cv.style.height = h / dpr + 'px'; return cv;
+  }
+  const pinta = (g, filas, color, x, y, k) => filas.forEach((r, j) => { for (let i = 0; i < r.length; i++) { const c = color(r[i]); if (c) { g.fillStyle = c; g.fillRect(x + i * k, y + j * k, k, k); } } });
+  // Las poses de una figura, en fila y con los pies en la misma línea; la miniatura, al final
+  function tira(Q, epoca, k) {
+    const A = 25, H = 29, L = Taller.POSES, cv = lienzo((A * L.length + 20) * k, H * k), g = cv.getContext('2d'), de = c => (c === '.' ? null : Q.colors[c]);
+    L.forEach((n, i) => { const s = Taller.pose(Q.figure, n, epoca); pinta(g, s.rows, de, (i * A + 13 - s.anchor[0]) * k, (H - 1 - s.anchor[1]) * k, k); });
+    const m = Taller.mini(Q.figure, false, epoca); pinta(g, m.rows, de, (A * L.length + 2) * k, (H - 1 - m.anchor[1]) * k, k); return cv;
+  }
+  function iconos(D, Q, epoca, barra, k) {
+    const ancho = TAMANOS.reduce((n, t) => n + t + 4, 0), cv = lienzo(ancho * ESTADOS.length * k, 36 * k), g = cv.getContext('2d'); g.fillStyle = D.tray.barColors[barra]; g.fillRect(0, 0, cv.width, cv.height); let x = 2;
+    ESTADOS.forEach(e => TAMANOS.forEach(n => { Taller.icono(D, Q.figure, Q.colors, n, barra, e, 0, epoca).forEach((r, j) => r.forEach((c, i) => { if (c) { g.fillStyle = c; g.fillRect((x + i) * k, (34 - n + j) * k, k, k); } })); x += n + 4; })); return cv;
+  }
+
+  Pagina.registrar({
+    id: 'mascotas', titulo: 'Las mascotas',
+    nota: 'quién hace la guardia: la librería, sus gorros y el personaje a medida',
+    construir(host, ctx) {
+      const { Pagina: Pg } = ctx, D = ctx.datos, M = D.mascots, B = M.builder, epocas = [null, ...Object.keys(D.seasons)];
+      const fila = (caja, Q) => epocas.forEach(e => caja.append(tira(Q, e, 3), iconos(D, Q, e, 'claro', 1), iconos(D, Q, e, 'oscuro', 1)));
+      M.order.forEach(id => { const c = Pg.el('section', 'mascota-hoja', '<h3>' + (NOMBRE[id] || id) + '</h3>'), d = Pg.el('div', 'mascota-tiras'); fila(d, Taller.elegir(D, id)); c.append(d); host.append(c); });
+
+      const eleccion = Object.assign({}, B.presets.inicio), sec = Pg.el('section', 'mascota-hoja', '<h3>Personaje a medida</h3>'), mandos = Pg.el('div', 'mascota-mandos'), ve = Pg.el('div', 'mascota-tiras');
+      const pintar = () => { ve.replaceChildren(); fila(ve, Taller.elegir(D, '', eleccion)); };
+      Object.keys(APARTADO).forEach(a => {
+        const rampa = a === 'skin' ? 'skin' : /Color$/.test(a) ? a.slice(0, -5) : null, l = Pg.el('label', null, '<span>' + APARTADO[a] + '</span>'), s = document.createElement('select');
+        (rampa ? Object.keys(B.colors[rampa]) : B.slots[a].order).forEach(v => s.append(new Option(v, v, false, v === eleccion[a]))); s.onchange = () => { eleccion[a] = s.value; pintar(); }; l.append(s); mandos.append(l);
+      });
+      sec.append(mandos, ve); host.append(sec); pintar();
+    }
+  });
+})();
+</script>
 <script data-origen="40-pantallas.js">
 /* Dueño: pantallas.
  *
@@ -10146,7 +16434,7 @@ const Pantallas = (() => {
         let foco = cancelar;
         if (estado === 'espera') {
           const f = el('div', 'pantalla-esperando'); f.setAttribute('role', 'status');
-          const m = Motor.lienzoPose('mini.parpadeo', { escala: ctl.escala }); m.setAttribute('aria-hidden', 'true');
+          const m = Motor.lienzoMini({ escala: ctl.escala }); m.setAttribute('aria-hidden', 'true');
           f.append(m, el('span', null, 'Esperando al navegador…'));
           caja.appendChild(f); bot.append(cancelar);
         } else {

@@ -3,6 +3,7 @@ using System.Collections.Immutable;
 using System.Windows.Media.Imaging;
 using Atalaia.Diorama;
 using Atalaia.Estado;
+using Atalaia.Mascotas;
 using Atalaia.Motor;
 
 namespace Atalaia.Tests.Motor;
@@ -153,6 +154,47 @@ public class MotorTests
     });
 
     [Fact]
+    public void La_miniatura_sigue_a_la_mascota_y_a_la_epoca() => HiloSta.Ejecutar(() =>
+    {
+        using var m = new MotorDePrueba();
+        var motor = m.MotorDelDiorama;
+        using var mini = motor.CrearMini(1);
+        var avisos = new List<string?>();
+        ((System.ComponentModel.INotifyPropertyChanged)mini).PropertyChanged += (_, e) => avisos.Add(e.PropertyName);
+        foreach (var (quien, epoca) in new[] { ("moucho", null), ("clawd", null), ("clawd", "navidad"), ("adrian", "navidad"), ("moucho", "navidad") })
+        {
+            motor.PonerMascota(quien);
+            motor.Epoca = epoca;
+            var q = Taller.Elegir(MotorDePrueba.Contrato, quien);
+            var abierta = Horno.Hornear(Taller.Mini(q.Figura, cierra: false, epoca), q.Colores);
+            var obtenida = Imagen.De((BitmapSource)mini.Imagen);
+            Assert.Equal((obtenida.Ancho, obtenida.Alto), (mini.AnchoDip, mini.AltoDip));
+            // La caja es la de las dos imágenes: la de ojos abiertos, apoyada abajo, puede no llenarla
+            Assert.InRange(obtenida.Ancho, abierta.Ancho * 2, abierta.Ancho * 2 + 4);
+            Assert.InRange(obtenida.Alto, abierta.Alto * 2, abierta.Alto * 2 + 4);
+            Assert.Equal(abierta.Pixeles.Count(p => p != 0) * 4, obtenida.Pixeles.Count(p => p != 0));
+        }
+        Assert.Contains(nameof(IArteVivo.Imagen), avisos);
+    });
+
+    [Fact]
+    public void Otra_mascota_cambia_el_icono_y_con_la_misma_no_se_avisa() => HiloSta.Ejecutar(() =>
+    {
+        using var m = new MotorDePrueba();
+        var (motor, avisos) = (m.MotorDelDiorama, 0);
+        motor.Iconos.Cambio += (_, _) => avisos++;
+        var antes = motor.Iconos.Animacion(16, Barra.Claro, EstadoIcono.Reposo);
+        motor.PonerMascota("moucho");
+        motor.Epoca = "una-que-no-existe";
+        Assert.Equal(0, avisos);
+        Assert.Same(antes, motor.Iconos.Animacion(16, Barra.Claro, EstadoIcono.Reposo));
+        motor.Epoca = "navidad";
+        motor.PonerMascota("faro");
+        Assert.Equal(2, avisos);
+        Assert.False(antes.Fotogramas[0].Bgra.SequenceEqual(motor.Iconos.Animacion(16, Barra.Claro, EstadoIcono.Reposo).Fotogramas[0].Bgra));
+    });
+
+    [Fact]
     public void La_ruta_caliente_no_reserva_memoria() => HiloSta.Ejecutar(() =>
     {
         using var m = new MotorDePrueba();
@@ -164,7 +206,7 @@ public class MotorTests
             s.Cambiar(c);
             return s;
         }).ToList();
-        using var mini = m.MotorDelDiorama.CrearMiniClawd(1.25);
+        using var mini = m.MotorDelDiorama.CrearMini(1.25);
         using var icono = new IconoVivo(m.Reloj, m.MotorDelDiorama.Iconos.Animacion(20, Barra.Claro, EstadoIcono.Trabajando));
 
         void Correr(double hasta)

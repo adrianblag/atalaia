@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "pixel": {
     "base": 2,
     "rounding": "awayFromZero",
@@ -122,6 +122,203 @@
       "y": ["#FBBC04"]
     },
     "glifo.limite": {"r": ["#D23A26", "#E5533F"], "w": ["#FFFFFF"]},
+    "gorro.arco": {
+      "1": ["#D8344A"],
+      "2": ["#A3203A"],
+      "3": ["#F4737C"],
+      "4": ["#FFF8EC"],
+      "5": ["#D5CDE0"],
+      "o": ["#1C2547"]
+    },
+    "gorro.clawd": {
+      "1": ["#D8344A"],
+      "2": ["#A3203A"],
+      "3": ["#F4737C"],
+      "4": ["#FFF8EC"],
+      "5": ["#D5CDE0"],
+      "o": ["#4A1D10"]
+    },
+    "mascota.anima": {
+      "A": ["#9DB4F7"],
+      "B": ["#F2BE48"],
+      "Y": ["#FFF6CF"],
+      "a": ["#5C78D6"],
+      "b": ["#B87A22"],
+      "d": ["#3E54A6"],
+      "n": ["#141733"],
+      "o": ["#11132B"],
+      "q": ["#FFB03A"],
+      "y": ["#FFD467"]
+    },
+    "mascota.arco": {
+      "B": ["#2C5DC2"],
+      "G": ["#97C93A"],
+      "L": ["#E4FFB8"],
+      "b": ["#4A8BF5"],
+      "e": ["#1C2547"],
+      "g": ["#2FAE66"],
+      "k": ["#FF8FA0"],
+      "n": ["#F38A2E"],
+      "o": ["#1C2547"],
+      "r": ["#E5483B"],
+      "w": ["#FFFFFF"],
+      "y": ["#F5C431"]
+    },
+    "mascota.clawd": {
+      "c": ["#D77757"],
+      "e": ["#2A110A"],
+      "h": ["#F4A584"],
+      "o": ["#4A1D10"],
+      "s": ["#A64F35"]
+    },
+    "mascota.faro": {
+      "N": ["#7383B8"],
+      "R": ["#FF8570"],
+      "Y": ["#FFF6CF"],
+      "d": ["#A62C34"],
+      "e": ["#2A1B33"],
+      "n": ["#3B4470"],
+      "o": ["#2A1B33"],
+      "p": ["#F2936A"],
+      "q": ["#F5B63C"],
+      "r": ["#E04B3C"],
+      "s": ["#CFC2D2"],
+      "w": ["#FFF8EA"],
+      "y": ["#FFDB6E"]
+    },
+    "mascota.gorro": {
+      "1": ["#D8344A"],
+      "2": ["#A3203A"],
+      "3": ["#F4737C"],
+      "4": ["#FFF8EC"],
+      "5": ["#D5CDE0"]
+    },
+    "mascota.lince": {
+      "C": ["#E9CFA6"],
+      "Y": ["#DDF59A"],
+      "a": ["#E2A650"],
+      "c": ["#FFF1D6"],
+      "d": ["#B87734"],
+      "e": ["#241318"],
+      "k": ["#D96A5A"],
+      "l": ["#F9CF86"],
+      "o": ["#3A1F1A"],
+      "p": ["#F0B0A0"],
+      "s": ["#94592B"],
+      "y": ["#8FD14A"]
+    },
+    "mascota.marineiro": {
+      "A": ["#FFE88F"],
+      "K": ["#C4621C"],
+      "Q": ["#A8641A"],
+      "Y": ["#FFDD78"],
+      "a": ["#FFC531"],
+      "b": ["#5A70A8"],
+      "d": ["#3D4F82"],
+      "e": ["#17142B"],
+      "f": ["#FBEBCB"],
+      "g": ["#DDBF92"],
+      "k": ["#F08A2C"],
+      "l": ["#8FA6D6"],
+      "o": ["#1A1D3A"],
+      "q": ["#D98E1F"],
+      "w": ["#FFFFFF"],
+      "y": ["#FFB931"]
+    },
+    "mascota.meiga": {
+      "B": ["#C98A2A"],
+      "H": ["#FFA766"],
+      "S": ["#EDB491"],
+      "V": ["#A88BF2"],
+      "b": ["#F2BE48"],
+      "e": ["#241533"],
+      "h": ["#EE7A3C"],
+      "j": ["#C2562A"],
+      "o": ["#1D1433"],
+      "p": ["#F59A8A"],
+      "s": ["#FFE0C4"],
+      "v": ["#6A4BB8"],
+      "w": ["#FFFFFF"],
+      "x": ["#4A3389"]
+    },
+    "mascota.moucho": {
+      "K": ["#C4621C"],
+      "Y": ["#FFDD78"],
+      "b": ["#5A70A8"],
+      "d": ["#3D4F82"],
+      "e": ["#17142B"],
+      "f": ["#FBEBCB"],
+      "g": ["#DDBF92"],
+      "k": ["#F08A2C"],
+      "l": ["#8FA6D6"],
+      "o": ["#1A1D3A"],
+      "w": ["#FFFFFF"],
+      "y": ["#FFB931"]
+    },
+    "mascota.ollo": {
+      "I": ["#FFCB57"],
+      "T": ["#76E0C8"],
+      "W": ["#CFE6F2"],
+      "Y": ["#FFF6CF"],
+      "d": ["#1C7479"],
+      "e": ["#1A1230"],
+      "i": ["#F29A2E"],
+      "o": ["#0F2A3A"],
+      "q": ["#F5B63C"],
+      "t": ["#2FA79B"],
+      "w": ["#FFFFFF"],
+      "y": ["#FFD467"]
+    },
+    "mascota.torre": {
+      "D": ["#6B3A22"],
+      "L": ["#DCE1EF"],
+      "M": ["#4F8240"],
+      "S": ["#767E9F"],
+      "Y": ["#FFF0B5"],
+      "c": ["#A9B1CC"],
+      "d": ["#9A5A34"],
+      "e": ["#1B1730"],
+      "j": ["#8B93B2"],
+      "k": ["#F2BE48"],
+      "m": ["#7DB356"],
+      "o": ["#23263E"],
+      "p": ["#E9A0A0"],
+      "w": ["#FFFFFF"],
+      "y": ["#FFD467"]
+    },
+    "mascota.trasno": {
+      "B": ["#C98A2A"],
+      "G": ["#BFE58A"],
+      "H": ["#EE7A50"],
+      "T": ["#B98658"],
+      "b": ["#F2BE48"],
+      "d": ["#5E9142"],
+      "e": ["#1A1A2A"],
+      "g": ["#8CC063"],
+      "h": ["#C8492F"],
+      "o": ["#1B2A24"],
+      "p": ["#E58F7A"],
+      "t": ["#8A5C3C"],
+      "u": ["#5E3C26"],
+      "w": ["#FFFFFF"],
+      "x": ["#8E2B25"],
+      "y": ["#FFE27A"]
+    },
+    "mascota.vagalume": {
+      "A": ["#B07FE0"],
+      "Q": ["#D98A1C"],
+      "V": ["#A9D4F0"],
+      "Y": ["#FFF9D6"],
+      "a": ["#7B45B0"],
+      "d": ["#532C82"],
+      "e": ["#180F2C"],
+      "o": ["#22123A"],
+      "p": ["#F59AB0"],
+      "q": ["#F7B52E"],
+      "v": ["#E4F6FF"],
+      "w": ["#FFFFFF"],
+      "y": ["#FFE06B"]
+    },
     "sala.despacho": {
       "0": ["#D7E4F2", "#2E4E62"],
       "1": ["#DDE9F4", "#3D5E72"],
@@ -3379,6 +3576,58 @@
         "ZZZZ"
       ]
     },
+    "gorro.navidad.arco0": {
+      "palette": "gorro.arco",
+      "anchor": [0, 0],
+      "rows": [
+        "....ooooo...",
+        "...o33111o..",
+        "..o3111112o.",
+        ".o311111244o",
+        "o3111111244o",
+        "o4444444444o",
+        ".5444444455."
+      ]
+    },
+    "gorro.navidad.clawd0": {
+      "palette": "gorro.clawd",
+      "anchor": [0, 0],
+      "rows": [
+        "....ooooo.....",
+        "...o33111o....",
+        "..o3111111ooo.",
+        ".o31111112o44o",
+        ".o31111122444o",
+        "o444444444445o",
+        ".544444444455."
+      ]
+    },
+    "gorro.navidad.clawd1": {
+      "palette": "gorro.clawd",
+      "anchor": [0, 0],
+      "rows": [
+        "....ooooo....",
+        "...o33111o...",
+        "..o3111111ooo",
+        ".o31111112o44",
+        ".o31111122444",
+        "o444444444445",
+        ".544444444455"
+      ]
+    },
+    "gorro.navidad.clawd2": {
+      "palette": "gorro.clawd",
+      "anchor": [0, 0],
+      "rows": [
+        "...ooooo.....",
+        "..o33111o....",
+        ".o3111111ooo.",
+        "o31111112o44o",
+        "o31111122444o",
+        "444444444445.",
+        "544444444455."
+      ]
+    },
     "mini.base": {
       "palette": "clawd",
       "anchor": [0, 0],
@@ -6208,6 +6457,5802 @@
       {"size": 40, "from": 20, "scale": 2, "pad": 0},
       {"size": 48, "from": 24, "scale": 2, "pad": 0}
     ]
+  },
+  "seasons": {
+    "navidad": {
+      "hats": {
+        "arco.base": {"sprite": "gorro.navidad.arco0", "x": -6, "y": -19},
+        "arco.cansado": {"sprite": "gorro.navidad.arco0", "x": -6, "y": -18},
+        "arco.dormido": {"sprite": "gorro.navidad.arco0", "x": -6, "y": -19},
+        "arco.feliz": {"sprite": "gorro.navidad.arco0", "x": -6, "y": -19},
+        "arco.mira": {"sprite": "gorro.navidad.arco0", "x": -6, "y": -19},
+        "arco.parpadeo": {"sprite": "gorro.navidad.arco0", "x": -6, "y": -19},
+        "clawd.aterriza": {"sprite": "gorro.navidad.clawd2", "x": -6, "y": -15},
+        "clawd.base": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -17},
+        "clawd.brazoArriba": {"sprite": "gorro.navidad.clawd1", "x": -7, "y": -17},
+        "clawd.brazoArribaP": {"sprite": "gorro.navidad.clawd1", "x": -7, "y": -17},
+        "clawd.brazoEstiron": {"sprite": "gorro.navidad.clawd1", "x": -7, "y": -18},
+        "clawd.brazoMedio": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -17},
+        "clawd.cama.0": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -15},
+        "clawd.cama.1": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -16},
+        "clawd.cansado0": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -16},
+        "clawd.cansado1": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -15},
+        "clawd.feliz": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -17},
+        "clawd.felizRespira": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -16},
+        "clawd.mesa0": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -14},
+        "clawd.mesa1": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -15},
+        "clawd.parpadeo": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -17},
+        "clawd.respira": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -16},
+        "clawd.salto": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -18},
+        "clawd.saltoV": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -17},
+        "clawd.tecleaD": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -17},
+        "clawd.tecleaI": {"sprite": "gorro.navidad.clawd0", "x": -7, "y": -17}
+      }
+    }
+  },
+  "mascots": {
+    "default": "moucho",
+    "order": [
+      "moucho",
+      "marineiro",
+      "lince",
+      "vagalume",
+      "meiga",
+      "trasno",
+      "anima",
+      "ollo",
+      "faro",
+      "torre",
+      "clawd",
+      "arco",
+      "adrian"
+    ],
+    "hat": "mascota.gorro",
+    "figures": {
+      "anima": {
+        "rows": [
+          "..........Aa......",
+          "........AAaad.....",
+          "......AAaaaaad....",
+          ".....AAaaaaaaad...",
+          "....AAaannnnaaad..",
+          "....Aaannnnnnaad..",
+          "...AAannnnnnnnad..",
+          "...AannYynnYynad..",
+          "...Aannyynnyynad..",
+          "...Aannyynnyynad..",
+          ".BAAaannnnnnnaad..",
+          "BBB.AAaannnaaaad..",
+          "bYb.Aaaaaaaaaaad..",
+          "byb.Aaaaaaaaaaadd.",
+          "bqb.Aadaaaaadaaad.",
+          "bbb.Aadaaaaadaaadd",
+          "...Aad.aaad.aad.dd"
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 6,
+              "y": 7,
+              "rows": [
+                " nn",
+                " nn",
+                "yyy"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 7,
+              "rows": [
+                "nn ",
+                "nn ",
+                "yyy"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 6,
+              "y": 7,
+              "rows": [
+                " nn",
+                "nyy",
+                " qq"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 7,
+              "rows": [
+                "nn ",
+                "yyn",
+                "qq "
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 6,
+              "y": 7,
+              "rows": [
+                " yn",
+                "yny",
+                " nn"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 7,
+              "rows": [
+                "ny ",
+                "yny",
+                "nn "
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 4,
+              "y": -2,
+              "rows": [
+                "      44    ",
+                "     4445   ",
+                "     4455   ",
+                "    3311    ",
+                "  3311112   ",
+                " 331111112  ",
+                "444444444445",
+                "555555555555"
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.anima",
+        "waist": 12,
+        "spyglass": [4, -13],
+        "arms": {
+          "half": [
+            {
+              "x": 15,
+              "y": 6,
+              "rows": [
+                "   BBB ",
+                "  BYYyb",
+                "  BYyyb",
+                "  Byqqb",
+                " Aabbb ",
+                "aaad   ",
+                "ad     "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 15,
+              "y": 2,
+              "rows": [
+                "  BBB ",
+                " BYYyb",
+                " BYyyb",
+                " BYyyb",
+                " Byqqb",
+                "  bbb ",
+                "   A  ",
+                "  Aad ",
+                " Aad  ",
+                "aad   ",
+                "ad    "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            ".........Aa...",
+            ".......AAad...",
+            ".....AAaaaad..",
+            "....AAannnaad.",
+            "....Aannnnnad.",
+            "....AnYnnYnad.",
+            "....Anynnynad.",
+            "BBB.Aannnnnad.",
+            "bYb.AAaannaad.",
+            "byb.Aaaaaaaad.",
+            "bqb.Aadaaadaad",
+            "bbb.Aad.aad.ad"
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 5,
+                "y": 5,
+                "rows": [
+                  " n",
+                  "yy"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 5,
+                "rows": [
+                  "n ",
+                  "yy"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 6,
+                "y": 5,
+                "rows": ["n"]
+              },
+              {
+                "x": 9,
+                "y": 5,
+                "rows": ["n"]
+              }
+            ],
+            "happy": [
+              {
+                "x": 5,
+                "y": 5,
+                "rows": [
+                  " y ",
+                  "yny"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 5,
+                "rows": [
+                  " y ",
+                  "yny"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 3,
+                "y": -1,
+                "rows": [
+                  "     44   ",
+                  "     44   ",
+                  "  33112   ",
+                  " 31111122 ",
+                  "4444444444"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "arco": {
+        "rows": [
+          ".....yyyyyy.....",
+          "...GLLyyyyynn...",
+          "..gGGyyyyyynnr..",
+          ".ggGGyyyyyynnrr.",
+          ".ggGGweyywennrr.",
+          ".ggGGeeyyeennrr.",
+          ".ggGkyeyyeyknrr.",
+          ".ggGGyyeeyynnrr.",
+          ".ggGGyyyyyynnrr.",
+          ".ggGGy....ynnrr.",
+          ".ggGG......nnrr.",
+          ".Bbbb......bbbB.",
+          ".BBBB......BBBB."
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 5,
+              "y": 4,
+              "rows": ["yy  yy"]
+            }
+          ],
+          "tired": [
+            {
+              "x": 5,
+              "y": 3,
+              "rows": [
+                " e  e ",
+                "yy  yy",
+                "      ",
+                " y  y "
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 4,
+              "y": 4,
+              "rows": [
+                " e   e  ",
+                "eyyeeyye",
+                "  yeey  "
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 3,
+              "y": -4,
+              "rows": [
+                "...33111..",
+                "..3111112.",
+                ".311111244",
+                "3111111244",
+                "4444444444",
+                "5444444455"
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.arco",
+        "waist": 10,
+        "spyglass": [4, -11],
+        "arms": {
+          "half": [
+            {
+              "x": 14,
+              "y": 3,
+              "rows": [
+                "   bb ",
+                "  bbbB",
+                " bbbB ",
+                "bbB   ",
+                "B     "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 14,
+              "y": -2,
+              "rows": [
+                "   bb ",
+                "  bbbB",
+                "  bbbB",
+                "  bbB ",
+                "  bB  ",
+                " bbB  ",
+                "bbB   ",
+                "B     "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            ".....yyyy.....",
+            "...LLyyyynn...",
+            "..gGGyyyynnr..",
+            ".ggGGyyyynnrr.",
+            ".ggGweyywenrr.",
+            ".ggGeeyyeenrr.",
+            ".ggkGyeeynkrr.",
+            ".ggGGyyyynnrr.",
+            ".ggGGyyyynnrr.",
+            ".bbbb....bbbb.",
+            ".bbbB....bbbB.",
+            ".BBBB....BBBB."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 4,
+                "y": 4,
+                "rows": ["Gy"]
+              },
+              {
+                "x": 8,
+                "y": 4,
+                "rows": ["yn"]
+              },
+              {
+                "x": 4,
+                "y": 5,
+                "rows": ["ee"]
+              },
+              {
+                "x": 8,
+                "y": 5,
+                "rows": ["ee"]
+              }
+            ],
+            "tired": [
+              {
+                "x": 4,
+                "y": 4,
+                "rows": ["Gy"]
+              },
+              {
+                "x": 8,
+                "y": 4,
+                "rows": ["yn"]
+              }
+            ],
+            "happy": [
+              {
+                "x": 3,
+                "y": 4,
+                "rows": [
+                  "GeeG",
+                  "eyye"
+                ]
+              },
+              {
+                "x": 7,
+                "y": 4,
+                "rows": [
+                  "yeen",
+                  "eyye"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 2,
+                "y": -3,
+                "rows": [
+                  "..3311....",
+                  ".31111244.",
+                  "3111111244",
+                  "4444444444",
+                  "5444444445"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "clawd": {
+        "rows": [
+          "....................",
+          "....................",
+          "....hhhhhhhhhhhh....",
+          "....cccccccccccs....",
+          "....cceccccccecs....",
+          "....cceccccccecs....",
+          "..hhcccccccccccchh..",
+          "..ssccccccccccccss..",
+          "....cccccccccccs....",
+          "....scscsssscscs....",
+          ".....s.s....s.s.....",
+          ".....s.s....s.s....."
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 5,
+              "y": 4,
+              "rows": [
+                " c      c ",
+                "e        e"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 6,
+              "y": 4,
+              "rows": ["ccccccccc"]
+            },
+            {
+              "x": 6,
+              "y": 5,
+              "rows": ["ee     ee"]
+            }
+          ],
+          "happy": [
+            {
+              "x": 5,
+              "y": 5,
+              "rows": ["ece    ece"]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 4,
+              "y": -3,
+              "rows": [
+                "   33111    ",
+                "  3111111   ",
+                " 31111112 44",
+                " 31111122444",
+                "444444444445",
+                "544444444455"
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.clawd",
+        "waist": 9,
+        "spyglass": [5, -12],
+        "arms": {
+          "half": [
+            {
+              "x": 17,
+              "y": 3,
+              "rows": [
+                "hh",
+                "cs",
+                "cs",
+                "cs"
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 16,
+              "y": 0,
+              "rows": [
+                "hhh",
+                "scs",
+                " cs",
+                " cs",
+                " cs",
+                " cs",
+                " cs"
+              ]
+            }
+          ]
+        },
+        "drawn": {
+          "cansado0": {
+            "drop": 1,
+            "rows": [
+              "....................",
+              "....................",
+              "....................",
+              "....hhhhhhhhhhhh....",
+              "....cccecccceccs....",
+              "....cccccccccccs....",
+              "....cceecccceecs....",
+              "....cccccccccccs....",
+              "...hcccccccccccch...",
+              "...sccccccccccccs...",
+              "....cscsssssscss....",
+              "....s.s......s.s...."
+            ]
+          },
+          "cansado1": {
+            "drop": 2,
+            "rows": [
+              "....................",
+              "....................",
+              "....................",
+              "....................",
+              "....hhhhhhhhhhhh....",
+              "....cccecccceccs....",
+              "....cccccccccccs....",
+              "....cceecccceecs....",
+              "...hcccccccccccch...",
+              "...sccccccccccccs...",
+              "....cscsssssscss....",
+              "....s.s......s.s...."
+            ]
+          },
+          "mesa0": {
+            "drop": 3,
+            "rows": [
+              "....................",
+              "....................",
+              "....................",
+              "....................",
+              "....................",
+              "....hhhhhhhhhhhh....",
+              "....cccccccccccs....",
+              "....cececccceces....",
+              "....cceccccccecs....",
+              "....cccccccccccs....",
+              ".hhhcccccccccccchhh.",
+              ".ssssssssssssssssss."
+            ]
+          },
+          "mesa1": {
+            "drop": 2,
+            "rows": [
+              "....................",
+              "....................",
+              "....................",
+              "....................",
+              "....hhhhhhhhhhhh....",
+              "....cccccccccccs....",
+              "....cececccceces....",
+              "....cceccccccecs....",
+              "....cccccccccccs....",
+              "....cccccccccccs....",
+              ".hhhcccccccccccchhh.",
+              ".ssssssssssssssssss."
+            ]
+          },
+          "respira": {
+            "drop": 1,
+            "rows": [
+              "....................",
+              "....................",
+              "....................",
+              "....hhhhhhhhhhhh....",
+              "....cccccccccccs....",
+              "....cceccccccecs....",
+              "....cceccccccecs....",
+              "..hhcccccccccccchh..",
+              "..ssccccccccccccss..",
+              "....cccccccccccs....",
+              "....scscsssscscs....",
+              ".....s.s....s.s....."
+            ]
+          }
+        },
+        "mini": {
+          "rows": [
+            "..hhhhhhhhhh..",
+            "..cceccccecc..",
+            "..cceccccecc..",
+            "hhcccccccccchh",
+            "cccccccccccccc",
+            "..cccccccccc..",
+            "...c.c..c.c...",
+            "...c.c..c.c..."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 3,
+                "y": 1,
+                "rows": [
+                  " c    c ",
+                  "e      e"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 4,
+                "y": 1,
+                "rows": ["c    c"]
+              }
+            ],
+            "happy": [
+              {
+                "x": 3,
+                "y": 2,
+                "rows": ["ece  ece"]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 2,
+                "y": -3,
+                "rows": [
+                  "..3311....",
+                  ".31111244.",
+                  "3111111244",
+                  "4444444444",
+                  "5444444445"
+                ]
+              }
+            ]
+          },
+          "moves": {
+            "saludo": [
+              {
+                "x": 12,
+                "y": 0,
+                "rows": [
+                  " h",
+                  " c",
+                  " c",
+                  " c",
+                  ".."
+                ]
+              }
+            ],
+            "tecleoD": [
+              {
+                "x": 12,
+                "y": 2,
+                "rows": [
+                  "hh",
+                  "cc",
+                  ".."
+                ]
+              }
+            ],
+            "tecleoI": [
+              {
+                "x": 0,
+                "y": 2,
+                "rows": [
+                  "hh",
+                  "cc",
+                  ".."
+                ]
+              }
+            ]
+          }
+        },
+        "sizes": {
+          "20": {
+            "rows": [
+              "...hhhhhhhhhhhh...",
+              "...cccccccccccc...",
+              "...cceccccccecc...",
+              "...cceccccccecc...",
+              ".hhcccccccccccchh.",
+              ".cccccccccccccccc.",
+              "...cccccccccccc...",
+              "...cccccccccccc...",
+              "....c.c....c.c....",
+              "....c.c....c.c...."
+            ],
+            "eyes": {
+              "closed": [
+                {
+                  "x": 4,
+                  "y": 2,
+                  "rows": [
+                    " c      c ",
+                    "e        e"
+                  ]
+                }
+              ],
+              "tired": [
+                {
+                  "x": 5,
+                  "y": 2,
+                  "rows": ["c      c"]
+                }
+              ],
+              "happy": [
+                {
+                  "x": 4,
+                  "y": 3,
+                  "rows": ["ece    ece"]
+                }
+              ]
+            },
+            "hats": {
+              "navidad": [
+                {
+                  "x": 3,
+                  "y": -4,
+                  "rows": [
+                    "...33111....",
+                    "..311111244.",
+                    ".31111112444",
+                    "311111111244",
+                    "444444444444",
+                    "544444444445"
+                  ]
+                }
+              ]
+            },
+            "moves": {
+              "saludo": [
+                {
+                  "x": 15,
+                  "y": 0,
+                  "rows": [
+                    " h",
+                    " c",
+                    " c",
+                    " c",
+                    " c",
+                    ".."
+                  ]
+                }
+              ],
+              "tecleoD": [
+                {
+                  "x": 15,
+                  "y": 3,
+                  "rows": [
+                    "hh",
+                    "cc",
+                    ".."
+                  ]
+                }
+              ],
+              "tecleoI": [
+                {
+                  "x": 1,
+                  "y": 3,
+                  "rows": [
+                    "hh",
+                    "cc",
+                    ".."
+                  ]
+                }
+              ]
+            }
+          },
+          "24": {
+            "rows": [
+              "....hhhhhhhhhhhhhh....",
+              "....cccccccccccccs....",
+              "....cccccccccccccs....",
+              "....cccecccccceccs....",
+              "....cccecccccceccs....",
+              "....cccecccccceccs....",
+              ".hhhcccccccccccccchhh.",
+              ".sssccccccccccccccsss.",
+              "....cccccccccccccs....",
+              "....scscsssssscscs....",
+              ".....s.s......s.s.....",
+              ".....s.s......s.s.....",
+              ".....s.s......s.s....."
+            ],
+            "eyes": {
+              "closed": [
+                {
+                  "x": 6,
+                  "y": 3,
+                  "rows": [
+                    " c      c ",
+                    " c      c ",
+                    "e        e"
+                  ]
+                }
+              ],
+              "tired": [
+                {
+                  "x": 7,
+                  "y": 3,
+                  "rows": [
+                    "c      c",
+                    "c      c"
+                  ]
+                }
+              ],
+              "happy": [
+                {
+                  "x": 6,
+                  "y": 3,
+                  "rows": [
+                    " c      c ",
+                    "          ",
+                    "ece    ece"
+                  ]
+                }
+              ]
+            },
+            "hats": {
+              "navidad": [
+                {
+                  "x": 4,
+                  "y": -4,
+                  "rows": [
+                    "...333111.....",
+                    "..31111112244.",
+                    ".3111111122444",
+                    "31111111112244",
+                    "44444444444444",
+                    "54444444444445"
+                  ]
+                }
+              ]
+            },
+            "moves": {
+              "saludo": [
+                {
+                  "x": 17,
+                  "y": 1,
+                  "rows": [
+                    "  hh",
+                    "  hh",
+                    "  cs",
+                    "  cs",
+                    "  cs",
+                    "  ss",
+                    "s..."
+                  ]
+                }
+              ],
+              "tecleoD": [
+                {
+                  "x": 17,
+                  "y": 5,
+                  "rows": [
+                    "chhh",
+                    " sss",
+                    "s..."
+                  ]
+                }
+              ],
+              "tecleoI": [
+                {
+                  "x": 1,
+                  "y": 5,
+                  "rows": [
+                    "hhh",
+                    "sss",
+                    "..."
+                  ]
+                }
+              ]
+            }
+          },
+          "28": {
+            "rows": [
+              "....hhhhhhhhhhhhhhhhhh....",
+              "....cccccccccccccccccs....",
+              "....cccccccccccccccccs....",
+              "....ccceecccccccceeccs....",
+              "....ccceecccccccceeccs....",
+              "....ccceecccccccceeccs....",
+              ".hhhcccccccccccccccccchhh.",
+              ".cccccccccccccccccccccccs.",
+              ".sssccccccccccccccccccsss.",
+              "....cccccccccccccccccs....",
+              "....cccccccccccccccccs....",
+              "....sccssccssssccssccs....",
+              ".....cs..cs....cs..cs.....",
+              ".....cs..cs....cs..cs.....",
+              ".....ss..ss....ss..ss....."
+            ],
+            "eyes": {
+              "closed": [
+                {
+                  "x": 6,
+                  "y": 3,
+                  "rows": [
+                    " cc        cc ",
+                    " cc        cc ",
+                    "e            e"
+                  ]
+                }
+              ],
+              "tired": [
+                {
+                  "x": 7,
+                  "y": 3,
+                  "rows": [
+                    "cc        cc",
+                    "cc        cc"
+                  ]
+                }
+              ],
+              "happy": [
+                {
+                  "x": 6,
+                  "y": 3,
+                  "rows": [
+                    " cc        cc ",
+                    "              ",
+                    "ecce      ecce"
+                  ]
+                }
+              ]
+            },
+            "hats": {
+              "navidad": [
+                {
+                  "x": 4,
+                  "y": -5,
+                  "rows": [
+                    "....3331111.......",
+                    "...311111112......",
+                    "..31111111122.44..",
+                    ".31111111111224444",
+                    "311111111111122445",
+                    "444444444444444444",
+                    "554444444444444455"
+                  ]
+                }
+              ]
+            },
+            "moves": {
+              "saludo": [
+                {
+                  "x": 21,
+                  "y": 1,
+                  "rows": [
+                    "  hh",
+                    "  hh",
+                    "  cs",
+                    "  cs",
+                    "  cs",
+                    "  ss",
+                    "s...",
+                    "s..."
+                  ]
+                }
+              ],
+              "tecleoD": [
+                {
+                  "x": 21,
+                  "y": 5,
+                  "rows": [
+                    "chhh",
+                    " ccs",
+                    " ss ",
+                    "s..."
+                  ]
+                }
+              ],
+              "tecleoI": [
+                {
+                  "x": 1,
+                  "y": 5,
+                  "rows": [
+                    "hhh",
+                    "ccc",
+                    "sss",
+                    "..."
+                  ]
+                }
+              ]
+            }
+          },
+          "32": {
+            "rows": [
+              ".....hhhhhhhhhhhhhhhhhhhh.....",
+              ".....cccccccccccccccccccs.....",
+              ".....cccccccccccccccccccs.....",
+              ".....cccccccccccccccccccs.....",
+              ".....ccceecccccccccceeccs.....",
+              ".....ccceecccccccccceeccs.....",
+              ".....ccceecccccccccceeccs.....",
+              ".....ccceecccccccccceeccs.....",
+              ".hhhhcccccccccccccccccccchhhh.",
+              ".cccccccccccccccccccccccccccs.",
+              ".ssssccccccccccccccccccccssss.",
+              ".....cccccccccccccccccccs.....",
+              ".....cccccccccccccccccccs.....",
+              ".....sccssccssssssccssccs.....",
+              "......cs..cs......cs..cs......",
+              "......cs..cs......cs..cs......",
+              "......cs..cs......cs..cs......",
+              "......ss..ss......ss..ss......"
+            ],
+            "eyes": {
+              "closed": [
+                {
+                  "x": 7,
+                  "y": 4,
+                  "rows": [
+                    " cc          cc ",
+                    " cc          cc ",
+                    " cc          cc ",
+                    "e              e"
+                  ]
+                }
+              ],
+              "tired": [
+                {
+                  "x": 8,
+                  "y": 4,
+                  "rows": [
+                    "cc          cc",
+                    "cc          cc"
+                  ]
+                }
+              ],
+              "happy": [
+                {
+                  "x": 6,
+                  "y": 4,
+                  "rows": [
+                    "  cc          cc  ",
+                    "                  ",
+                    " ecce        ecce ",
+                    "e cc e      e cc e"
+                  ]
+                }
+              ]
+            },
+            "hats": {
+              "navidad": [
+                {
+                  "x": 5,
+                  "y": -6,
+                  "rows": [
+                    ".....3331111........",
+                    "...33111111112......",
+                    "..3311111111122.44..",
+                    ".3311111111111224444",
+                    ".3111111111111122445",
+                    "31111111111111122.55",
+                    "44444444444444444444",
+                    "55444444444444444455"
+                  ]
+                }
+              ]
+            },
+            "moves": {
+              "saludo": [
+                {
+                  "x": 24,
+                  "y": 2,
+                  "rows": [
+                    "  hh ",
+                    "  hh ",
+                    "  cs ",
+                    "  cs ",
+                    "  cs ",
+                    "  cs ",
+                    "  ss ",
+                    "s....",
+                    "s...."
+                  ]
+                }
+              ],
+              "tecleoD": [
+                {
+                  "x": 24,
+                  "y": 7,
+                  "rows": [
+                    "chhhh",
+                    " cccs",
+                    " sss ",
+                    "s...."
+                  ]
+                }
+              ],
+              "tecleoI": [
+                {
+                  "x": 1,
+                  "y": 7,
+                  "rows": [
+                    "hhhh",
+                    "cccc",
+                    "ssss",
+                    "...."
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "faro": {
+        "rows": [
+          "........Rr........",
+          ".......RRrr.......",
+          ".....RRRrrrrd.....",
+          "...RRRrrrrrrrdd...",
+          "...NNNNNNNNNnnn...",
+          "...NYYYyyyyyyqn...",
+          "...NYeeyyyyeeqn...",
+          "...NYeeyyyyeeqn...",
+          "...Nypyyeeyypqn...",
+          "..NNNNNNNNNNNnnn..",
+          "....nnnnnnnnnn....",
+          "....wwwwwwwwws....",
+          "....wwwwwwwwss....",
+          "....Rrrrrrrrrd....",
+          "...RRrrrrrrrrdd...",
+          "...wwwwwwwwwwss...",
+          "...wwwwwwwwwwss...",
+          "...nnn......nnn..."
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 5,
+              "y": 6,
+              "rows": [
+                "yy",
+                "ee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "yy",
+                "ee"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 5,
+              "y": 6,
+              "rows": [
+                "pp",
+                "ee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "pp",
+                "ee"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 4,
+              "y": 6,
+              "rows": [
+                " ee ",
+                "eyye"
+              ]
+            },
+            {
+              "x": 10,
+              "y": 6,
+              "rows": [
+                " ee ",
+                "eyye"
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 3,
+              "y": -3,
+              "rows": [
+                "    33111      ",
+                "  331111112    ",
+                " 33111111122   ",
+                " 3111111112 44 ",
+                "331111111122445",
+                "31111111111124 ",
+                "4444444444455  ",
+                "5555555555555  "
+              ]
+            }
+          ]
+        },
+        "off": {"Y": "N", "p": "N", "q": "n", "y": "N"},
+        "palette": "mascota.faro",
+        "waist": 12,
+        "spyglass": [4, -15],
+        "arms": {
+          "half": [
+            {
+              "x": 15,
+              "y": 6,
+              "rows": [
+                "    ww ",
+                "   wwws",
+                "  Nwws ",
+                "NNn    "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 15,
+              "y": 2,
+              "rows": [
+                "   ww ",
+                "  wwws",
+                "  wwws",
+                "   ws ",
+                "   Nn ",
+                "   Nn ",
+                "  Nn  ",
+                "NNn   "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            "......Rr......",
+            "....RRrrrd....",
+            "..RRRrrrrrdd..",
+            ".NNNNNNNNnnnn.",
+            ".NYYYyyyyyyqn.",
+            ".NYYeyyyyeyqn.",
+            ".NYyeyyyyeyqn.",
+            ".Nypyyeeyypqn.",
+            "NNNNNNNNNNnnnn",
+            "..wwwwwwwwws..",
+            "..RRrrrrrrdd..",
+            "..wwwwwwwwss.."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 3,
+                "y": 5,
+                "rows": [
+                  " y ",
+                  "eee"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 5,
+                "rows": [
+                  " y ",
+                  "eee"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 4,
+                "y": 5,
+                "rows": [
+                  "y ",
+                  "ee"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 5,
+                "rows": [
+                  " y",
+                  "ee"
+                ]
+              }
+            ],
+            "happy": [
+              {
+                "x": 3,
+                "y": 5,
+                "rows": [
+                  " e ",
+                  "eye"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 5,
+                "rows": [
+                  " e ",
+                  "eye"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 1,
+                "y": -2,
+                "rows": [
+                  "   3311     ",
+                  "  31111244  ",
+                  " 3111111244 ",
+                  "444444444444",
+                  "555555555555"
+                ]
+              }
+            ]
+          },
+          "off": {"Y": "N", "p": "N", "q": "n", "y": "N"}
+        }
+      },
+      "lince": {
+        "rows": [
+          ".e..............e.",
+          ".ee............ee.",
+          ".eaa..........aae.",
+          ".lapa.llaadd.apad.",
+          ".lappalassadappad.",
+          "..laasaassaasaad..",
+          "..laaaaaaaaaaaad..",
+          "..lccccaaaaccccd..",
+          "..ceeecaaaaceeec..",
+          ".ccyeycaaaacyeycc.",
+          "cccyeyccccccyeyccc",
+          ".ccccccckkccccccc.",
+          "c.cccccceecccccc.c",
+          "..csccecccceccsc..",
+          "....laccccccad....",
+          "...lsaccccccasd...",
+          "...laaccccccaad...",
+          "...cccaccccaccc..."
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 4,
+              "y": 8,
+              "rows": [
+                "ccc",
+                "ccc",
+                "eee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "rows": [
+                "ccc",
+                "ccc",
+                "eee"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 4,
+              "y": 8,
+              "rows": [
+                "ccc",
+                "eee",
+                "yey"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "rows": [
+                "ccc",
+                "eee",
+                "yey"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 4,
+              "y": 8,
+              "rows": [
+                "ccc",
+                "cec",
+                "ece"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "rows": [
+                "ccc",
+                "cec",
+                "ece"
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 4,
+              "y": -3,
+              "rows": [
+                "   331    ",
+                "  31112   ",
+                " 3111122  ",
+                " 311112 44",
+                "4444444444",
+                " 54444445 "
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.lince",
+        "waist": 15,
+        "spyglass": [4, -13],
+        "arms": {
+          "half": [
+            {
+              "x": 14,
+              "y": 10,
+              "rows": [
+                "     cc",
+                "    aac",
+                "   aad ",
+                "  aad  ",
+                "aaad   "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 14,
+              "y": 6,
+              "rows": [
+                "    cc ",
+                "    ccc",
+                "    aad",
+                "    aad",
+                "    aad",
+                "    aad",
+                "   aad ",
+                "  aad  ",
+                "aaad   "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            "e............e",
+            "ea..........ae",
+            "lpa.llaadd.apd",
+            "lppalassadappd",
+            ".laasaaaasaad.",
+            ".lcccaaaacccd.",
+            ".ceeecaaceeec.",
+            "ccyeyccccyeycc",
+            "cccccckkcccccc",
+            ".ccccceeccccc.",
+            "..lceccccecd..",
+            "..ccaccccacc.."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 2,
+                "y": 6,
+                "rows": [
+                  "ccc",
+                  "eee"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 6,
+                "rows": [
+                  "ccc",
+                  "eee"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 2,
+                "y": 6,
+                "rows": [
+                  "ccc",
+                  "eee",
+                  " y "
+                ]
+              },
+              {
+                "x": 9,
+                "y": 6,
+                "rows": [
+                  "ccc",
+                  "eee",
+                  " y "
+                ]
+              }
+            ],
+            "happy": [
+              {
+                "x": 2,
+                "y": 6,
+                "rows": [
+                  "cec",
+                  "ece"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 6,
+                "rows": [
+                  "cec",
+                  "ece"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 2,
+                "y": -2,
+                "rows": [
+                  "..3311....",
+                  ".31111244.",
+                  "3111111244",
+                  "4444444444",
+                  "5444444445"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "marineiro": {
+        "rows": [
+          ".b..............d.",
+          ".bb............bd.",
+          ".lbbbllllllbbbbbd.",
+          ".lbbbbblbbbbbbbbd.",
+          ".bbffffbbbbffffbd.",
+          ".bffYyffbbffYyffd.",
+          ".bfYweyffffYweyfd.",
+          ".bfyeeyfkkfyeeyfd.",
+          ".bffyyffkkffyyffd.",
+          ".bbffffbKKbffffbd.",
+          "lbbbbbbffffbbbbbbd",
+          "lbdbbgfgffgfgbdbbd",
+          "lbdbbfgffffgfbdbbd",
+          "lbdbbffgffgffbdbbd",
+          ".bdbbfffggfffbdbd.",
+          "..bbbbffffffbbbd..",
+          "....kkk....kkk...."
+        ],
+        "over": [
+          {
+            "x": 0,
+            "y": 0,
+            "rows": [
+              "..................",
+              ".................."
+            ]
+          },
+          {
+            "x": -1,
+            "y": 2,
+            "rows": [
+              " AAAAaaaaaaaaaaaaqq ",
+              "AAaaaaaaaaaaaaaaaaqq",
+              "QQ                QQ"
+            ]
+          },
+          {
+            "x": 3,
+            "y": -3,
+            "rows": [
+              "   AAAaaa   ",
+              " AAAaaaaaaq ",
+              "AAaaaaaaaaqq",
+              "Aaaaaaaaaaaq",
+              "qqqqqqqqqqqq"
+            ]
+          }
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 3,
+              "y": 5,
+              "rows": [
+                "bbbb",
+                "bbbb",
+                "ebbe",
+                "feef"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 5,
+              "rows": [
+                "bbbb",
+                "bbbb",
+                "ebbe",
+                "feef"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 3,
+              "y": 5,
+              "rows": [
+                "bbbb",
+                "eeee",
+                "yeey"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 5,
+              "rows": [
+                "bbbb",
+                "eeee",
+                "yeey"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 3,
+              "y": 5,
+              "rows": [
+                "ffff",
+                "feef",
+                "effe",
+                "ffff"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 5,
+              "rows": [
+                "ffff",
+                "feef",
+                "effe",
+                "ffff"
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 0,
+              "y": 0,
+              "rows": [
+                "..................",
+                ".................."
+              ]
+            },
+            {
+              "x": -1,
+              "y": 2,
+              "rows": [
+                " 444444444444444445 ",
+                "44444444444444444455",
+                "55                55"
+              ]
+            },
+            {
+              "x": 3,
+              "y": -3,
+              "rows": [
+                "   333111   ",
+                " 3331111112 ",
+                "331111111122",
+                "311111111112",
+                "222222222222"
+              ]
+            },
+            {
+              "x": 7,
+              "y": -5,
+              "rows": [
+                " 44 ",
+                "4445"
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.marineiro",
+        "waist": 12,
+        "spyglass": [4, -15],
+        "arms": {
+          "half": [
+            {
+              "x": 16,
+              "y": 10,
+              "rows": [
+                "bbbd",
+                "bbd ",
+                "d.  ",
+                "d.  ",
+                "..  "
+              ]
+            },
+            {
+              "x": 18,
+              "y": 6,
+              "rows": [
+                "  lbd",
+                " lbbd",
+                "lbbd ",
+                "bbd  "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 16,
+              "y": 10,
+              "rows": [
+                "bbbd",
+                "bbd ",
+                "d.  ",
+                "d.  ",
+                "..  "
+              ]
+            },
+            {
+              "x": 18,
+              "y": 2,
+              "rows": [
+                " lb ",
+                "lbbd",
+                "lbbd",
+                "lbbd",
+                "lbbd",
+                "lbbd",
+                "bbd ",
+                "bbd "
+              ]
+            }
+          ]
+        },
+        "icon": [
+          {
+            "x": -1,
+            "y": 3,
+            "rows": ["."]
+          },
+          {
+            "x": -1,
+            "y": 4,
+            "rows": ["."]
+          },
+          {
+            "x": 18,
+            "y": 3,
+            "rows": ["."]
+          },
+          {
+            "x": 18,
+            "y": 4,
+            "rows": ["."]
+          }
+        ],
+        "mini": {
+          "rows": [
+            "....AAaaaa....",
+            "...AAaaaaaq...",
+            "...qqqqqqqq...",
+            "AAAaaaaaaaaaqq",
+            "bfYyyfbbfYyyfd",
+            "bfyeyfkkfyeyfd",
+            "bfyyyfkkfyyyfd",
+            "bbfffbKKbfffbd",
+            "bbbbbffffbbbbd",
+            "bdbbgffffgbbdd",
+            ".bbbbffffbbbd.",
+            "...kk....kk..."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 2,
+                "y": 4,
+                "rows": [
+                  "bbb",
+                  "bbb",
+                  "eee"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 4,
+                "rows": [
+                  "bbb",
+                  "bbb",
+                  "eee"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 2,
+                "y": 4,
+                "rows": [
+                  "bbb",
+                  "eee",
+                  "yey"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 4,
+                "rows": [
+                  "bbb",
+                  "eee",
+                  "yey"
+                ]
+              }
+            ],
+            "happy": [
+              {
+                "x": 2,
+                "y": 4,
+                "rows": [
+                  "fff",
+                  "fef",
+                  "efe"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 4,
+                "rows": [
+                  "fff",
+                  "fef",
+                  "efe"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 0,
+                "y": 0,
+                "rows": [
+                  "    331111    ",
+                  "   33111112   ",
+                  "   22222222   ",
+                  "44444444444455"
+                ]
+              },
+              {
+                "x": 6,
+                "y": -2,
+                "rows": [
+                  "44",
+                  "45"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "meiga": {
+        "rows": [
+          "...........Vvx....",
+          ".........VVvxx....",
+          ".......VVvvx......",
+          "......VVvvvx......",
+          ".....VVvvvvvx.....",
+          "....VVvvvvvvvx....",
+          "....bbbbbbbbbB....",
+          "VVVVvvvvvvvvvvvxxx",
+          "..HhSSSSSSSSSShj..",
+          "..HhsssssssssShj..",
+          "..Hhseesssseeshj..",
+          "..Hhseesssseeshj..",
+          "..Hhpssssssssphj..",
+          "..Hhhsssssssshhj..",
+          "...hVVvvbbvvxxj...",
+          "...VVvvvvvvvvxx...",
+          "..VVvvvvvvvvvvxx..",
+          "....xxx....xxx...."
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 4,
+              "y": 10,
+              "rows": [
+                " ss",
+                "eee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 10,
+              "rows": [
+                "ss ",
+                "eee"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 4,
+              "y": 10,
+              "rows": [
+                " SS",
+                "eee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 10,
+              "rows": [
+                "SS ",
+                "eee"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 4,
+              "y": 10,
+              "rows": [
+                " ee",
+                "ess"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 10,
+              "rows": [
+                "ee ",
+                "sse"
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 0,
+              "y": -1,
+              "rows": [
+                "             44   ",
+                "           34445  ",
+                "         3112455  ",
+                "       331112     ",
+                "      331112      ",
+                "     33111112     ",
+                "    3311111112    ",
+                " 4444444444444444 ",
+                "444444444444444455"
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.meiga",
+        "waist": 15,
+        "spyglass": [4, -13],
+        "arms": {
+          "half": [
+            {
+              "x": 15,
+              "y": 11,
+              "rows": [
+                "    ss",
+                "  VvvS",
+                " Vvx  ",
+                "vvx   "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 15,
+              "y": 8,
+              "rows": [
+                "   ss",
+                "   sS",
+                "  Vvx",
+                "  Vvx",
+                "  Vx ",
+                "  vx ",
+                " vx  ",
+                "vx   "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            "........Vvx...",
+            "......VVvx....",
+            ".....VVvvx....",
+            "....bbbbbbB...",
+            "VVVvvvvvvvvxxx",
+            "..hSSSSSSSSh..",
+            "..hsessssesh..",
+            "..hsessssesh..",
+            "..hpsssssspj..",
+            "..hhsssssshj..",
+            "...VVvbbvxx...",
+            "..VVvvvvvvxx.."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 3,
+                "y": 6,
+                "rows": [
+                  " s ",
+                  "eee"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 6,
+                "rows": [
+                  " s ",
+                  "eee"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 4,
+                "y": 6,
+                "rows": [
+                  "s ",
+                  "ee"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 6,
+                "rows": [
+                  " s",
+                  "ee"
+                ]
+              }
+            ],
+            "happy": [
+              {
+                "x": 3,
+                "y": 6,
+                "rows": [
+                  " e ",
+                  "ese"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 6,
+                "rows": [
+                  " e ",
+                  "ese"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 9,
+                "y": -1,
+                "rows": [
+                  "44",
+                  "44",
+                  "  "
+                ]
+              },
+              {
+                "x": 5,
+                "y": 1,
+                "rows": [
+                  "  33",
+                  " 311",
+                  "33112"
+                ]
+              },
+              {
+                "x": 0,
+                "y": 4,
+                "rows": ["44444444444444"]
+              }
+            ]
+          }
+        }
+      },
+      "moucho": {
+        "rows": [
+          ".b..............d.",
+          ".bb............bd.",
+          ".lbbbllllllbbbbbd.",
+          ".lbbbbblbbbbbbbbd.",
+          ".bbffffbbbbffffbd.",
+          ".bffYyffbbffYyffd.",
+          ".bfYweyffffYweyfd.",
+          ".bfyeeyfkkfyeeyfd.",
+          ".bffyyffkkffyyffd.",
+          ".bbffffbKKbffffbd.",
+          "lbbbbbbffffbbbbbbd",
+          "lbdbbgfgffgfgbdbbd",
+          "lbdbbfgffffgfbdbbd",
+          "lbdbbffgffgffbdbbd",
+          ".bdbbfffggfffbdbd.",
+          "..bbbbffffffbbbd..",
+          "....kkk....kkk...."
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 3,
+              "y": 5,
+              "rows": [
+                "bbbb",
+                "bbbb",
+                "ebbe",
+                "feef"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 5,
+              "rows": [
+                "bbbb",
+                "bbbb",
+                "ebbe",
+                "feef"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 3,
+              "y": 5,
+              "rows": [
+                "bbbb",
+                "eeee",
+                "yeey"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 5,
+              "rows": [
+                "bbbb",
+                "eeee",
+                "yeey"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 3,
+              "y": 5,
+              "rows": [
+                "ffff",
+                "feef",
+                "effe",
+                "ffff"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 5,
+              "rows": [
+                "ffff",
+                "feef",
+                "effe",
+                "ffff"
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 3,
+              "y": -5,
+              "rows": [
+                "    33111    ",
+                "   3111111   ",
+                "  31111112   ",
+                "  31111122 4 ",
+                " 31111112 444",
+                " 311111112 45",
+                "4444444444445",
+                "5444444444455"
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.moucho",
+        "waist": 12,
+        "spyglass": [4, -15],
+        "arms": {
+          "half": [
+            {
+              "x": 16,
+              "y": 10,
+              "rows": [
+                "bbbd",
+                "bbd ",
+                "d.  ",
+                "d.  ",
+                "..  "
+              ]
+            },
+            {
+              "x": 18,
+              "y": 6,
+              "rows": [
+                "  lbd",
+                " lbbd",
+                "lbbd ",
+                "bbd  "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 16,
+              "y": 10,
+              "rows": [
+                "bbbd",
+                "bbd ",
+                "d.  ",
+                "d.  ",
+                "..  "
+              ]
+            },
+            {
+              "x": 18,
+              "y": 2,
+              "rows": [
+                " lb ",
+                "lbbd",
+                "lbbd",
+                "lbbd",
+                "lbbd",
+                "lbbd",
+                "bbd ",
+                "bbd "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            "b............d",
+            "bb..llllll..bd",
+            "lbbbbbbbbbbbbd",
+            "bfYyyfbbfYyyfd",
+            "bfyeyfkkfyeyfd",
+            "bfyyyfkkfyyyfd",
+            "bbfffbKKbfffbd",
+            "bbbbbffffbbbbd",
+            "bdbbgffffgbbdd",
+            "bdbbfgffgfbbdd",
+            ".bbbbffffbbbd.",
+            "...kk....kk..."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 2,
+                "y": 3,
+                "rows": [
+                  "bbb",
+                  "bbb",
+                  "eee"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 3,
+                "rows": [
+                  "bbb",
+                  "bbb",
+                  "eee"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 2,
+                "y": 3,
+                "rows": [
+                  "bbb",
+                  "eee",
+                  "yey"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 3,
+                "rows": [
+                  "bbb",
+                  "eee",
+                  "yey"
+                ]
+              }
+            ],
+            "happy": [
+              {
+                "x": 2,
+                "y": 3,
+                "rows": [
+                  "fff",
+                  "fef",
+                  "efe"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 3,
+                "rows": [
+                  "fff",
+                  "fef",
+                  "efe"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 2,
+                "y": -3,
+                "rows": [
+                  "..3311....",
+                  ".31111244.",
+                  "3111111244",
+                  "4444444444",
+                  "5444444445"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "ollo": {
+        "rows": [
+          ".........dddd.....",
+          "........d...Yy....",
+          "........d...yq....",
+          ".....TTTTtttt.....",
+          "...TTTttttttttd...",
+          "..TTttwwwwwwttdd..",
+          "..Tttwwwwwwwwttd..",
+          ".TTtwwwIIiiwwwtdd.",
+          ".TttwwIIeeiiwwttd.",
+          ".TttwwIweeeiwwttd.",
+          ".Tttwwieeeeiwwttd.",
+          ".TttWwiieeiiwWttd.",
+          "..tttWWiiiiWWttd..",
+          "..ttttWWWWWWttdd..",
+          "...tttttttttddd...",
+          ".....ttttdddd.....",
+          "....dd......dd...."
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 4,
+              "y": 5,
+              "rows": [
+                "  tttttt  ",
+                " tttttttt ",
+                "tttttttttt",
+                "tttttttttt",
+                "tttttttttt",
+                "etttttttte",
+                "teetttteet",
+                " tteeeett ",
+                "  tttttt  "
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 4,
+              "y": 5,
+              "rows": [
+                "  tttttt  ",
+                " tttttttt ",
+                "dddddddddd",
+                "eeeeeeeeee"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 4,
+              "y": 9,
+              "rows": [
+                "wwIweeeiww",
+                "wttttttttw",
+                "tttttttttt",
+                " tttttttt ",
+                "  tttttt  "
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 3,
+              "y": 0,
+              "rows": [
+                "     ....... ",
+                "     ....... ",
+                "     ....... ",
+                "4444444444445",
+                " 55555555555 "
+              ]
+            },
+            {
+              "x": 4,
+              "y": -3,
+              "rows": [
+                "   33111    ",
+                "  3111111   ",
+                " 31111112   ",
+                " 31111122 4 ",
+                "31111112 444",
+                "311111112 45"
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.ollo",
+        "waist": 14,
+        "spyglass": [3, -13],
+        "arms": {
+          "half": [
+            {
+              "x": 17,
+              "y": 7,
+              "rows": [
+                "   Tt ",
+                "  Tttd",
+                " tttd ",
+                "td    "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 17,
+              "y": 3,
+              "rows": [
+                "  Tt ",
+                " Tttd",
+                " Tttd",
+                "  td ",
+                "  td ",
+                " ttd ",
+                " td  ",
+                "td   "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            "......dddYy...",
+            "......d..yq...",
+            "...TTTttttt...",
+            "..TTtttttttd..",
+            ".TTtwwwwwwttd.",
+            ".TtwwIIiiwwtd.",
+            ".TtwIweeeiwtd.",
+            ".TtwIeeeeiwtd.",
+            ".TtWwieeiwWtd.",
+            "..ttWWWWWWtd..",
+            "...ttttttdd...",
+            "....dd..dd...."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 3,
+                "y": 4,
+                "rows": [
+                  " tttttt ",
+                  "tttttttt",
+                  "tttttttt",
+                  "etttttte",
+                  "teeeeeet",
+                  " tttttt "
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 3,
+                "y": 4,
+                "rows": [
+                  " tttttt ",
+                  "dddddddd",
+                  "eeeeeeee"
+                ]
+              }
+            ],
+            "happy": [
+              {
+                "x": 3,
+                "y": 7,
+                "rows": [
+                  "wIweeeiw",
+                  "wttttttw",
+                  " tttttt "
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 6,
+                "y": 0,
+                "rows": [
+                  ".....",
+                  "....."
+                ]
+              },
+              {
+                "x": 2,
+                "y": -2,
+                "rows": [
+                  "..3311....",
+                  ".31111244.",
+                  "3111111244",
+                  "4444444444",
+                  "5444444445"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "torre": {
+        "rows": [
+          ".LLLL..LLLL..LLLL.",
+          ".LccS..LccS..LccS.",
+          ".LccSLLLccSLLLccS.",
+          ".LccccccccccccccS.",
+          "..SSSSSSSSSSSSSS..",
+          "..LccccccccccccS..",
+          "..LcYyyccccYyycS..",
+          "..LcyweccccywecS..",
+          "..LcyeeccccyeecS..",
+          "..LpccccccccccpS..",
+          "..LcjjcccccccjjS..",
+          "..LccccdddDccccS..",
+          "..LMccddddDDcjjS..",
+          "..mMmcdddkDDcccS..",
+          ".mMmMcddddDDccccS.",
+          ".LmcccddddDDccccS.",
+          "...SSS......SSS..."
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 4,
+              "y": 6,
+              "rows": [
+                "SSS",
+                "SSS",
+                "eee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "SSS",
+                "SSS",
+                "eee"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 4,
+              "y": 6,
+              "rows": [
+                "SSS",
+                "eee",
+                "yee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "SSS",
+                "eee",
+                "yee"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 4,
+              "y": 6,
+              "rows": [
+                "ccc",
+                "cec",
+                "ece"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "ccc",
+                "cec",
+                "ece"
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 0,
+              "y": -5,
+              "rows": [
+                "      33111       ",
+                "    33111111      ",
+                "   3311111112     ",
+                "  331111111122    ",
+                "  3111111111 22   ",
+                " 31111111112  444 ",
+                " 44444444444444445",
+                "444444444444444455",
+                " 5555555555555555 "
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.torre",
+        "waist": 10,
+        "spyglass": [4, -13],
+        "arms": {
+          "half": [
+            {
+              "x": 16,
+              "y": 6,
+              "rows": [
+                "   LLS",
+                "   LcS",
+                "  LcS ",
+                "LccS  ",
+                "cS    "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 16,
+              "y": 1,
+              "rows": [
+                "   LL ",
+                "  LccS",
+                "  LccS",
+                "   cS ",
+                "   cS ",
+                "   cS ",
+                "  LcS ",
+                " LcS  ",
+                "LcS   ",
+                "cS    "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            "LLLL.LLLL.LLLL",
+            "LccS.LccS.LccS",
+            "LccSLLccSLLccS",
+            "LccccccccccccS",
+            ".SSSSSSSSSSSS.",
+            ".LcYyccccYycS.",
+            ".LcyeccccyecS.",
+            ".LcyeccccyecS.",
+            ".LccccccccccS.",
+            ".LccccddDcccS.",
+            ".LcjccddDcccS.",
+            ".LcccddddDccS."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 3,
+                "y": 5,
+                "rows": [
+                  "SS",
+                  "SS",
+                  "ee"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 5,
+                "rows": [
+                  "SS",
+                  "SS",
+                  "ee"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 3,
+                "y": 5,
+                "rows": [
+                  "SS",
+                  "ee"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 5,
+                "rows": [
+                  "SS",
+                  "ee"
+                ]
+              }
+            ],
+            "happy": [
+              {
+                "x": 3,
+                "y": 5,
+                "rows": [
+                  "cc",
+                  "ee",
+                  "cc"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 5,
+                "rows": [
+                  "cc",
+                  "ee",
+                  "cc"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 0,
+                "y": -3,
+                "rows": [
+                  "    33111     ",
+                  "  3311111112  ",
+                  " 331111111122 ",
+                  "44444444444444",
+                  "55555555555555"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "trasno": {
+        "rows": [
+          ".............HHx....",
+          "...........HHhhxx...",
+          ".........HHhhx..x...",
+          "........Hhhhx.......",
+          "......HHhhhhhx......",
+          ".....HHhhhhhhhx.....",
+          "....bbbbbbbbbbbB....",
+          "GG..GGggggggggdd..dd",
+          "GpgGGggggggggggddgpd",
+          ".Gpgwwwggggggwwwgpd.",
+          "..ggweeggggggeewgd..",
+          "....weeggggggeew....",
+          "....gpgggddgggpd....",
+          ".....eggggggggee....",
+          "......eewweeed......",
+          ".....GTTttttuud.....",
+          "....gg.bbbbbb.dd....",
+          "......tt....uu......"
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 4,
+              "y": 9,
+              "rows": [
+                "ggg",
+                "ggg",
+                "eee"
+              ]
+            },
+            {
+              "x": 13,
+              "y": 9,
+              "rows": [
+                "ggg",
+                "ggg",
+                "eee"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 4,
+              "y": 9,
+              "rows": [
+                "ggg",
+                "eee",
+                "wee"
+              ]
+            },
+            {
+              "x": 13,
+              "y": 9,
+              "rows": [
+                "ggg",
+                "eee",
+                "eew"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 4,
+              "y": 9,
+              "rows": [
+                "geg",
+                "ege",
+                "ggg"
+              ]
+            },
+            {
+              "x": 13,
+              "y": 9,
+              "rows": [
+                "geg",
+                "ege",
+                "ggg"
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 4,
+              "y": 5,
+              "rows": [
+                "444444444444",
+                "444444444445",
+                "555555555555"
+              ]
+            },
+            {
+              "x": 12,
+              "y": -1,
+              "rows": [
+                " 44 ",
+                "4444",
+                "4445",
+                " 455"
+              ]
+            },
+            {
+              "x": 16,
+              "y": 1,
+              "rows": [
+                "..",
+                ".."
+              ]
+            }
+          ]
+        },
+        "palette": "mascota.trasno",
+        "waist": 15,
+        "spyglass": [5, -13],
+        "arms": {
+          "half": [
+            {
+              "x": 15,
+              "y": 12,
+              "rows": [
+                "    Ggd",
+                "   ggg ",
+                "  gd   ",
+                "ggd    "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 15,
+              "y": 10,
+              "rows": [
+                "     Gg",
+                "    Ggd",
+                "    gg ",
+                "   gd  ",
+                "  gd   ",
+                "ggd    "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            "........HHx...",
+            "......HHhx.x..",
+            "....HHhhhx....",
+            "...bbbbbbbB...",
+            "G..Gggggggd..d",
+            "GgGgggggggggdd",
+            ".pgwwggggwwdp.",
+            "..gweggggewd..",
+            "..ggggddgggd..",
+            "...geewweed...",
+            "...TTttttuu...",
+            "....tt..uu...."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 2,
+                "y": 6,
+                "rows": [
+                  " gg ",
+                  "geeg"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 6,
+                "rows": [
+                  " gg ",
+                  "geeg"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 3,
+                "y": 6,
+                "rows": ["gg"]
+              },
+              {
+                "x": 9,
+                "y": 6,
+                "rows": ["gg"]
+              }
+            ],
+            "happy": [
+              {
+                "x": 2,
+                "y": 6,
+                "rows": [
+                  " ee ",
+                  "egge"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 6,
+                "rows": [
+                  " ee ",
+                  "egge"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 11,
+                "y": 0,
+                "rows": [
+                  "44",
+                  "44"
+                ]
+              },
+              {
+                "x": 3,
+                "y": 3,
+                "rows": ["444444444"]
+              }
+            ]
+          }
+        }
+      },
+      "vagalume": {
+        "rows": [
+          "..yq..........yq..",
+          "...d..........d...",
+          "...dd.AAAAaa.dd...",
+          "....dAAAaaaadd....",
+          "...AAAaaaaaaaad...",
+          "..AAaaaaaaaaaadd..",
+          "..Aawwwaaaawwwad..",
+          "..Aaweeaaaaweead..",
+          "..Aaweeaaaaweead..",
+          "..Aawwwaaaawwwad..",
+          "..Aapaaeaaeaapdd..",
+          "...aaaaaeeaaadd...",
+          ".....aaaaaadd.....",
+          ".....YYyyyyyq.....",
+          ".....Yyyyyyyq.....",
+          ".....yyyyyyqq.....",
+          "......yyyqqQ......"
+        ],
+        "behind": [
+          {
+            "x": -3,
+            "y": 4,
+            "rows": [
+              "vv    ",
+              "vVvv  ",
+              "vvVVv ",
+              " vvVVv",
+              "  vvVV",
+              "   vvV",
+              "    vV"
+            ]
+          },
+          {
+            "x": 15,
+            "y": 4,
+            "rows": [
+              "    vv",
+              "  vvVv",
+              " vVVvv",
+              "vVVvv ",
+              "VVvv  ",
+              "Vvv   ",
+              "Vv    "
+            ]
+          }
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 4,
+              "y": 6,
+              "rows": [
+                "aaa",
+                "aaa",
+                "eee",
+                "aaa"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "aaa",
+                "aaa",
+                "eee",
+                "aaa"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 4,
+              "y": 6,
+              "rows": [
+                "ddd",
+                "eee",
+                "wee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "ddd",
+                "eee",
+                "wee"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 4,
+              "y": 6,
+              "rows": [
+                "aaa",
+                "aea",
+                "eae",
+                "aaa"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "aaa",
+                "aea",
+                "eae",
+                "aaa"
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 2,
+              "y": 0,
+              "rows": [
+                "..",
+                "..",
+                "..."
+              ]
+            },
+            {
+              "x": 14,
+              "y": 0,
+              "rows": [
+                "..",
+                ".."
+              ]
+            },
+            {
+              "x": 13,
+              "y": 2,
+              "rows": [".."]
+            },
+            {
+              "x": 3,
+              "y": -4,
+              "rows": [
+                "    33111    ",
+                "   3111111   ",
+                "  31111112   ",
+                "  31111122 4 ",
+                " 31111112 444",
+                " 311111112 45",
+                "4444444444445",
+                "5444444444455"
+              ]
+            }
+          ]
+        },
+        "off": {"Y": "q", "q": "Q", "y": "Q"},
+        "palette": "mascota.vagalume",
+        "waist": 11,
+        "spyglass": [4, -13],
+        "arms": {
+          "half": [
+            {
+              "x": 15,
+              "y": 8,
+              "rows": [
+                "    Aa",
+                "   Aad",
+                "  ad  ",
+                "aad   "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 15,
+              "y": 5,
+              "rows": [
+                "   Aa ",
+                "   Aad",
+                "   Aad",
+                "   ad ",
+                "   ad ",
+                "  ad  ",
+                "aad   "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            ".yq........yq.",
+            "..d........d..",
+            "..d.AAAaaa.d..",
+            "v..AAaaaaad..v",
+            "vV.Aaaaaaad.Vv",
+            "vVvAwwaawwdvVv",
+            ".vVAweaawedVv.",
+            "..vAaaaaaadv..",
+            "...aaaeeadd...",
+            "....YYyyyq....",
+            "....Yyyyyq....",
+            ".....yyqq....."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 4,
+                "y": 5,
+                "rows": [
+                  "aa",
+                  "ee"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 5,
+                "rows": [
+                  "aa",
+                  "ee"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 4,
+                "y": 5,
+                "rows": ["dd"]
+              },
+              {
+                "x": 8,
+                "y": 5,
+                "rows": ["dd"]
+              }
+            ],
+            "happy": [
+              {
+                "x": 3,
+                "y": 5,
+                "rows": [
+                  " ee ",
+                  "eaae"
+                ]
+              },
+              {
+                "x": 7,
+                "y": 5,
+                "rows": [
+                  " ee ",
+                  "eaae"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 1,
+                "y": 0,
+                "rows": [
+                  "..",
+                  "..",
+                  ".."
+                ]
+              },
+              {
+                "x": 11,
+                "y": 0,
+                "rows": [
+                  "..",
+                  "..",
+                  ".."
+                ]
+              },
+              {
+                "x": 2,
+                "y": -2,
+                "rows": [
+                  "..3311....",
+                  ".31111244.",
+                  "3111111244",
+                  "4444444444",
+                  "5444444445"
+                ]
+              }
+            ]
+          },
+          "off": {"Y": "q", "q": "Q", "y": "Q"}
+        }
+      }
+    },
+    "builder": {
+      "inks": {
+        "I": "#5E7FB0",
+        "U": "#5A3722",
+        "W": "#D5CDE0",
+        "e": "#231526",
+        "i": "#2A3350",
+        "l": "#3A3346",
+        "o": "#2B1C33",
+        "u": "#8A5A35",
+        "v": "#CFEAF7",
+        "w": "#FFF8EC",
+        "y": "#C98A2E"
+      },
+      "ramps": {
+        "bottom": "bBc",
+        "extra": "aAn",
+        "hair": "hHk",
+        "hat": "gGq",
+        "skin": "sSzxr",
+        "top": "tTd"
+      },
+      "colors": {
+        "bottom": {
+          "amarillo": ["#F2BE3C", "#FFE07E", "#BC8A24"],
+          "azul": ["#3F78D2", "#6EA4F2", "#28509A"],
+          "blanco": ["#F2EFF4", "#FFFFFF", "#C5BFD0"],
+          "gris": ["#62748C", "#8B9DB3", "#3F4D62"],
+          "marino": ["#39435C", "#56658A", "#252C42"],
+          "marron": ["#8F6240", "#B5855C", "#633F28"],
+          "morado": ["#7D55BE", "#A881E2", "#563790"],
+          "naranja": ["#EC8433", "#FFAE62", "#B55C1F"],
+          "negro": ["#2B2E38", "#4A4F5C", "#191B23"],
+          "rojo": ["#D0413F", "#EF6F61", "#962A35"],
+          "rosa": ["#E57AA8", "#FBA9C9", "#B2507F"],
+          "turquesa": ["#2FA79B", "#6AD3C2", "#1C7479"],
+          "verde": ["#3F9D5B", "#6CC67E", "#286E44"]
+        },
+        "extra": {
+          "amarillo": ["#F2BE3C", "#FFE07E", "#BC8A24"],
+          "azul": ["#3F78D2", "#6EA4F2", "#28509A"],
+          "blanco": ["#F2EFF4", "#FFFFFF", "#C5BFD0"],
+          "gris": ["#62748C", "#8B9DB3", "#3F4D62"],
+          "marino": ["#39435C", "#56658A", "#252C42"],
+          "marron": ["#8F6240", "#B5855C", "#633F28"],
+          "morado": ["#7D55BE", "#A881E2", "#563790"],
+          "naranja": ["#EC8433", "#FFAE62", "#B55C1F"],
+          "negro": ["#2B2E38", "#4A4F5C", "#191B23"],
+          "rojo": ["#D0413F", "#EF6F61", "#962A35"],
+          "rosa": ["#E57AA8", "#FBA9C9", "#B2507F"],
+          "turquesa": ["#2FA79B", "#6AD3C2", "#1C7479"],
+          "verde": ["#3F9D5B", "#6CC67E", "#286E44"]
+        },
+        "hair": {
+          "azul": ["#4779D6", "#78A7F2", "#2D52A0"],
+          "blanco": ["#E9E6EE", "#FFFFFF", "#BDB8CA"],
+          "castano": ["#543829", "#7A543C", "#2C1D18"],
+          "gris": ["#9498A8", "#BFC3CF", "#6C7082"],
+          "marron": ["#8A5632", "#AF7748", "#5F3820"],
+          "morado": ["#8A5AC8", "#B489EA", "#613B96"],
+          "negro": ["#2E2A3A", "#4C4A62", "#1C1826"],
+          "pelirrojo": ["#CF5F2E", "#EE8A4C", "#96401F"],
+          "rosa": ["#EE7FB0", "#FFADCF", "#BC5385"],
+          "rubio": ["#E3B04B", "#F8D883", "#B47F2C"],
+          "verde": ["#4DAA6A", "#80D294", "#2F7A4B"]
+        },
+        "hat": {
+          "amarillo": ["#F2BE3C", "#FFE07E", "#BC8A24"],
+          "azul": ["#3F78D2", "#6EA4F2", "#28509A"],
+          "blanco": ["#F2EFF4", "#FFFFFF", "#C5BFD0"],
+          "gris": ["#62748C", "#8B9DB3", "#3F4D62"],
+          "marino": ["#39435C", "#56658A", "#252C42"],
+          "marron": ["#8F6240", "#B5855C", "#633F28"],
+          "morado": ["#7D55BE", "#A881E2", "#563790"],
+          "naranja": ["#EC8433", "#FFAE62", "#B55C1F"],
+          "negro": ["#2B2E38", "#4A4F5C", "#191B23"],
+          "rojo": ["#D0413F", "#EF6F61", "#962A35"],
+          "rosa": ["#E57AA8", "#FBA9C9", "#B2507F"],
+          "turquesa": ["#2FA79B", "#6AD3C2", "#1C7479"],
+          "verde": ["#3F9D5B", "#6CC67E", "#286E44"]
+        },
+        "skin": {
+          "azul": ["#7FB2E8", "#A9D2F7", "#5585C4", "#345A94", "#C98BC4"],
+          "canela": ["#C28552", "#D9A26E", "#9A6338", "#6E4223", "#BF6845"],
+          "castana": ["#7F4E31", "#9A6644", "#5E3721", "#3E2214", "#8A4330"],
+          "clara": ["#F6CBA8", "#FFE0C4", "#DDA27D", "#AC7052", "#F09A85"],
+          "cobriza": ["#A2683F", "#BD8357", "#7B4A2A", "#54301A", "#A5523A"],
+          "dorada": ["#DDA571", "#F0C292", "#BA7F4E", "#875531", "#D77F58"],
+          "melocoton": ["#EFC09A", "#FBD8B8", "#CF8F6C", "#9C6247", "#E68E72"],
+          "oscura": ["#5F3A28", "#7A5039", "#452818", "#2C180E", "#70362A"],
+          "porcelana": ["#FBE0CC", "#FFF0E2", "#E8B99E", "#B9806A", "#F7AFA0"],
+          "verde": ["#8FC46A", "#B4E08A", "#649A48", "#3F6E33", "#D98C7A"]
+        },
+        "top": {
+          "amarillo": ["#F2BE3C", "#FFE07E", "#BC8A24"],
+          "azul": ["#3F78D2", "#6EA4F2", "#28509A"],
+          "blanco": ["#F2EFF4", "#FFFFFF", "#C5BFD0"],
+          "gris": ["#62748C", "#8B9DB3", "#3F4D62"],
+          "marino": ["#39435C", "#56658A", "#252C42"],
+          "marron": ["#8F6240", "#B5855C", "#633F28"],
+          "morado": ["#7D55BE", "#A881E2", "#563790"],
+          "naranja": ["#EC8433", "#FFAE62", "#B55C1F"],
+          "negro": ["#2B2E38", "#4A4F5C", "#191B23"],
+          "rojo": ["#D0413F", "#EF6F61", "#962A35"],
+          "rosa": ["#E57AA8", "#FBA9C9", "#B2507F"],
+          "turquesa": ["#2FA79B", "#6AD3C2", "#1C7479"],
+          "verde": ["#3F9D5B", "#6CC67E", "#286E44"]
+        }
+      },
+      "colorOrder": {
+        "bottom": [
+          "negro",
+          "gris",
+          "blanco",
+          "rojo",
+          "naranja",
+          "amarillo",
+          "verde",
+          "turquesa",
+          "azul",
+          "marino",
+          "morado",
+          "rosa",
+          "marron"
+        ],
+        "extra": [
+          "negro",
+          "gris",
+          "blanco",
+          "rojo",
+          "naranja",
+          "amarillo",
+          "verde",
+          "turquesa",
+          "azul",
+          "marino",
+          "morado",
+          "rosa",
+          "marron"
+        ],
+        "hair": [
+          "negro",
+          "castano",
+          "marron",
+          "rubio",
+          "pelirrojo",
+          "gris",
+          "blanco",
+          "rosa",
+          "azul",
+          "verde",
+          "morado"
+        ],
+        "hat": [
+          "negro",
+          "gris",
+          "blanco",
+          "rojo",
+          "naranja",
+          "amarillo",
+          "verde",
+          "turquesa",
+          "azul",
+          "marino",
+          "morado",
+          "rosa",
+          "marron"
+        ],
+        "skin": [
+          "porcelana",
+          "clara",
+          "melocoton",
+          "dorada",
+          "canela",
+          "cobriza",
+          "castana",
+          "oscura",
+          "verde",
+          "azul"
+        ],
+        "top": [
+          "negro",
+          "gris",
+          "blanco",
+          "rojo",
+          "naranja",
+          "amarillo",
+          "verde",
+          "turquesa",
+          "azul",
+          "marino",
+          "morado",
+          "rosa",
+          "marron"
+        ]
+      },
+      "layers": ["bottom", "top", "extra", "face", "beard", "hair", "hat", "glasses"],
+      "slots": {
+        "beard": {
+          "order": ["ninguna", "dias", "bigote", "perilla", "barba", "larga"],
+          "options": {
+            "barba": {
+              "body": [
+                {
+                  "x": 3,
+                  "y": 7,
+                  "rows": [
+                    "h          k",
+                    "hhhhhhhhhhkk",
+                    "Hhhhhrrhhhhk",
+                    " Hhhhhhhhkk ",
+                    "  kkkkkkkk  "
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 1,
+                    "y": 5,
+                    "rows": [
+                      "h          k",
+                      "hhhhhhhhhhkk",
+                      "Hhhhhrrhhhhk",
+                      " Hhhhhhhhkk "
+                    ]
+                  }
+                ]
+              }
+            },
+            "bigote": {
+              "body": [
+                {
+                  "x": 6,
+                  "y": 8,
+                  "rows": [
+                    " hhhk ",
+                    "hh  hk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 4,
+                    "y": 6,
+                    "rows": [
+                      " hhhk ",
+                      "hh  hk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "dias": {
+              "body": [
+                {
+                  "x": 3,
+                  "y": 7,
+                  "rows": [
+                    "z          z",
+                    "zz        zz",
+                    "zzzzzxxzzzzz",
+                    ".zzzzzzzzzz."
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 1,
+                    "y": 5,
+                    "rows": [
+                      "z          z",
+                      "zz        zz",
+                      "zzzzzxxzzzzz",
+                      ".zzzzzzzzzz."
+                    ]
+                  }
+                ]
+              }
+            },
+            "larga": {
+              "body": [
+                {
+                  "x": 3,
+                  "y": 7,
+                  "rows": [
+                    "h          k",
+                    "hhhhhhhhhhkk",
+                    "Hhhhhrrhhhhk",
+                    "Hhhhhhhhhhkk",
+                    " Hhhhhhhhkk ",
+                    "  Hhhhhhkk  ",
+                    "   hhhhkk   ",
+                    "    hhk     "
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 1,
+                    "y": 5,
+                    "rows": [
+                      "h          k",
+                      "hhhhhhhhhhkk",
+                      "Hhhhhrrhhhhk",
+                      "Hhhhhhhhhhkk",
+                      " Hhhhhhhhkk ",
+                      "  hhhhhhkk  ",
+                      "   hhhkk    "
+                    ]
+                  }
+                ]
+              }
+            },
+            "ninguna": {"mini": {}},
+            "perilla": {
+              "body": [
+                {
+                  "x": 7,
+                  "y": 10,
+                  "rows": [
+                    "hhhk",
+                    " hk "
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 5,
+                    "y": 8,
+                    "rows": [
+                      "hhhk",
+                      " hk "
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "bottom": {
+          "order": ["pantalon", "corto", "falda"],
+          "options": {
+            "corto": {
+              "body": [
+                {
+                  "x": 5,
+                  "y": 17,
+                  "rows": ["Sss  ssz"]
+                }
+              ],
+              "mini": {}
+            },
+            "falda": {
+              "body": [
+                {
+                  "x": 5,
+                  "y": 15,
+                  "rows": ["Bbbbbbbc"]
+                },
+                {
+                  "x": 3,
+                  "y": 16,
+                  "rows": ["Bbbcbbcbbbcc"]
+                },
+                {
+                  "x": 5,
+                  "y": 17,
+                  "rows": ["Sss..ssz"]
+                }
+              ],
+              "mini": {}
+            },
+            "pantalon": {"mini": {}}
+          }
+        },
+        "extra": {
+          "order": ["nada", "mochila", "bufanda", "pajarita", "capa"],
+          "options": {
+            "bufanda": {
+              "body": [
+                {
+                  "x": 4,
+                  "y": 10,
+                  "rows": [
+                    "AAaaaaaaaa",
+                    "aAAaaaaann"
+                  ]
+                },
+                {
+                  "x": 10,
+                  "y": 12,
+                  "rows": [
+                    "Aan",
+                    "Aan",
+                    "n n"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 2,
+                    "y": 8,
+                    "rows": [
+                      "AAaaaaaaaa",
+                      "aAAaaaaann"
+                    ]
+                  },
+                  {
+                    "x": 8,
+                    "y": 10,
+                    "rows": [
+                      "Aan",
+                      "n n"
+                    ]
+                  }
+                ]
+              }
+            },
+            "capa": {
+              "body": [
+                {
+                  "x": 4,
+                  "y": 11,
+                  "rows": ["AAaa  aann"]
+                }
+              ],
+              "behind": [
+                {
+                  "x": 1,
+                  "y": 11,
+                  "rows": [
+                    ".AAaaaaaaaaaann.",
+                    "AAaaaaaaaaaaaann",
+                    "AAaaaaaaaaaaaann",
+                    "Aaaaaaaaaaaaaann",
+                    "Aaaaaaaaaaaaaann",
+                    "aaaaaaaaaaaaannn",
+                    "aannaaannaaannnn"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 2,
+                    "y": 9,
+                    "rows": ["AAaa  aann"]
+                  }
+                ],
+                "behind": [
+                  {
+                    "x": 0,
+                    "y": 9,
+                    "rows": [
+                      ".Aaaaaaaaaaan.",
+                      "Aaaaaaaaaaaann",
+                      "aaaaaaaaaaaann"
+                    ]
+                  }
+                ]
+              }
+            },
+            "mochila": {
+              "body": [
+                {
+                  "x": 5,
+                  "y": 11,
+                  "rows": [
+                    "A      a",
+                    "A      n",
+                    "A      n",
+                    "a      n"
+                  ]
+                }
+              ],
+              "behind": [
+                {
+                  "x": 2,
+                  "y": 10,
+                  "rows": [
+                    "..AAAAaaaaaa..",
+                    "AAaaaaaaaaaann",
+                    "Aaaaaaaaaaaaan",
+                    "Aaaaaaaaaaaann",
+                    "aaaaaaaaaaaann"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 3,
+                    "y": 9,
+                    "rows": [
+                      "A      a",
+                      "A      n",
+                      "a      n"
+                    ]
+                  }
+                ],
+                "behind": [
+                  {
+                    "x": 0,
+                    "y": 9,
+                    "rows": [
+                      "AAaaaaaaaaaann",
+                      "Aaaaaaaaaaaann",
+                      "aaaaaaaaaaaann"
+                    ]
+                  }
+                ]
+              }
+            },
+            "nada": {"mini": {}},
+            "pajarita": {
+              "body": [
+                {
+                  "x": 6,
+                  "y": 11,
+                  "rows": [
+                    "AannAn",
+                    "an  an"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 4,
+                    "y": 9,
+                    "rows": [
+                      "AannAn",
+                      "an  an"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "face": {
+          "order": ["normal", "pestanas", "cejas", "pecas"],
+          "options": {
+            "cejas": {
+              "body": [
+                {
+                  "x": 5,
+                  "y": 4,
+                  "rows": ["kk    kk"]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 3,
+                    "y": 2,
+                    "rows": ["kk    kk"]
+                  }
+                ]
+              }
+            },
+            "normal": {"mini": {}},
+            "pecas": {
+              "body": [
+                {
+                  "x": 4,
+                  "y": 8,
+                  "rows": ["z z"]
+                },
+                {
+                  "x": 11,
+                  "y": 8,
+                  "rows": ["z z"]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 2,
+                    "y": 6,
+                    "rows": ["z z"]
+                  },
+                  {
+                    "x": 9,
+                    "y": 6,
+                    "rows": ["z z"]
+                  }
+                ]
+              }
+            },
+            "pestanas": {
+              "body": [
+                {
+                  "x": 4,
+                  "y": 6,
+                  "rows": ["e"]
+                },
+                {
+                  "x": 13,
+                  "y": 6,
+                  "rows": ["e"]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 2,
+                    "y": 4,
+                    "rows": ["e"]
+                  },
+                  {
+                    "x": 11,
+                    "y": 4,
+                    "rows": ["e"]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "glasses": {
+          "order": ["ninguna", "redondas", "cuadradas", "sol"],
+          "options": {
+            "cuadradas": {
+              "front": [
+                {
+                  "x": 3,
+                  "y": 5,
+                  "rows": [
+                    "lllll  lllll",
+                    "lv  llll  vl",
+                    "lv  l  l  vl",
+                    "lllll  lllll"
+                  ]
+                }
+              ],
+              "mini": {
+                "front": [
+                  {
+                    "x": 1,
+                    "y": 3,
+                    "rows": [
+                      "lllll  lllll",
+                      "lv  llll  vl",
+                      "lv  l  l  vl",
+                      "lllll  lllll"
+                    ]
+                  }
+                ]
+              }
+            },
+            "ninguna": {"mini": {}},
+            "redondas": {
+              "front": [
+                {
+                  "x": 3,
+                  "y": 5,
+                  "rows": [
+                    " yyy    yyy ",
+                    "yv  yyyy  vy",
+                    "yv  y  y  vy",
+                    " yyy    yyy "
+                  ]
+                }
+              ],
+              "mini": {
+                "front": [
+                  {
+                    "x": 1,
+                    "y": 3,
+                    "rows": [
+                      " yyy    yyy ",
+                      "yv  yyyy  vy",
+                      "yv  y  y  vy",
+                      " yyy    yyy "
+                    ]
+                  }
+                ]
+              }
+            },
+            "sol": {
+              "front": [
+                {
+                  "x": 3,
+                  "y": 5,
+                  "rows": [
+                    "llllllllllll",
+                    " iIIi  iIIi ",
+                    " iIii  iIii ",
+                    "  ii    ii  "
+                  ]
+                }
+              ],
+              "mini": {
+                "front": [
+                  {
+                    "x": 1,
+                    "y": 3,
+                    "rows": [
+                      "llllllllllll",
+                      " iIIi  iIIi ",
+                      " iIii  iIii ",
+                      "  ii    ii  "
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "hair": {
+          "order": [
+            "corto",
+            "raya",
+            "despeinado",
+            "flequillo",
+            "melena",
+            "largo",
+            "rizado",
+            "afro",
+            "coleta",
+            "mono",
+            "trenzas",
+            "cresta",
+            "rapado",
+            "calvo"
+          ],
+          "options": {
+            "afro": {
+              "body": [
+                {
+                  "x": 0,
+                  "y": 4,
+                  "rows": ["hhhk           hkk"]
+                },
+                {
+                  "x": 0,
+                  "y": 5,
+                  "rows": [
+                    "hhhk          hhkk",
+                    "hhk            hkk",
+                    ".hk            kk."
+                  ]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 0,
+                  "y": -5,
+                  "rows": [
+                    ".....HHHHhhhh.....",
+                    "...HHHHhhhhhhhk...",
+                    "..HHHhhhhhhhhhhk..",
+                    ".HHHhhhhhhhhhhhhk.",
+                    ".HHhhhhhhhhhhhhhk.",
+                    "HHhhhhhhhhhhhhhhkk",
+                    "HHhhhhhhhhhhhhhhkk",
+                    "Hhhhhhhhhhhhhhhhkk",
+                    "Hhhhkkhhhhhkkhhhkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["hhk        khk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": [
+                      "hk          hk",
+                      "h            k"
+                    ]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      ".HHHHHhhhhhhk.",
+                      "HHHhhhhhhhhhhk",
+                      "HHhhhhhhhhhhkk",
+                      "Hhhhhhhhhhhhkk",
+                      "Hhhkkhhhhkkhkk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "calvo": {"mini": {}},
+            "coleta": {
+              "body": [
+                {
+                  "x": 2,
+                  "y": 4,
+                  "rows": ["hhkk       khk"]
+                },
+                {
+                  "x": 2,
+                  "y": 5,
+                  "rows": ["hk          hk"]
+                },
+                {
+                  "x": 3,
+                  "y": 6,
+                  "rows": ["h          k"]
+                }
+              ],
+              "behind": [
+                {
+                  "x": 16,
+                  "y": -1,
+                  "rows": [
+                    ".Hh.",
+                    "Hhhk",
+                    "khhk",
+                    "khhk",
+                    ".hhk",
+                    ".hhk",
+                    ".hhk",
+                    ".hk.",
+                    ".k.."
+                  ]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -1,
+                  "rows": [
+                    "...HHHHhhhh...",
+                    ".HHHhhhhhhhhk.",
+                    "HHhhhhhhhhhhkk",
+                    "HHhhhhhhhkhhhk",
+                    "Hhhhhhkkk  hkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["hhkk       khk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": ["hk          hk"]
+                  },
+                  {
+                    "x": 1,
+                    "y": 4,
+                    "rows": ["h          k"]
+                  }
+                ],
+                "behind": [
+                  {
+                    "x": 13,
+                    "y": -1,
+                    "rows": [
+                      ".Hh",
+                      "Hhk",
+                      "khk",
+                      "khk",
+                      ".hk",
+                      ".hk",
+                      ".k."
+                    ]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -2,
+                    "rows": [
+                      "...HHHHhhhh...",
+                      ".HHHhhhhhhhhk.",
+                      "HHhhhhhhhhhhkk",
+                      "Hhhhhhhkkkhhkk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "corto": {
+              "body": [
+                {
+                  "x": 2,
+                  "y": 4,
+                  "rows": ["hhk  kk    khk"]
+                },
+                {
+                  "x": 2,
+                  "y": 5,
+                  "rows": ["hk          hk"]
+                },
+                {
+                  "x": 3,
+                  "y": 6,
+                  "rows": ["h          k"]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -1,
+                  "rows": [
+                    "...HHHhhhhh...",
+                    ".HHHhhhhhhhhk.",
+                    "HHhhhhhhhhhhkk",
+                    "Hhhhhhhhhhhhhk",
+                    "Hhhkhhhhhkhhkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["hhk  kk    khk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": ["hk          hk"]
+                  },
+                  {
+                    "x": 1,
+                    "y": 4,
+                    "rows": ["h          k"]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -2,
+                    "rows": [
+                      "...HHHhhhhh...",
+                      ".HHHhhhhhhhhk.",
+                      "HHhhhhhhhhhhkk",
+                      "Hhhkhhhhhkhhkk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "cresta": {
+              "body": [
+                {
+                  "x": 3,
+                  "y": 4,
+                  "rows": [
+                    "k          k",
+                    "k          k"
+                  ]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -5,
+                  "rows": [
+                    "......HH......",
+                    ".....HHhh.....",
+                    ".....HHhhk....",
+                    "....HHhhhk....",
+                    "....HHhhhk....",
+                    "....HHhhhk....",
+                    "    HHhhhk    ",
+                    "     Hhhk     ",
+                    "      kk      "
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 1,
+                    "y": 2,
+                    "rows": [
+                      "k          k",
+                      "k          k"
+                    ]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      ".....HHh......",
+                      "....HHhhk.....",
+                      "....HHhhhk....",
+                      "    HHhhhk    ",
+                      "     Hhhk     ",
+                      "      kk      "
+                    ]
+                  }
+                ]
+              }
+            },
+            "despeinado": {
+              "body": [
+                {
+                  "x": 1,
+                  "y": 4,
+                  "rows": [" hk kk   k   khk"]
+                },
+                {
+                  "x": 2,
+                  "y": 5,
+                  "rows": [
+                    "hk          hk",
+                    "h            k"
+                  ]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 1,
+                  "y": -3,
+                  "rows": [
+                    "....H...h..h....",
+                    "..H.HH.Hhh.hh...",
+                    "..HHHhHhhhhhhkk.",
+                    ".HHHhhhhhhhhhhk.",
+                    "HHHhhhhhhhhhhhkk",
+                    ".Hhhhhhkhhhkhhk.",
+                    ".hhkhhk hhk khkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["hhk k   k  khk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": ["hk          hk"]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      "..H..H..hh.h..",
+                      "..HHHhHhhhhhk.",
+                      ".HHhhhhhhhhhkk",
+                      "HHhhhhkhhhhhhk",
+                      ".hhkhk hhkhkk."
+                    ]
+                  }
+                ]
+              }
+            },
+            "flequillo": {
+              "body": [
+                {
+                  "x": 2,
+                  "y": 5,
+                  "rows": ["hhkhhkhhkhhkkk"]
+                },
+                {
+                  "x": 2,
+                  "y": 6,
+                  "rows": [
+                    "hk          kk",
+                    "hk          kk"
+                  ]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -1,
+                  "rows": [
+                    "...HHHHhhhh...",
+                    ".HHHhhhhhhhhk.",
+                    "HHhhhhhhhhhhkk",
+                    "Hhhhhhhhhhhhhk",
+                    "Hhhhhhhhhhhhkk",
+                    "hhhhhhhhhhhhkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": ["hhkhhkhhkhhkkk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 4,
+                    "rows": ["hk          kk"]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -2,
+                    "rows": [
+                      "...HHHHhhhh...",
+                      ".HHHhhhhhhhhk.",
+                      "HHhhhhhhhhhhkk",
+                      "Hhhhhhhhhhhhkk",
+                      "hhhhhhhhhhhhkk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "largo": {
+              "body": [
+                {
+                  "x": 2,
+                  "y": 4,
+                  "rows": ["Hhhk     khhkk"]
+                },
+                {
+                  "x": 1,
+                  "y": 5,
+                  "rows": [
+                    ".hhk        khk.",
+                    "Hhk          khk",
+                    "Hhk          hhk",
+                    "Hhhk        khhk",
+                    "Hhhk        khkk",
+                    "Hhhk        khkk",
+                    "hhk          khk",
+                    "hhk          khk",
+                    "hk            kk"
+                  ]
+                }
+              ],
+              "behind": [
+                {
+                  "x": 1,
+                  "y": 11,
+                  "rows": [
+                    "hhhhhhhhhhhhhhhk",
+                    "hhhhhhhhhhhhhhhk",
+                    "hhhhhhhhhhhhhhkk",
+                    ".hhkhhhhhhhkhhk."
+                  ]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -1,
+                  "rows": [
+                    "...HHHHhhhh...",
+                    ".HHHhhhkhhhhk.",
+                    "HHhhhhkhhhhhkk",
+                    "HHhhhkkhhhhhkk",
+                    "Hhhhk   khhhkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["Hhhk     khhkk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": [
+                      "hhk        khk",
+                      "hk          kk",
+                      "hk          kk",
+                      "hhk        khk",
+                      "hhk        khk",
+                      "hhk        khk",
+                      "hhk        khk",
+                      "hk          kk"
+                    ]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -2,
+                    "rows": [
+                      "...HHHHhhhh...",
+                      ".HHHhhkhhhhhk.",
+                      "HHhhhhkhhhhhkk",
+                      "Hhhhkk khhhhkk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "melena": {
+              "body": [
+                {
+                  "x": 2,
+                  "y": 4,
+                  "rows": ["Hhhk     khhkk"]
+                },
+                {
+                  "x": 1,
+                  "y": 5,
+                  "rows": [
+                    ".hhk        khk.",
+                    "Hhk          khk",
+                    "Hhk          hhk",
+                    "Hhhk        khhk",
+                    "hhhk        khkk",
+                    ".hkk        khk."
+                  ]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -1,
+                  "rows": [
+                    "...HHHHhhhh...",
+                    ".HHHhhhkhhhhk.",
+                    "HHhhhhkhhhhhkk",
+                    "HHhhhkkhhhhhkk",
+                    "Hhhhk   khhhkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["Hhhk     khhkk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": [
+                      "hhk        khk",
+                      "hk          kk",
+                      "hk          kk",
+                      "hhk        khk",
+                      "hhk        khk",
+                      ".kk        kk."
+                    ]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -2,
+                    "rows": [
+                      "...HHHHhhhh...",
+                      ".HHHhhkhhhhhk.",
+                      "HHhhhhkhhhhhkk",
+                      "Hhhhkk khhhhkk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "mono": {
+              "body": [
+                {
+                  "x": 2,
+                  "y": 4,
+                  "rows": ["hhk        khk"]
+                },
+                {
+                  "x": 2,
+                  "y": 5,
+                  "rows": ["hk          hk"]
+                },
+                {
+                  "x": 3,
+                  "y": 6,
+                  "rows": ["h          k"]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -5,
+                  "rows": [
+                    ".....Hhhh.....",
+                    "....HHhhhk....",
+                    "....Hhhhhk....",
+                    ".....khhk.....",
+                    "...HHHhhhhh...",
+                    ".HHHhhhhhhhhk.",
+                    "HHhhhhhhhhhhkk",
+                    "Hhhhhhkkhhhhhk",
+                    "Hhhhkk  kkhhkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["hhk        khk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": ["hk          hk"]
+                  },
+                  {
+                    "x": 1,
+                    "y": 4,
+                    "rows": ["h          k"]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      ".....HHhk.....",
+                      "....HHhhhk....",
+                      "..HHHkhhkhhh..",
+                      ".HHhhhhhhhhhk.",
+                      "Hhhhkkkkkhhhkk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "rapado": {
+              "body": [
+                {
+                  "x": 3,
+                  "y": 4,
+                  "rows": [
+                    "hk        kk",
+                    "h          k"
+                  ]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 3,
+                  "y": 1,
+                  "rows": [
+                    "..HHhhhhhh..",
+                    ".Hhhhhhhhhk.",
+                    "Hhhhhhhhhhhk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 1,
+                    "y": 2,
+                    "rows": [
+                      "hhk      khk",
+                      "h          k"
+                    ]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 1,
+                    "y": 0,
+                    "rows": [
+                      "...HHhhhh...",
+                      ".Hhhhhhhhhk."
+                    ]
+                  }
+                ]
+              }
+            },
+            "raya": {
+              "body": [
+                {
+                  "x": 2,
+                  "y": 4,
+                  "rows": ["hhk    khhhhkk"]
+                },
+                {
+                  "x": 2,
+                  "y": 5,
+                  "rows": ["hk          kk"]
+                },
+                {
+                  "x": 3,
+                  "y": 6,
+                  "rows": ["h          k"]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -1,
+                  "rows": [
+                    "...HHHHhhhh...",
+                    ".HHHHhhhhhhhk.",
+                    "HHHhhhkhhhhhkk",
+                    "HHhhhkhhhhhhhk",
+                    "Hhhkk hhhhhhkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["hk     khhhhkk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": ["hk          kk"]
+                  },
+                  {
+                    "x": 1,
+                    "y": 4,
+                    "rows": ["h          k"]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -2,
+                    "rows": [
+                      "...HHHHhhhh...",
+                      ".HHHhkhhhhhhk.",
+                      "HHhhkhhhhhhhkk",
+                      "Hhkk khhhhhhkk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "rizado": {
+              "body": [
+                {
+                  "x": 1,
+                  "y": 4,
+                  "rows": [" hhk  k   k khk "]
+                },
+                {
+                  "x": 1,
+                  "y": 5,
+                  "rows": [
+                    "hhk          hhk",
+                    "hhk          khk",
+                    ".hk          kk."
+                  ]
+                },
+                {
+                  "x": 3,
+                  "y": 6,
+                  "rows": ["h          k"]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 1,
+                  "y": -3,
+                  "rows": [
+                    "....HH.Hhh.hh...",
+                    "..HHHhHhhhhhhhk.",
+                    ".HHhkhhhkhhhkhk.",
+                    "HHhhhhkhhhkhhhhk",
+                    "Hhkhhhhhhhhhkhhk",
+                    "Hhhhkhhhkhhhhhkk",
+                    "hhkhhkk khhkhhhk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["hhk  k  k  khk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": [
+                      "hk          hk",
+                      "h            k"
+                    ]
+                  },
+                  {
+                    "x": 1,
+                    "y": 4,
+                    "rows": ["h          k"]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      "...HH.Hhh.hh..",
+                      ".HHHhHhhhhhhk.",
+                      "HHhkhhhkhhkhhk",
+                      "Hhhhhkhhhhhhkk",
+                      "hhkhkk khhkhhk"
+                    ]
+                  }
+                ]
+              }
+            },
+            "trenzas": {
+              "body": [
+                {
+                  "x": 2,
+                  "y": 4,
+                  "rows": ["hhk        khk"]
+                },
+                {
+                  "x": 1,
+                  "y": 5,
+                  "rows": [
+                    ".hk          hk.",
+                    "hhk          hhk",
+                    "Hhk          hkk",
+                    "khk          khk",
+                    "Hhk          hhk",
+                    "khk          kkk",
+                    "aaa          aan"
+                  ]
+                },
+                {
+                  "x": 1,
+                  "y": 12,
+                  "rows": ["hk            kk"]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -1,
+                  "rows": [
+                    "...HHHkhhhh...",
+                    ".HHHhhkhhhhhk.",
+                    "HHhhhhkhhhhhkk",
+                    "Hhhhhkkkhhhhhk",
+                    "Hhhkk   kkhhkk"
+                  ]
+                }
+              ],
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 2,
+                    "rows": ["hhk        khk"]
+                  },
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": [
+                      "hk          hk",
+                      "hk          hk",
+                      "hk          kk",
+                      "hk          hk",
+                      "kh          kk",
+                      "aa          an",
+                      "hk          kk"
+                    ]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -2,
+                    "rows": [
+                      "...HHHkhhhh...",
+                      ".HHHhhkhhhhhk.",
+                      "HHhhhkkkhhhhkk",
+                      "Hhhkk   kkhhkk"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "hat": {
+          "order": [
+            "nada",
+            "gorra",
+            "lana",
+            "sombrero",
+            "boina",
+            "panuelo",
+            "cascos",
+            "corona",
+            "lazo"
+          ],
+          "options": {
+            "boina": {
+              "crown": [
+                {
+                  "x": 0,
+                  "y": -3,
+                  "rows": [
+                    "........gq........",
+                    "....GGGGggggg.....",
+                    "..GGGggggggggggq..",
+                    ".GGgggggggggggggq.",
+                    ".Ggggggggggggggqq.",
+                    "..qgggggggggggqq..",
+                    "   qqqqqqqqqqqq   "
+                  ]
+                }
+              ],
+              "shows": "sides",
+              "mini": {
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      "......gq......",
+                      "..GGGgggggg...",
+                      "GGGggggggggggq",
+                      "Ggggggggggggqq",
+                      ".qqqqqqqqqqqq."
+                    ]
+                  }
+                ]
+              }
+            },
+            "cascos": {
+              "crown": [
+                {
+                  "x": 1,
+                  "y": -2,
+                  "rows": [
+                    "    GGGgggggq   ",
+                    "  GGg      gqq  ",
+                    " GG          qq ",
+                    " G            q ",
+                    " G            q ",
+                    " G            q "
+                  ]
+                }
+              ],
+              "front": [
+                {
+                  "x": 0,
+                  "y": 5,
+                  "rows": [
+                    " GG            gq ",
+                    "GGg            ggq",
+                    "GGg            ggq",
+                    " gq            qq "
+                  ]
+                }
+              ],
+              "shows": "all",
+              "mini": {
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      "   GGGggggq   ",
+                      "  G        q  ",
+                      " G          q ",
+                      "G            q"
+                    ]
+                  }
+                ],
+                "front": [
+                  {
+                    "x": -1,
+                    "y": 3,
+                    "rows": [
+                      " G            q ",
+                      "GG            gq",
+                      "GG            gq",
+                      " g            q "
+                    ]
+                  }
+                ]
+              }
+            },
+            "corona": {
+              "crown": [
+                {
+                  "x": 4,
+                  "y": -4,
+                  "rows": [
+                    "G...Gg...g",
+                    "GG.GGgg.gq",
+                    "GgGggggggq",
+                    "GggwggWggq",
+                    "qqqqqqqqqq"
+                  ]
+                }
+              ],
+              "shows": "all",
+              "mini": {
+                "crown": [
+                  {
+                    "x": 2,
+                    "y": -3,
+                    "rows": [
+                      "G...Gg...g",
+                      "GG.GGgg.gq",
+                      "GggwggWggq",
+                      "qqqqqqqqqq"
+                    ]
+                  }
+                ]
+              }
+            },
+            "gorra": {
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -2,
+                  "rows": [
+                    "....GGqGgg....",
+                    "..GGGgqGgggq..",
+                    ".GGgggqGggggq.",
+                    ".GGgggqGggggq.",
+                    ".Gggggggggggq.",
+                    "GGGGGGGggggggq",
+                    "gggggggggggqqq",
+                    " qqqqqqqqqqqq "
+                  ]
+                }
+              ],
+              "shows": "sides",
+              "mini": {
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      "....GGqGgg....",
+                      "..GGGgqGgggq..",
+                      ".GGgggqGggggq.",
+                      "GGGGGGGggggggq",
+                      "gggggggggggqqq",
+                      " qqqqqqqqqqqq "
+                    ]
+                  }
+                ]
+              }
+            },
+            "lana": {
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -4,
+                  "rows": [
+                    ".....wwwW.....",
+                    ".....wwWW.....",
+                    "....GGgggg....",
+                    "..GGGgggggqq..",
+                    ".GGgggggggggq.",
+                    ".Gggggggggggq.",
+                    "GGqGgqggqgqgqq",
+                    "Ggqggqggqgqgqq",
+                    "ggqggqggqgqgqq"
+                  ]
+                }
+              ],
+              "shows": "sides",
+              "mini": {
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      "....GwwWgg....",
+                      "..GGgwWgggqq..",
+                      ".GGgggggggggq.",
+                      "GGqGgqggqgqgqq",
+                      "ggqggqggqgqgqq"
+                    ]
+                  }
+                ]
+              }
+            },
+            "lazo": {
+              "crown": [
+                {
+                  "x": 9,
+                  "y": -3,
+                  "rows": [
+                    "Gg     gq",
+                    "GggG Gggq",
+                    "GgggqGggq",
+                    "GggqqqGgq",
+                    "gq     qq"
+                  ]
+                }
+              ],
+              "shows": "all",
+              "mini": {
+                "crown": [
+                  {
+                    "x": 6,
+                    "y": -3,
+                    "rows": [
+                      "Gg    gq",
+                      "GggGGggq",
+                      "GggqqGgq",
+                      "gq    qq"
+                    ]
+                  }
+                ]
+              }
+            },
+            "nada": {"shows": "all", "mini": {}},
+            "panuelo": {
+              "body": [
+                {
+                  "x": 2,
+                  "y": 5,
+                  "rows": [
+                    "Gg          gq",
+                    "Gg          gq",
+                    "Gg          gq",
+                    "Ggg        ggq",
+                    "gggq      qggq",
+                    ".ggggqqqqgggq.",
+                    ".GGggggggggqq.",
+                    "  ggggggggqq  ",
+                    "   qqqqqqq    "
+                  ]
+                }
+              ],
+              "crown": [
+                {
+                  "x": 2,
+                  "y": -1,
+                  "rows": [
+                    "...GGGggggg...",
+                    ".GGGggggggggq.",
+                    "GGggggggggggqq",
+                    "Gggggggggggggq",
+                    "Gggqqqqqqqqggq",
+                    "Ggq        qgq"
+                  ]
+                }
+              ],
+              "shows": "none",
+              "mini": {
+                "body": [
+                  {
+                    "x": 0,
+                    "y": 3,
+                    "rows": [
+                      "Gg          gq",
+                      "Gg          gq",
+                      "Gg          gq",
+                      "Ggg        ggq",
+                      "gggq      qggq",
+                      ".ggggqqqqgggq.",
+                      ".GGggggggggqq.",
+                      "  ggggggggqq  "
+                    ]
+                  }
+                ],
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -2,
+                    "rows": [
+                      "...GGGggggg...",
+                      ".GGGggggggggq.",
+                      "GGggggggggggqq",
+                      "Gggqqqqqqqqggq",
+                      "Ggq        qgq"
+                    ]
+                  }
+                ]
+              }
+            },
+            "sombrero": {
+              "crown": [
+                {
+                  "x": 0,
+                  "y": -3,
+                  "rows": [
+                    ".....GGg.gggq.....",
+                    "....GGggqgggqq....",
+                    "....GGgggggggq....",
+                    "....Gggggggggq....",
+                    "....llllllllll....",
+                    ".GGGGggggggggggqq.",
+                    "GGgggggggggggggqqq",
+                    ".qqqqqqqqqqqqqqqq."
+                  ]
+                }
+              ],
+              "shows": "sides",
+              "mini": {
+                "crown": [
+                  {
+                    "x": 0,
+                    "y": -3,
+                    "rows": [
+                      "...GGgqgggq...",
+                      "...Gggggggq...",
+                      "...llllllll...",
+                      "GGGggggggggqqq",
+                      "qqqqqqqqqqqqqq"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "top": {
+          "order": [
+            "camiseta",
+            "rayas",
+            "sudadera",
+            "camisa",
+            "chaqueta",
+            "bata",
+            "peto",
+            "tirantes"
+          ],
+          "options": {
+            "bata": {
+              "body": [
+                {
+                  "x": 5,
+                  "y": 11,
+                  "rows": [
+                    "wwt  tww",
+                    "wwWttWww",
+                    "wwWttWwW",
+                    "wwwWWwwW",
+                    "wwwWWwwW",
+                    "ww    wW"
+                  ]
+                }
+              ],
+              "sleeves": {"F": "W", "M": "W", "f": "w", "m": "w"},
+              "mini": {
+                "body": [
+                  {
+                    "x": 3,
+                    "y": 9,
+                    "rows": [
+                      "wwt  tww",
+                      "wwWttWwW",
+                      "wwWttWwW"
+                    ]
+                  }
+                ]
+              }
+            },
+            "camisa": {
+              "body": [
+                {
+                  "x": 6,
+                  "y": 11,
+                  "rows": ["ww  wW"]
+                },
+                {
+                  "x": 7,
+                  "y": 12,
+                  "rows": ["wddW"]
+                },
+                {
+                  "x": 8,
+                  "y": 13,
+                  "rows": [
+                    "d",
+                    "d"
+                  ]
+                }
+              ],
+              "sleeves": {"F": "d", "M": "d", "f": "t", "m": "t"},
+              "mini": {
+                "body": [
+                  {
+                    "x": 4,
+                    "y": 9,
+                    "rows": ["ww  wW"]
+                  },
+                  {
+                    "x": 5,
+                    "y": 10,
+                    "rows": ["wddW"]
+                  },
+                  {
+                    "x": 6,
+                    "y": 11,
+                    "rows": ["d"]
+                  }
+                ]
+              }
+            },
+            "camiseta": {"sleeves": {"F": "z", "M": "d", "f": "s", "m": "t"}, "mini": {}},
+            "chaqueta": {
+              "body": [
+                {
+                  "x": 6,
+                  "y": 11,
+                  "rows": ["Tw  wT"]
+                },
+                {
+                  "x": 6,
+                  "y": 12,
+                  "rows": [
+                    "TwwwWd",
+                    "dwwwWd",
+                    "dwwwWd"
+                  ]
+                }
+              ],
+              "sleeves": {"F": "d", "M": "d", "f": "t", "m": "t"},
+              "mini": {
+                "body": [
+                  {
+                    "x": 4,
+                    "y": 9,
+                    "rows": ["Tw  wT"]
+                  },
+                  {
+                    "x": 4,
+                    "y": 10,
+                    "rows": [
+                      "TwwwWd",
+                      "dwwwWd"
+                    ]
+                  }
+                ]
+              }
+            },
+            "peto": {
+              "body": [
+                {
+                  "x": 5,
+                  "y": 11,
+                  "rows": [
+                    " b    b ",
+                    " b    c ",
+                    " bbbbbc ",
+                    "BbbBbbbc"
+                  ]
+                }
+              ],
+              "sleeves": {"F": "z", "M": "d", "f": "s", "m": "t"},
+              "mini": {
+                "body": [
+                  {
+                    "x": 3,
+                    "y": 9,
+                    "rows": [
+                      " b    b ",
+                      " b    c ",
+                      " bbbbbc "
+                    ]
+                  }
+                ]
+              }
+            },
+            "rayas": {
+              "body": [
+                {
+                  "x": 5,
+                  "y": 12,
+                  "rows": ["wwwwwwwW"]
+                },
+                {
+                  "x": 5,
+                  "y": 14,
+                  "rows": ["wwwwwwWW"]
+                }
+              ],
+              "sleeves": {"F": "z", "M": "d", "f": "s", "m": "t"},
+              "mini": {
+                "body": [
+                  {
+                    "x": 3,
+                    "y": 10,
+                    "rows": ["wwwwwwWW"]
+                  }
+                ]
+              }
+            },
+            "sudadera": {
+              "body": [
+                {
+                  "x": 5,
+                  "y": 11,
+                  "rows": ["TTd  dTd"]
+                },
+                {
+                  "x": 7,
+                  "y": 12,
+                  "rows": ["w  w"]
+                },
+                {
+                  "x": 6,
+                  "y": 14,
+                  "rows": ["dttttd"]
+                }
+              ],
+              "sleeves": {"F": "d", "M": "d", "f": "t", "m": "t"},
+              "mini": {
+                "body": [
+                  {
+                    "x": 3,
+                    "y": 9,
+                    "rows": ["TTd  dTd"]
+                  },
+                  {
+                    "x": 5,
+                    "y": 10,
+                    "rows": ["w  w"]
+                  }
+                ]
+              }
+            },
+            "tirantes": {
+              "body": [
+                {
+                  "x": 5,
+                  "y": 11,
+                  "rows": ["stssssds"]
+                }
+              ],
+              "sleeves": {"F": "z", "M": "z", "f": "s", "m": "s"},
+              "mini": {
+                "body": [
+                  {
+                    "x": 3,
+                    "y": 9,
+                    "rows": ["stssssds"]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "body": {
+        "rows": [
+          "..................",
+          ".....SSssssss.....",
+          "....Ssssssssss....",
+          "...Sssssssssssz...",
+          "...Sssssssssssz...",
+          "...Sssssssssssz...",
+          "..ssswesssswessz..",
+          "..zsseesssseeszz..",
+          "...srssssssssrz...",
+          "...zssssxxssszz...",
+          "....zzssssszzz....",
+          "....mtttxxtttM....",
+          "...mmttttttttMM...",
+          "...mmTtttttddMM...",
+          "...ffTtttttddFF...",
+          "...ssBbbbbbbczz...",
+          ".....Bbb..bbc.....",
+          ".....Bbb..bbc.....",
+          ".....uuU..uuU....."
+        ],
+        "eyes": {
+          "closed": [
+            {
+              "x": 5,
+              "y": 6,
+              "rows": [
+                "ss",
+                "ee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "ss",
+                "ee"
+              ]
+            }
+          ],
+          "tired": [
+            {
+              "x": 5,
+              "y": 6,
+              "rows": [
+                "zz",
+                "ee"
+              ]
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "rows": [
+                "zz",
+                "ee"
+              ]
+            }
+          ],
+          "happy": [
+            {
+              "x": 4,
+              "y": 6,
+              "rows": [
+                "sees",
+                "esse"
+              ]
+            },
+            {
+              "x": 10,
+              "y": 6,
+              "rows": [
+                "sees",
+                "esse"
+              ]
+            }
+          ]
+        },
+        "hats": {
+          "navidad": [
+            {
+              "x": 2,
+              "y": -4,
+              "rows": [
+                "....33111.....",
+                "...3111111....",
+                "..311111112.44",
+                "..311111122444",
+                ".3111111122445",
+                ".311111111122.",
+                "44444444444444",
+                "44444444444455"
+              ]
+            }
+          ]
+        },
+        "waist": 13,
+        "spyglass": [4, -13],
+        "arms": {
+          "half": [
+            {
+              "x": 13,
+              "y": 9,
+              "rows": [
+                "    ss",
+                "   fsz",
+                "M mfF ",
+                "mmMF  ",
+                "..    ",
+                "..    ",
+                "..    "
+              ]
+            }
+          ],
+          "up": [
+            {
+              "x": 13,
+              "y": 3,
+              "rows": [
+                "   ss ",
+                "   ssz",
+                "   sz ",
+                "   fF ",
+                "   fF ",
+                "   fF ",
+                "   mM ",
+                "  mmM ",
+                "MmmM  ",
+                "mMM   ",
+                "..    ",
+                "..    ",
+                "..    "
+              ]
+            }
+          ]
+        },
+        "mini": {
+          "rows": [
+            "....SSssss....",
+            "..Ssssssssss..",
+            ".Sssssssssssz.",
+            ".Sssssssssssz.",
+            "ssswesssswessz",
+            "zsseesssseeszz",
+            ".srssssssssrz.",
+            ".zssssxxssszz.",
+            "..zzssssszzz..",
+            "..mtttxxtttM..",
+            ".mmTtttttddMM.",
+            ".ffTtttttddFF."
+          ],
+          "eyes": {
+            "closed": [
+              {
+                "x": 3,
+                "y": 4,
+                "rows": [
+                  "ss",
+                  "ee"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 4,
+                "rows": [
+                  "ss",
+                  "ee"
+                ]
+              }
+            ],
+            "tired": [
+              {
+                "x": 3,
+                "y": 4,
+                "rows": [
+                  "zz",
+                  "ee"
+                ]
+              },
+              {
+                "x": 9,
+                "y": 4,
+                "rows": [
+                  "zz",
+                  "ee"
+                ]
+              }
+            ],
+            "happy": [
+              {
+                "x": 2,
+                "y": 4,
+                "rows": [
+                  "sees",
+                  "esse"
+                ]
+              },
+              {
+                "x": 8,
+                "y": 4,
+                "rows": [
+                  "sees",
+                  "esse"
+                ]
+              }
+            ]
+          },
+          "hats": {
+            "navidad": [
+              {
+                "x": 1,
+                "y": -3,
+                "rows": [
+                  "...33111....",
+                  "..31111124..",
+                  ".31111112244",
+                  "444444444444",
+                  "544444444445"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "presets": {
+        "adrian": {
+          "skin": "melocoton",
+          "hair": "corto",
+          "hairColor": "castano",
+          "face": "normal",
+          "beard": "ninguna",
+          "glasses": "ninguna",
+          "hat": "gorra",
+          "hatColor": "gris",
+          "top": "camiseta",
+          "topColor": "negro",
+          "bottom": "pantalon",
+          "bottomColor": "marino",
+          "extra": "mochila",
+          "extraColor": "gris"
+        },
+        "inicio": {
+          "skin": "dorada",
+          "hair": "despeinado",
+          "hairColor": "castano",
+          "face": "normal",
+          "beard": "ninguna",
+          "glasses": "ninguna",
+          "hat": "nada",
+          "hatColor": "rojo",
+          "top": "sudadera",
+          "topColor": "turquesa",
+          "bottom": "pantalon",
+          "bottomColor": "marino",
+          "extra": "nada",
+          "extraColor": "rojo"
+        }
+      }
+    }
   },
   "glyphs": {
     "antigravity": {
