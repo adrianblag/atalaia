@@ -1,4 +1,5 @@
 using Atalaia.Ajustes;
+using Atalaia.Aldea;
 using System.Windows.Media.Imaging;
 using Atalaia.Diorama;
 using Atalaia.Motor;
@@ -164,6 +165,25 @@ public class RelojTests
         // El panel se oculta: el reloj se calla.
         sala.Visible = false;
         Assert.Null(m.Programador.Espera);
+    });
+
+    /// <summary>Sin animaciones nadie vuelve a pintar el mirador: si se quitan a medio saludo, no se queda con el brazo arriba.</summary>
+    [Fact]
+    public void El_mirador_acaba_el_saludo_si_se_quitan_las_animaciones() => HiloSta.Ejecutar(() =>
+    {
+        byte[] Foto(bool saluda)
+        {
+            using var m = new MotorDePrueba();
+            using var mirador = m.MotorDelDiorama.CrearMirador(1, 300, 46, m.MotorDelDiorama.Mascota, Epoca.Verano);
+            if (saluda) mirador.Saludar();
+            m.AvanzarHasta(390);
+            m.Opcion.Modo = ModoAnimaciones.Nunca;
+            var b = (System.Windows.Media.Imaging.BitmapSource)mirador.Imagen;
+            var px = new byte[b.PixelWidth * b.PixelHeight * 4];
+            b.CopyPixels(px, b.PixelWidth * 4, 0);
+            return px;
+        }
+        Assert.Equal(Foto(false), Foto(true));
     });
 
     [Fact]

@@ -58,6 +58,8 @@ internal sealed class MiradorVivo : LienzoVivo, IMiradorVivo
         int cx = Ancho >> 1, ty = Alto - Suelo, asta = cx + (AnchoDeLaTorre >> 1) - 6;
         _vivo.R(asta - 1, ty - 27, 3, 24, _arte.Amb(Dibujos.O)).R(asta, ty - 26, 1, 23, _arte.Amb(0xA8703F)).R(asta - 1, ty - 28, 3, 2, _arte.Amb(0xD79A35));
         _arte.Bandera(_vivo, asta + 2, ty - 25, t);
+        // Si se quitan las animaciones a medio saludo, se acaba: nadie volvería a pintarlo
+        if (quieto) _saluda = null;
         double? saludo = t - _saluda is { } ms and >= 0 and < DuracionDelSaludo ? ms : null;
         if (!_arte.Dia) _arte.Brasero(_vivo, cx - (AnchoDeLaTorre >> 1) + 8, ty - 1, t, arde: true);
         var puesto = new Dibujos.Puesto(cx, ty, AnchoDeLaTorre, EstadoDelVigia.Calma, saludo, Arde: !_arte.Dia);

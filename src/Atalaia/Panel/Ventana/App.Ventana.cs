@@ -44,6 +44,7 @@ public partial class App
             rectanguloDelIcono: () => IconoBandeja?.RectanguloDelIcono() is { } r ? RectFisico.DesdeTamano(r.X, r.Y, r.Width, r.Height) : null,
             hayMovimiento: () => reloj.ConMovimiento);
         VistaPanel = new VistaPanel(FuenteDeEstado, CrearAcciones(), MotorDelDiorama, Contrato, PanelFlotante, AlmacenDeAjustes, EntornoDeAjustes);
+        MotorDelDiorama.AspectoCambiado += (_, _) => VistaPanel.MirarLaEpoca();
         PanelFlotante.Contenido = VistaPanel;
         MenuDelIcono = new MenuDelIcono(Contrato, RecursosDelTema, VistaPanel);
         PanelFlotante.Preparar();

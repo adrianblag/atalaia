@@ -143,6 +143,15 @@ internal sealed class PanelDePrueba : IAnfitrionDelPanel, IDisposable
 
     public bool Volver() => _capas.Volver();
 
+    /// <summary>Pasa el tiempo; si con él cambia la época, el motor se entera y la vista también, como en la app.</summary>
+    public void Pasar(TimeSpan cuanto)
+    {
+        _motor.Tiempo.Ms += cuanto.TotalMilliseconds;
+        _motor.MotorDelDiorama.Epoca = Epocas.De(DateOnly.FromDateTime(_motor.Tiempo.GetUtcNow().DateTime)).ConGorros(MotorDePrueba.Contrato);
+        Vista.MirarLaEpoca();
+        Asentar();
+    }
+
     public void Asentar()
     {
         HiloSta.Vaciar();

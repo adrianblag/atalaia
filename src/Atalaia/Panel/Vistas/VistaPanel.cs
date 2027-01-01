@@ -133,7 +133,7 @@ public sealed class VistaPanel : UserControl
         {
             _mascotas = new VistaMascotas(ajustes, contrato, VolverDeAjustes, () => DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(_reloj.GetUtcNow(), _zona ?? TimeZoneInfo.Local).DateTime));
             _mascotas.Margen("lista-relleno", null, "lista-relleno", "lista-relleno-abajo");
-            _nueva = new AvisoDeMascota(ajustes, AbrirMascotas);
+            _nueva = new AvisoDeMascota(ajustes, AbrirMascotas, NoPerderElFoco);
             _nueva.Margen("lista-relleno", null, "lista-relleno", "lista-relleno-abajo");
             _ajustes = new VistaAjustes(ajustes, _entorno, acciones, VolverDeAjustes, _pasos, AbrirCuentaNueva, AbrirPrimerosPasos, _mascotas, AbrirMascotas);
             _ajustes.Margen("lista-relleno", null, "lista-relleno", "lista-relleno-abajo");
@@ -304,7 +304,8 @@ public sealed class VistaPanel : UserControl
         {
             var sigue = _alCerrarLaVista;
             _alCerrarLaVista = null;
-            sigue?.Invoke();
+            if (sigue is null) NoPerderElFoco();
+            else sigue();
         }, DispatcherPriority.Normal);
         _ajustes?.AlCerrar();
         _desplazamientoVista.Content = _ajustes;
@@ -312,6 +313,13 @@ public sealed class VistaPanel : UserControl
         _desplazamiento.Visibility = Visibility.Visible;
         _nueva?.Mirar(conLasTarjetas: true);
         Dispatcher.BeginInvoke(PonerPista, DispatcherPriority.Loaded);
+    }
+
+    // Lo que tenía el foco ya no se ve (el aviso de la mascota): a la primera tarjeta, que sin foco no van las flechas.
+    private void NoPerderElFoco()
+    {
+        if (!IsVisible || VistaAbierta || Keyboard.FocusedElement is UIElement { IsVisible: true } and not Window) return;
+        Navegacion.Enfocar(Tarjetas.FirstOrDefault()?.Nombre ?? _engranaje, EntradaReciente.EsTeclado);
     }
 
     private void VolverDeAjustes()
@@ -386,7 +394,9 @@ public sealed class VistaPanel : UserControl
 
     private void DejarMascotas()
     {
+        var desdePrimeros = _ajustesDesdePrimeros;
         AbrirAjustes();
+        _ajustesDesdePrimeros = desdePrimeros;
         _ajustes?.MostrarMascota();
     }
 
@@ -410,7 +420,14 @@ public sealed class VistaPanel : UserControl
         Dispatcher.BeginInvoke(PonerPista, DispatcherPriority.Loaded);
     }
 
-    // «‹» o Esc: a Ajustes (con el foco en su botón), a los primeros pasos o a las tarjetas.
+    /// <summary>Puede que sea otro día, y con él otra época: al día los gorros de lo que se ve en Ajustes.</summary>
+    public void MirarLaEpoca()
+    {
+        if (AjustesAbiertos) _ajustes?.Refrescar();
+        _mascotas?.Pedir();
+    }
+
+    // «‹» o Esc: a Ajustes (con el foco en su botón), a los primeros pasos, a las mascotas o a las tarjetas.
     private void DejarAlgoVaMal()
     {
         var (desde, desdePrimeros) = (_malDesde, _ajustesDesdePrimeros);
@@ -420,6 +437,13 @@ public sealed class VistaPanel : UserControl
         if (ReferenceEquals(desde, _primeros))
         {
             AbrirPrimerosPasos();
+            return;
+        }
+        if (ReferenceEquals(desde, _mascotas))
+        {
+            var desdeAjustes = _mascotasDesdeAjustes;
+            AbrirMascotas();
+            _mascotasDesdeAjustes = desdeAjustes;
             return;
         }
         AbrirAjustes();

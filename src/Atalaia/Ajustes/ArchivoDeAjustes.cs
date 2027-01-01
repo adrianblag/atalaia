@@ -50,7 +50,7 @@ internal sealed class ArchivoAjustes
             Temporada = ajustes.General.Temporada,
             Mascota = ajustes.General.Mascota,
             MascotaVista = ajustes.General.MascotaVista,
-            Personaje = ajustes.General.Personaje is { } p ? ComoDiccionario(p) : null,
+            Personaje = ajustes.General.Personaje is { } p ? ComoJson(p) : null,
             Idioma = NombreDe(ajustes.General.Idioma),
             ViaDeEnvio = JsonNamingPolicy.CamelCase.ConvertName(ajustes.General.ViaDeEnvio.ToString()),
         },
@@ -61,20 +61,23 @@ internal sealed class ArchivoAjustes
         })],
     };
 
-    private static Dictionary<string, string?> ComoDiccionario(Personaje p)
+    private static JsonElement ComoJson(Personaje p)
     {
-        var d = Personaje.Apartados.ToDictionary(a => a, a => (string?)p.De(a));
+        var d = Personaje.Apartados.ToDictionary(a => a, p.De);
         foreach (var gama in Personaje.Gamas) d[ClaveDeColor(gama)] = p.ColorDe(gama);
-        return d;
+        return JsonSerializer.SerializeToElement(d, ContextoJsonAjustes.Default.DictionaryStringString);
     }
 
-    // Una pieza que falta o que ya no existe no es un error: el creador pone la primera (Creador.Ajustar)
-    private static Personaje ComoPersonaje(Dictionary<string, string?> d)
+    // Una pieza que falta, que ya no existe o que no es un texto no es un error: el creador pone la primera (Creador.Ajustar)
+    private static Personaje? ComoPersonaje(JsonElement e)
     {
+        if (e.ValueKind != JsonValueKind.Object) return null;
         var p = Personaje.Vacio;
-        foreach (var a in Personaje.Apartados) p = p.Con(a, d.GetValueOrDefault(a) ?? "");
-        foreach (var gama in Personaje.Gamas) p = p.ConColor(gama, d.GetValueOrDefault(ClaveDeColor(gama)) ?? "");
+        foreach (var a in Personaje.Apartados) p = p.Con(a, Texto(a));
+        foreach (var gama in Personaje.Gamas) p = p.ConColor(gama, Texto(ClaveDeColor(gama)));
         return p;
+
+        string Texto(string clave) => e.TryGetProperty(clave, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString()! : "";
     }
 
     private static string ClaveDeColor(string gama) => gama == "skin" ? gama : gama + "Color";
@@ -245,8 +248,11 @@ internal sealed class ArchivoGeneral
 
     [JsonPropertyName("mascotaVista")] public bool? MascotaVista { get; set; }
 
-    /// <summary>Con los nombres del contrato (<c>hair</c>, <c>hairColor</c>…).</summary>
-    [JsonPropertyName("personaje")] public Dictionary<string, string?>? Personaje { get; set; }
+    /// <summary>
+    /// Con los nombres del contrato (<c>hair</c>, <c>hairColor</c>…). Sin tipo: lo que otra versión le añada, sea lo que sea, no
+    /// puede estropear el archivo entero.
+    /// </summary>
+    [JsonPropertyName("personaje")] public JsonElement? Personaje { get; set; }
 
     [JsonPropertyName("idioma")] public string? Idioma { get; set; }
 
@@ -292,6 +298,7 @@ internal sealed class ArchivoCuenta
     AllowTrailingCommas = true,
     DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
 [JsonSerializable(typeof(ArchivoAjustes))]
+[JsonSerializable(typeof(Dictionary<string, string>))]
 internal sealed partial class ContextoJsonAjustes : JsonSerializerContext
 {
 }

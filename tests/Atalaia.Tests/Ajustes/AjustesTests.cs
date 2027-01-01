@@ -423,6 +423,11 @@ public class AlmacenDeAjustesTests
         File.WriteAllText(ruta, """{ "general": { "mascota": "medida", "personaje": { "hair": "rasta", "glasses": "sol", "otra": "x" } } }""");
         var leido = creador.Ajustar(AlmacenDeAjustes.Leer(ruta).General.Personaje!);
         Assert.Equal(("sol", creador.Apartados["hair"].Orden[0]), (leido.Gafas, leido.Pelo));
+        File.WriteAllText(ruta, """{ "general": { "atajo": "Win+Shift+J", "personaje": { "glasses": false, "hat": "gorra", "version": 2, "capas": [1, { }] } } }""");
+        var general = AlmacenDeAjustes.Leer(ruta).General;
+        Assert.Equal(("Win+Shift+J", "gorra", ""), (general.Atajo.ToString(), general.Personaje!.Sombrero, general.Personaje.Gafas));
+        File.WriteAllText(ruta, """{ "general": { "mascota": "medida", "personaje": [1, 2] } }""");
+        Assert.Equal((AjustesGenerales.AMedida, null), (AlmacenDeAjustes.Leer(ruta).General.Mascota, AlmacenDeAjustes.Leer(ruta).General.Personaje));
         File.WriteAllText(ruta, """{ "general": { "mascota": "" } }""");
         Assert.Equal(((string?)null, (Personaje?)null), (AlmacenDeAjustes.Leer(ruta).General.Mascota, AlmacenDeAjustes.Leer(ruta).General.Personaje));
     }

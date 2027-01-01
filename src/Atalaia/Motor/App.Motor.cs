@@ -1,6 +1,7 @@
 using System.Windows.Threading;
 using Atalaia.Ajustes;
 using Atalaia.Aldea;
+using Atalaia.Diorama;
 using Atalaia.Motor;
 
 namespace Atalaia;
@@ -36,7 +37,9 @@ public partial class App
     {
         var general = AlmacenDeAjustes.Actuales.General;
         var ahora = DateTime.Now;
-        MotorDelDiorama.PonerMascota(general.Mascota ?? Contrato.Mascotas.DeSerie, general.Mascota == AjustesGenerales.AMedida ? general.Personaje : null);
+        // Un archivo tocado a mano puede pedir el personaje a medida sin traerlo: es el del principio, como en el creador
+        MotorDelDiorama.PonerMascota(general.Mascota ?? Contrato.Mascotas.DeSerie,
+            general.Mascota == AjustesGenerales.AMedida ? general.Personaje ?? Contrato.Mascotas.Creador.DeSerie[Creador.Inicio] : null);
         MotorDelDiorama.Epoca = general.Temporada ? Epocas.De(DateOnly.FromDateTime(ahora)).ConGorros(Contrato) : null;
         _medianoche.Interval = ahora.Date.AddDays(1) - ahora + TimeSpan.FromSeconds(1);
         _medianoche.Start();

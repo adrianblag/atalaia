@@ -201,8 +201,9 @@ public sealed class Cuadricula : WpfPanel
             minimo = Math.Max(minimo, h.DesiredSize.Width);
         }
         var ancho = double.IsInfinity(disponible.Width) ? n * (minimo + Hueco) - Hueco : disponible.Width;
-        Columnas = Math.Clamp((int)((ancho + Hueco + 0.01) / (minimo + Hueco)), 1, Maximo);
-        var celda = (ancho - Hueco * (Columnas - 1)) / Columnas;
+        var paso = minimo + Hueco;
+        Columnas = paso > 0 ? Math.Clamp((int)((ancho + Hueco + 0.01) / paso), 1, Maximo) : Math.Min(n, Maximo);
+        var celda = Math.Max(0, (ancho - Hueco * (Columnas - 1)) / Columnas);
         foreach (UIElement h in InternalChildren)
         {
             h.Measure(new Size(celda, double.PositiveInfinity));
@@ -217,7 +218,7 @@ public sealed class Cuadricula : WpfPanel
         var n = InternalChildren.Count;
         if (n == 0) return final;
         var filas = (n + Columnas - 1) / Columnas;
-        double ancho = (final.Width - Hueco * (Columnas - 1)) / Columnas, alto = (final.Height - Hueco * (filas - 1)) / filas;
+        double ancho = Math.Max(0, (final.Width - Hueco * (Columnas - 1)) / Columnas), alto = Math.Max(0, (final.Height - Hueco * (filas - 1)) / filas);
         for (var i = 0; i < n; i++)
             InternalChildren[i].Arrange(new Rect(i % Columnas * (ancho + Hueco), i / Columnas * (alto + Hueco), ancho, alto));
         return final;

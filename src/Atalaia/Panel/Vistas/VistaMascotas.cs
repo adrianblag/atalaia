@@ -43,6 +43,8 @@ public sealed class VistaMascotas : UserControl
     private readonly Action _volver;
     private readonly Func<DateOnly> _hoy;
     private readonly Dictionary<string, MascotaMontada> _montadas = [];
+    private (Personaje Personaje, MascotaMontada Mascota)? _aMedida;
+    private (string Elegida, Personaje Personaje, Epoca Epoca) _puesto;
     private readonly TextBlock _titulo = Recursos.Texto("", "nombre");
     private readonly ImagenMuda _imagen = new() { Cursor = Cursors.Hand };
     private readonly FormaEscalonada _marco = new() { Pasos = 1 };
@@ -143,20 +145,21 @@ public sealed class VistaMascotas : UserControl
         Dispatcher.BeginInvoke(() => { if (IsVisible) Navegacion.Enfocar(destino, EntradaReciente.EsTeclado); }, DispatcherPriority.Loaded);
     }
 
-    // Un cambio de los ajustes (de aquí o de otra ventana): se pone al día en su sitio
-    private void Pedir()
+    /// <summary>Han cambiado los ajustes (aquí o en otra ventana) o el día: se pone al día en su sitio, si algo es otro.</summary>
+    internal void Pedir()
     {
         if (_pedido) return;
         _pedido = true;
         Dispatcher.BeginInvoke(() =>
         {
             _pedido = false;
-            if (IsVisible) Refrescar();
+            if (IsVisible && _puesto != (Elegida, Personaje, Epoca)) Refrescar();
         }, DispatcherPriority.Background);
     }
 
     private void Refrescar()
     {
+        _puesto = (Elegida, Personaje, Epoca);
         foreach (var poner in _alDia) poner();
         _mirador?.Poner(Ahora, EpocaDelMirador, _creando);
     }
@@ -170,7 +173,18 @@ public sealed class VistaMascotas : UserControl
     // En el creador va sin el gorro de la época, que taparía el sombrero que se está eligiendo; la nieve se queda
     private Epoca EpocaDelMirador => _creando && Epoca == Epoca.Navidad ? Epoca.Invierno : Epoca;
 
-    private MascotaMontada Ahora => Elegida == AjustesGenerales.AMedida ? Montar(Personaje) : De(Elegida);
+    private MascotaMontada Ahora => Elegida == AjustesGenerales.AMedida ? AMedida : De(Elegida);
+
+    // El personaje de ahora: el mismo objeto mientras no cambie, para no volver a pintarlo
+    private MascotaMontada AMedida
+    {
+        get
+        {
+            var p = Personaje;
+            if (_aMedida is not { } a || a.Personaje != p) _aMedida = a = (p, Montar(p));
+            return a.Mascota;
+        }
+    }
 
     private MascotaMontada De(string id)
     {
@@ -283,7 +297,7 @@ public sealed class VistaMascotas : UserControl
             AutomationProperties.SetHelpText(c, Textos.Frase(id));
             c.Click += (_, _) => Elegir(id);
             // Con el ratón encima o el foco, saluda
-            void Retratar() => retrato.Poner(id == AjustesGenerales.AMedida ? Montar(Personaje) : De(id), Gorros,
+            void Retratar() => retrato.Poner(id == AjustesGenerales.AMedida ? AMedida : De(id), Gorros,
                 c.IsMouseOver || c.FocoVisible ? PoseDeMascota.BrazoArriba : PoseDeMascota.Base);
             c.EstadoCambiado += (_, _) => Retratar();
             c.FocoVisibleCambiado += (_, _) => Retratar();
@@ -380,7 +394,7 @@ public sealed class VistaMascotas : UserControl
                 var colores = Colores(gama, T.Creador_Color);
                 pila.Children.Add(colores);
                 // Una corona o nada no se pintan de ningún color; el del pelo es también el de la barba
-                _alDia.Add(() => colores.Visibility = gama == "hair" || Tinta(apartado, Personaje.De(apartado), gama) ? Visibility.Visible : Visibility.Collapsed);
+                _alDia.Add(() => colores.Visibility = gama == "hair" || SeVe(gama) ? Visibility.Visible : Visibility.Collapsed);
             }
         }
         _cuerpo.Children.Add(pila);
@@ -405,13 +419,11 @@ public sealed class VistaMascotas : UserControl
         return grupo;
     }
 
-    // Si la pieza usa alguna letra de esa gama
-    private bool Tinta(string apartado, string pieza, string gama)
+    // Si el personaje de ahora lleva algo de esa gama. Se mira ya montado: el pantalón, por ejemplo, es el del propio cuerpo
+    private bool SeVe(string gama)
     {
-        var B = _contrato.Mascotas.Creador;
-        var p = B.Apartados[apartado].Opciones[pieza];
-        return p.Mangas.Values.Concat(new[] { p.Cuerpo, p.Detras, p.Encima, p.Delante }.SelectMany(t => t).SelectMany(t => t.Filas))
-            .Any(f => f.AsSpan().IndexOfAny(B.Gamas[gama]) >= 0);
+        var (F, letras) = (AMedida.Figura, _contrato.Mascotas.Creador.Gamas[gama]);
+        return F.Filas.Concat(new[] { F.Detras, F.Encima, F.Delante }.SelectMany(t => t).SelectMany(t => t.Filas)).Any(f => f.AsSpan().IndexOfAny(letras) >= 0);
     }
 
     // ───── Teclado ─────

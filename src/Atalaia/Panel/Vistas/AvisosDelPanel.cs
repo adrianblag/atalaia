@@ -177,7 +177,8 @@ public sealed class AvisoDeMascota : Recuadro
     private readonly AlmacenDeAjustes _almacen;
 
     /// <param name="elegir">Abre la pantalla de las mascotas.</param>
-    public AvisoDeMascota(AlmacenDeAjustes almacen, Action elegir)
+    /// <param name="alQuitarse">Se ha quitado con su botón, que tenía el foco.</param>
+    public AvisoDeMascota(AlmacenDeAjustes almacen, Action elegir, Action alQuitarse)
     {
         _almacen = almacen;
         Visibility = Visibility.Collapsed;
@@ -188,6 +189,7 @@ public sealed class AvisoDeMascota : Recuadro
         {
             almacen.Cambiar(a => a with { General = a.General with { MascotaVista = true } });
             Mirar(conLasTarjetas: true);
+            alQuitarse();
         };
         PonerBotones([abrir, dejar]);
     }
