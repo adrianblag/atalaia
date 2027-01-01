@@ -1,4 +1,5 @@
-/* El icono de la app: Clawd de guardia en su atalaya, de noche, con los mismos píxeles que la bandeja.
+/* El icono de la app: Moucho, la mascota oficial, de guardia en su torre con la luna llena detrás. Con los mismos
+ * píxeles que en la app: la mini de la cabecera hasta 24 celdas y, desde 32, el dibujo entero.
  *   node herramientas/icono.js            escribe src/Atalaia/Recursos/Atalaia.ico y herramientas/instalador.png
  *   node herramientas/icono.js muestra.png  y además una muestra con todos los tamaños sobre claro y oscuro
  * Cuatro dibujos (16, 20, 24 y 32 celdas); los demás tamaños son múltiplos exactos, sin suavizar. */
@@ -6,9 +7,11 @@
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const RAIZ = path.join(__dirname, '..');
 const D = JSON.parse(fs.readFileSync(path.join(RAIZ, 'design/diorama/diorama.json'), 'utf8'));
+const Taller = require(path.join(RAIZ, 'design/diorama/src/taller.js'));
+const { figure: FIGURA, colors: COLORES } = Taller.elegir(D, D.mascots.default);
 
-const NOCHE = ['#141B40', '#1B2552', '#253268', '#344583', '#4A5E9F'];
-const LUNA = { l: '#FFF1BE', m: '#F2D27C' }, ESTRELLA = '#C9D6FF';
+const NOCHE = ['#14163A', '#1B1F4C', '#282A62', '#3C3A7C', '#59508F'];
+const LUNA = { l: '#FFF1BE', m: '#F4DA8E', halo: '#4A4683' }, ESTRELLA = '#C9D6FF';
 const PIEDRA = { borde: '#23263E', luz: '#B9BED2', cara: '#8D93AC', junta: '#6A7090', sombra: '#545A78' };
 
 const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
@@ -16,9 +19,21 @@ class Lienzo {
   constructor(n, alto = n) { this.n = n; this.alto = alto; this.p = new Uint8Array(n * alto * 4); }
   punto(x, y, c) { if (x < 0 || y < 0 || x >= this.n || y >= this.alto) return; this.p.set([...hex(c), 255], (y * this.n + x) * 4); }
   caja(x, y, w, h, c) { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.punto(i, j, c); }
-  sprite(id, x, y) {
-    const s = D.sprites[id], pal = D.palettes[s.palette];
-    s.rows.forEach((f, j) => [...f].forEach((k, i) => { if (k !== '.') this.punto(x + i, y + j, pal[k][0]); }));
+  // La mascota, con los pies en la fila «y» (incluida) y centrada en «x»: entera, o la mini.
+  mascota(entera, x, y) {
+    const { rows, anchor: [ax, ay] } = entera ? Taller.pose(FIGURA, 'base') : Taller.mini(FIGURA);
+    const izquierda = x - (entera ? ax : rows[0].length >> 1);
+    rows.forEach((f, j) => [...f].forEach((k, i) => { if (k !== '.') this.punto(izquierda + i, y - (ay - 1) + j, COLORES[k]); }));
+  }
+  // La luna llena: un disco de «d» celdas con el canto en sombra, sus manchas y un halo de una celda. Por encima de la fila
+  // «hasta»: entre las almenas se ve el cielo.
+  luna(x, y, d, hasta, manchas = []) {
+    const dentro = (i, j, r) => (i - (d - 1) / 2) ** 2 + (j - (d - 1) / 2) ** 2 <= r * r;
+    for (let j = -2; y + j < hasta; j++) for (let i = -2; i < d + 2; i++) {
+      if (dentro(i, j, d / 2)) this.punto(x + i, y + j, dentro(i + 1, j + 1, d / 2) ? LUNA.l : LUNA.m);
+      else if (dentro(i, j, d / 2 + 1)) this.punto(x + i, y + j, LUNA.halo);
+    }
+    manchas.forEach(([i, j, w, h]) => this.caja(x + i, y + j, w, h, LUNA.m));
   }
   // Las esquinas, en escalones: lo que entra cada fila de arriba y de abajo.
   recortar(pasos) {
@@ -32,7 +47,7 @@ function cielo(L, hasta) { for (let y = 0; y < L.alto; y++) L.caja(0, y, L.n, 1,
 // El pretil: almenas de «a» celdas con huecos de «h», su cornisa y el muro hasta abajo.
 function atalaya(L, x, y, ancho, a, h, altoAlmena, ladrillo) {
   const abajo = L.alto, muro = y + altoAlmena;
-  // El contorno oscuro, como el de Clawd: por fuera de cada almena y del muro.
+  // El contorno oscuro, como el de la mascota: por fuera de cada almena y del muro.
   for (let i = x; i < x + ancho; i += a + h) L.caja(i - 1, y - 1, a + 2, altoAlmena + 1, PIEDRA.borde);
   L.caja(x - 1, muro - 1, ancho + 2, abajo, PIEDRA.borde);
   L.caja(x, muro, ancho, abajo - muro, PIEDRA.cara);
@@ -50,21 +65,18 @@ function atalaya(L, x, y, ancho, a, h, altoAlmena, ladrillo) {
 }
 
 const DIBUJOS = {
-  16() { const L = new Lienzo(16); L.sprite('bandeja.16.clawd.base', 0, 1); atalaya(L, 0, 10, 16, 4, 2, 2, 6); return L; },
+  16() { const L = new Lienzo(16); L.mascota(false, 8, 13); atalaya(L, 0, 12, 16, 4, 2, 1, 6); return L; },
   20() {
-    const L = new Lienzo(20); cielo(L, 14); L.punto(2, 5, ESTRELLA); L.punto(5, 2, ESTRELLA);
-    L.caja(15, 2, 2, 2, LUNA.l); L.punto(16, 3, LUNA.m);
-    L.sprite('bandeja.16.clawd.base', 2, 4); atalaya(L, 0, 13, 20, 4, 4, 3, 6); L.recortar([2, 1]); return L;
+    const L = new Lienzo(20); cielo(L, 15); L.luna(2, 1, 16, 14); L.punto(1, 2, ESTRELLA);
+    L.mascota(false, 10, 15); atalaya(L, 0, 15, 20, 4, 4, 2, 6); L.recortar([2, 1]); return L;
   },
   24() {
-    const L = new Lienzo(24); cielo(L, 17); [[3, 7], [7, 3], [12, 2], [21, 9]].forEach(p => L.punto(...p, ESTRELLA));
-    L.caja(18, 2, 2, 4, LUNA.l); L.caja(17, 3, 4, 2, LUNA.l); L.punto(19, 5, LUNA.m); L.punto(20, 4, LUNA.m);
-    L.sprite('bandeja.16.clawd.base', 4, 7); atalaya(L, 2, 16, 20, 4, 4, 3, 6); L.recortar([3, 1, 1]); return L;
+    const L = new Lienzo(24); cielo(L, 19); L.luna(2, 1, 20, 17, [[1, 6, 1, 2], [4, 2, 2, 1]]); [[2, 3], [21, 2], [22, 17]].forEach(p => L.punto(...p, ESTRELLA));
+    L.mascota(false, 12, 18); atalaya(L, 2, 18, 20, 4, 4, 2, 6); L.recortar([3, 1, 1]); return L;
   },
   32() {
-    const L = new Lienzo(32); cielo(L, 22); [[3, 9], [6, 4], [12, 2], [17, 4], [29, 13], [2, 17]].forEach(p => L.punto(...p, ESTRELLA));
-    L.caja(24, 2, 3, 5, LUNA.l); L.caja(23, 3, 5, 3, LUNA.l); L.caja(26, 5, 2, 1, LUNA.m); L.caja(25, 6, 2, 1, LUNA.m); L.punto(24, 4, LUNA.m);
-    L.sprite('bandeja.24.clawd.base', 4, 7); atalaya(L, 2, 20, 28, 4, 4, 4, 6); L.recortar([4, 2, 1, 1]); return L;
+    const L = new Lienzo(32); cielo(L, 25); L.luna(3, 1, 26, 23, [[4, 5, 3, 2], [1, 12, 2, 2], [22, 9, 2, 2], [18, 2, 2, 1]]); [[3, 4], [28, 3], [1, 9], [30, 20]].forEach(p => L.punto(...p, ESTRELLA));
+    L.mascota(true, 16, 24); atalaya(L, 2, 24, 28, 4, 4, 3, 6); L.recortar([4, 2, 1, 1]); return L;
   }
 };
 const TAMANOS = [[16, 16], [20, 20], [24, 24], [32, 32], [40, 20], [48, 24], [64, 32], [96, 32], [128, 32], [256, 32]];
@@ -104,10 +116,9 @@ function dib(p, n) {
 // Lo que enseña el instalador mientras trabaja: la misma escena, apaisada (96 × 54 celdas a ×5).
 function portada() {
   const L = new Lienzo(96, 54); cielo(L, 40);
-  [[6, 8], [14, 20], [21, 5], [27, 27], [30, 13], [38, 4], [47, 9], [58, 5], [63, 17], [69, 28], [88, 24], [91, 9], [10, 33], [85, 36], [52, 2]].forEach(p => L.punto(...p, ESTRELLA));
-  L.caja(76, 6, 5, 9, LUNA.l); L.caja(74, 8, 9, 5, LUNA.l); L.caja(75, 7, 7, 7, LUNA.l);
-  L.caja(80, 11, 2, 2, LUNA.m); L.caja(77, 13, 4, 2, LUNA.m); L.caja(76, 8, 2, 2, LUNA.m); L.punto(79, 10, LUNA.m);
-  L.sprite('bandeja.24.clawd.base', 36, 18); atalaya(L, 34, 31, 28, 4, 4, 4, 6);
+  [[6, 8], [14, 20], [21, 5], [27, 27], [30, 9], [64, 6], [70, 15], [69, 28], [88, 24], [91, 9], [10, 33], [85, 36], [79, 5]].forEach(p => L.punto(...p, ESTRELLA));
+  L.luna(34, 4, 28, 33, [[3, 7, 3, 3], [2, 15, 2, 2], [22, 5, 2, 2], [23, 19, 2, 2], [7, 3, 2, 1]]);
+  L.mascota(true, 48, 34); atalaya(L, 34, 34, 28, 4, 4, 4, 6);
   return L;
 }
 

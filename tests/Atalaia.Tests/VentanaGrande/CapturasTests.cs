@@ -23,7 +23,7 @@ namespace Atalaia.Tests.VentanaGrande;
 /// <c>ALDEA_CUALES</c> = qué, una por espacio: <c>ancho x alto [x escala en %] - cuentas - tema - hora - época - escenario - elegida</c>, o
 /// <c>panel-dark</c> y <c>ajustes-light</c> (y <c>-sin</c>, sin atajo propio), o <c>foto-dark</c> y <c>foto-light</c>, el panel del README. Si en
 /// la carpeta está la del boceto con el mismo nombre (<c>boc-….png</c>), deja también <c>dif-….png</c> con lo que cambia en
-/// negro. <c>ALDEA_IDIOMA=en</c> las hace en inglés. Sin las variables, no hace nada.
+/// negro. <c>mascotas-light</c> y <c>creador-dark</c> son la galería y el creador. <c>ALDEA_IDIOMA=en</c> las hace en inglés. Sin las variables, no hace nada.
 /// </summary>
 [Collection(CambiaElIdioma.Nombre)]
 public sealed class CapturasTests(ITestOutputHelper salida)
@@ -45,6 +45,11 @@ public sealed class CapturasTests(ITestOutputHelper salida)
             if (p[0] == "foto")
             {
                 HiloSta.Ejecutar(() => DelPanelConArte(carpeta, cual, p[1] == "dark" ? Tema.Oscuro : Tema.Claro));
+                continue;
+            }
+            if (p[0] is "mascotas" or "creador")
+            {
+                HiloSta.Ejecutar(() => DeLasMascotas(carpeta, cual, p[0] == "creador", p[1] == "dark" ? Tema.Oscuro : Tema.Claro));
                 continue;
             }
             if (p[0] is "panel" or "ajustes")
@@ -72,6 +77,31 @@ public sealed class CapturasTests(ITestOutputHelper salida)
     {
         var demo = new FuenteDemo(CargadorDiorama.CargarDemo(MotorDePrueba.Contrato), SynchronizationContext.Current!, new RelojFijo(AldeaDePrueba.HoraDelBoceto));
         using var panel = new PanelDePrueba(new AccionesDelPanel { AbrirVentanaGrande = () => { } }, demo.Instantanea.Cuentas, tema: tema, alto: 1000, escala: 2);
+        panel.Guardar(Path.Combine(carpeta, "app-" + cual + ".png"));
+    }
+
+    // La galería de mascotas o el creador, al doble, de día en claro y de noche en oscuro: la otra imagen del README
+    private static void DeLasMascotas(string carpeta, string cual, bool creador, Tema tema)
+    {
+        var ahora = new DateTimeOffset(2026, 7, 3, tema == Tema.Claro ? 12 : 22, 41, 0, TimeSpan.Zero);
+        using var panel = new PanelDePrueba(new AccionesDelPanel { AbrirVentanaGrande = () => { } }, [AlgoVaMalDePrueba.Personal], tema: tema, alto: 1000, escala: 2, ahora: ahora);
+        panel.Mostrar();
+        panel.Vista.AbrirMascotas();
+        if (creador)
+        {
+            var B = MotorDePrueba.Contrato.Mascotas.Creador;
+            panel.Almacen.Cambiar(a => a with
+            {
+                General = a.General with
+                {
+                    Personaje = B.DeSerie[Creador.Inicio] with { Piel = "canela", Pelo = "mono", ColorDelPelo = "rosa", Cara = "pecas", Gafas = "redondas", Ropa = "peto", ColorDeLaRopa = "amarillo", Accesorio = "bufanda" },
+                },
+            });
+            panel.Vista.Mascotas!.Elegir(AjustesGenerales.AMedida);
+            panel.Asentar();
+            panel.Pulsar(T.Creador_Pelo, panel.Vista.Mascotas);
+        }
+        panel.Asentar();
         panel.Guardar(Path.Combine(carpeta, "app-" + cual + ".png"));
     }
 

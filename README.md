@@ -12,15 +12,22 @@ https://github.com/user-attachments/assets/967e9207-1029-42c8-89fe-605bba31b624
   <img src="docs/imagenes/panel-es-oscuro.png" width="360" alt="El panel de Atalaia">
 </picture>
 
-- **Un icono junto al reloj** que duerme si no pasa nada, teclea mientras algún agente trabaja y avisa con «!» cuando uno te espera.
+- **Moucho, un búho junto al reloj** que duerme si no pasa nada, teclea mientras algún agente trabaja y avisa con «!» cuando uno
+  te espera.
 - **Un panel** con una tarjeta por cuenta: sus sesiones, el uso de 5 horas y semanal, y cuándo se reinicia. Un clic te lleva a la
   cuenta o a la sesión.
 - **Una aldea en pixel art** (dos clics) con una casa por cuenta, la bitácora de lo que ha pasado y las gráficas de uso.
 - **Varias cuentas de Claude a la vez**, cada una en su ventana, y todas en segundo plano sin llenar la bandeja de iconos.
+- **La guardia la hace quien tú quieras**: trece mascotas, todas con su gorro en Navidad, o un personaje hecho a tu medida.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/imagenes/aldea-es.png">
   <img src="docs/imagenes/aldea-es-oscuro.png" alt="La aldea">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/imagenes/mascotas-es.png">
+  <img src="docs/imagenes/mascotas-es-oscuro.png" width="740" alt="La galería de mascotas y el creador de personajes">
 </picture>
 
 ## Instalar

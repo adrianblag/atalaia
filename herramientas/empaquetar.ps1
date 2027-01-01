@@ -73,7 +73,7 @@ try {
     if (-not (Test-Path (Join-Path $licencias 'Microsoft.NETCore.App-THIRD-PARTY-NOTICES.txt'))) { throw 'Faltan los avisos de terceros de .NET' }
     Invoke-Paso 'Empaquetar' {
         dotnet vpk pack --runtime win-x64 --packId $id --packVersion $Version --packDir $publicado --mainExe Atalaia.exe --packTitle $titulo --packAuthors 'Atalaia' `
-            --icon src\Atalaia\Recursos\Atalaia.ico --splashImage herramientas\instalador.png --splashProgressColor '#D77757' `
+            --icon src\Atalaia\Recursos\Atalaia.ico --splashImage herramientas\instalador.png --splashProgressColor '#FFB931' `
             --shortcuts StartMenuRoot --noPortable --outputDir $versiones
     }
 }

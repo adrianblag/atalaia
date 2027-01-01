@@ -437,7 +437,7 @@ los cinco pasos, con la opción de `terminado` en `op.terminado`; «desde la úl
 - `box` mide exactamente lo que las filas: `rows.length = box[1]` y cada fila tiene `box[0]` caracteres.
 - Se dibujan con P píxeles físicos por píxel (como path de rectángulos o como imagen ampliada).
 - Las fichas del panel («Te espera» y «Límite hasta las HH:MM») son glifos de color fijos, no poses:
-  `ficha-espera` y `ficha-limite`. Nada del panel se anima con poses salvo el mini Clawd de la cabecera (`mini.parpadeo`,
+  `ficha-espera` y `ficha-limite`. Nada del panel se anima con poses salvo la mini de la mascota, en la cabecera (§17, al ritmo de `mini.parpadeo`,
   §2) y las escenas; el parpadeo del marco de «te espera» es de color (§13).
 
 | glifo | caja | tipo | dónde |

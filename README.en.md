@@ -12,16 +12,22 @@ https://github.com/user-attachments/assets/07344dc4-8adf-4c31-a90e-ddf82166e608
   <img src="docs/imagenes/panel-en-oscuro.png" width="360" alt="The Atalaia panel">
 </picture>
 
-- **An icon next to the clock** that sleeps when nothing is going on, types while an agent is working and shows "!" when one is waiting
-  for you.
+- **Moucho, an owl next to the clock** who sleeps when nothing is going on, types while an agent is working and shows "!" when one is
+  waiting for you.
 - **A panel** with one card per account: its sessions, the 5-hour and weekly usage, and when they reset. One click takes you to the
   account or the session.
 - **A pixel-art village** (double-click) with a house per account, a log of what happened and usage charts.
 - **Several Claude accounts at once**, each in its own window, all in the background without filling the tray with icons.
+- **Anyone you like can keep watch**: thirteen mascots, each with a Christmas hat for the season, or a character you make yourself.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/imagenes/aldea-en.png">
   <img src="docs/imagenes/aldea-en-oscuro.png" alt="The village">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/imagenes/mascotas-en.png">
+  <img src="docs/imagenes/mascotas-en-oscuro.png" width="740" alt="The mascot gallery and the character creator">
 </picture>
 
 ## Install
