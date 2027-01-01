@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Atalaia.Diorama;
 using Atalaia.Informe;
 
 namespace Atalaia.Ajustes;
@@ -69,6 +70,18 @@ public sealed record AjustesGenerales
 
     /// <summary>La aldea sigue las épocas del año (nieve, luces de Navidad, flores u hojas secas). Encendido por defecto.</summary>
     public bool Temporada { get; init; } = true;
+
+    /// <summary>
+    /// Quién hace la guardia: una de <c>mascots.order</c> del contrato o <see cref="AMedida"/>. Null, la oficial (lo de
+    /// fábrica); también vale por ella una que ya no exista.
+    /// </summary>
+    public string? Mascota { get; init; }
+
+    /// <summary>El personaje a medida, aunque ahora haga la guardia otra. Null hasta que se crea.</summary>
+    public Personaje? Personaje { get; init; }
+
+    /// <summary>El valor de <see cref="Mascota"/> para el personaje a medida.</summary>
+    public const string AMedida = "medida";
 
     /// <summary>Arrancar Atalaia al iniciar sesión en Windows. Apagado por defecto.</summary>
     public bool ArrancarConWindows { get; init; }

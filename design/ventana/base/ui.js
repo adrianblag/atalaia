@@ -32,13 +32,13 @@ const UI = (() => {
     cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Historial de uso de ' + c.nombre); return cv;
   }
   function barraTitulo(cs, op) {
-    const t = el('header', 'titulo'), r = resumen(cs), ico = K.dibujo(16, 16, L => { L.sprite('bandeja.16.clawd.base', 0, 1); K.muro(L, 0, 11, 16, 5, { alto: 3, ancho: 6, amb: false }); L.r(0, 10, 4, 1, '#C9CDDA').r(6, 10, 4, 1, '#C9CDDA').r(12, 10, 4, 1, '#C9CDDA'); }, { P: Math.max(1, Math.round(window.devicePixelRatio || 1)) });
+    const t = el('header', 'titulo'), r = resumen(cs), ico = K.dibujo(16, 16, L => { const M = K.foto('mini', null); K.pintarMascota(L, 'mini', 8 - (M.rows[0].length >> 1) + M.anchor[0], M.anchor[1]); K.muro(L, 0, 11, 16, 5, { alto: 3, ancho: 6, amb: false }); L.r(0, 10, 4, 1, '#C9CDDA').r(6, 10, 4, 1, '#C9CDDA').r(12, 10, 4, 1, '#C9CDDA'); }, { P: Math.max(1, Math.round(window.devicePixelRatio || 1)) });
     t.append(ico, el('span', 'nombre', 'Atalaia'), el('span', 'dato', '<span style="color:var(--texto-suave)">' + r.texto + '</span>'), el('span', 'hueco')); const ib = (g, txt, tip) => { const b = el('button', 'ib', g + (txt ? '<span>' + txt + '</span>' : '')); b.title = tip; return b; };
     t.append(ib(glifo('chevron'), 'Volver al panel', 'Cierra esta ventana y abre el panel pequeño'), ib(glifo('engranaje'), '', 'Ajustes')); [['\uE921', 'Minimizar'], ['\uE922', 'Maximizar'], ['\uE8BB', 'Cerrar']].forEach(([g, n], i) => { const b = el('button', 'caption' + (i === 2 ? ' cerrar' : ''), g); b.title = n; t.append(b); }); return t;
   }
   function iniciar(op) {
     const est = { n: q.get('cuentas') === '8' ? 8 : 4, escenario: ['limite', 'calma', 'cerrado'].includes(q.get('escenario')) ? q.get('escenario') : 'normal', tema: q.get('theme') === 'light' ? 'light' : q.get('theme') === 'dark' ? 'dark' : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' };
-    R.dataset.theme = est.tema; Motor.iniciar(DIORAMA, { escala: window.devicePixelRatio || 1, tema: est.tema, quieto: K.quieto, hora: null }); Motor.arrancar();
+    R.dataset.theme = est.tema; Motor.iniciar(DIORAMA, { escala: window.devicePixelRatio || 1, tema: est.tema, quieto: K.quieto, hora: null, epoca: TEMP.epoca() }); Motor.arrancar();
     const mesa = el('div'); mesa.id = 'mesa'; const esc_ = el('div'); esc_.id = 'escritorio'; const v = el('div', 'ventana'); esc_.append(v);
     if (q.get('marco') !== '0') {
       const c = el('div'); c.id = 'controles'; c.append(el('b', '', op.titulo)); const grupo = (n, vs, act, f) => { const s = el('fieldset', '', '<legend>' + n + '</legend>'); vs.forEach(([id, t]) => { const l = el('label', '', '<input type="radio" name="' + n + '"' + (id === act ? ' checked' : '') + '>' + t); l.firstChild.onchange = () => f(id); s.append(l); }); c.append(s); };

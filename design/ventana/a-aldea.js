@@ -423,7 +423,7 @@ const AL = (() => {
     const H = K.hora(), M = D.enCielo(L), A = D.enMar(L), S = D.enHumo(L), tcx = D.tcx, an = D.anchoTorre, x = tcx - (an >> 1);
     K.estrellas(M, 0, 0, L.w, D.hz - 6, t, { cada: 190 }); K.mar(A, 0, D.hz, L.w, D.hzFin - D.hz, t, { solo: true, rx: H === 'dia' ? null : D.astro });
     if (H !== 'dia') { const on = quieto || Math.floor(t / 1000) % 4 === 0; if (on) L.r(D.faro[0] - 1, D.faro[1] - 1, 4, 2, '#FFF6C8').r(D.faro[0] - 5, D.faro[1], 3, 1, '#FFD36B').r(D.faro[0] + 4, D.faro[1], 3, 1, '#FFD36B').r(D.faro[0] - 9, D.faro[1], 2, 1, '#B98F5A').r(D.faro[0] + 9, D.faro[1], 2, 1, '#B98F5A'); }
-    /* la torre: mástil, brasero (arde cuando alguien te espera) y Clawd de guardia */
+    /* la torre: mástil, brasero (arde cuando alguien te espera) y la mascota de guardia */
     const mx = x + an - 6, ty = D.ty, arde = d.vigia === 'espera', bx = x - 6, by = ty + 7; L.r(mx - 1, ty - 27, 3, 24, amb(AL.O)).r(mx, ty - 26, 1, 23, amb('#A8703F')).r(mx - 1, ty - 28, 3, 2, amb('#D79A35')); K.bandera(L, mx + 2, ty - 25, 13, 8, t, ['#D9694A', '#A64F35', '#E8855F']);
     const mira = mirar(D, d, t); guardia(L, D, d, t, mira, arde); if (TEMP.es('navidad')) { TEMP.guirnalda(L, x + 2, x + an - 3, () => ty + 10, t, 2); if (D.abeto) TEMP.abetoVivo(L, ...D.abeto, t); }
     if (mira) { const b = D.let = D.anchoLetrero(mira); [b.x, b.y] = AL.letrero(L, x + an, ty + 13, b.w, b.h, mira.espera); } if (D.alMirar) D.alMirar(mira);
@@ -440,7 +440,7 @@ const AL = (() => {
     mensajera(L, t, D, d);
     TEMP.aire(D.enPrado(L), t, D.W, D.h); TEMP.mariposas(D.enPrado(L), t, [[tcx - (an >> 1) - 26, D.cima + 6], [tcx + (an >> 1) + 30, D.cima + 9], [D.cc - 10, D.G[0] + 6]]);
   }
-  /* ── Clawd de guardia ── a quién mira: primero, quien te espera (por turnos, si son varias); si no, quien acaba de terminar, mientras vuela la gaviota */
+  /* ── el vigía ── a quién mira: primero, quien te espera (por turnos, si son varias); si no, quien acaba de terminar, mientras vuela la gaviota */
   const TURNO = 5000, VUELO = 18000;
   function mirar(D, d, t) {
     const esp = D.casas.filter(k => DATOS.estado(k.c) === 'espera'); if (esp.length) { const k = esp[Math.floor(quieto ? 0 : t / TURNO) % esp.length], F = puntoEspera(D, k); return { k, espera: true, x: F[0], y: F[1] + 11, txt: k.c.corto + ' te espera' }; }
@@ -456,18 +456,15 @@ const AL = (() => {
   let saluda = -1e9;
   function guardia(L, D, d, t, mira, arde) {
     const lado = mira ? Math.sign(mira.x - D.tcx) || 1 : 0, x = D.tcx + lado * Math.round(D.anchoTorre * 0.14), y = D.ty - 3, n = (AL.dia() ? 0 : AL.noche() ? 0.42 : 0.35) * (arde ? 0.4 : 1), k = quieto ? 0 : Math.floor(t / 125), pal = Object.fromEntries(Object.entries(LATON).map(([a, c]) => [a, a === 'v' ? c : mezcla(c, amb(c), n)])), alm = () => { const a = D.tcx - (D.anchoTorre >> 1); K.almenas(L, a, D.ty, D.anchoTorre); TEMP.almenas(L, a, D.ty, D.anchoTorre); };
-    // El vigía es la mascota de window.VIGIA (design/mascotas: cada pose con su ancla en los pies y el gorro ya puesto) o, sin ella, Clawd
-    const M = window.VIGIA || null, alto = M ? M.alto : 14, [ox, oy] = M ? M.catalejo : [5, -12];
-    const mascota = (pose, dx, dy, e) => { const S = (TEMP.es('navidad') ? M.navidad : M.normal)[pose], w = S.filas[0].length; L.filas(S.filas, M.colores(n), x + dx - (e ? w - S.ancla[0] : S.ancla[0]), y + dy - S.ancla[1], { espejo: e }); };
-    const clawd = (id, e, dy) => { if (M) return mascota(id.slice(6), 0, -(dy || 0), e); L.sprite(id, x - 11, y - 14 - (dy || 0), { amb: n, espejo: e }); TEMP.gorro(L, x, y - (dy || 0), id === 'clawd.respira' ? 11 : 12, e, arde); };
-    if (performance.now() - saluda < 1600) { const f = Math.floor((performance.now() - saluda) / 130); clawd(f % 4 < 2 ? 'clawd.brazoArriba' : 'clawd.brazoMedio', false, f % 4 === 1 ? 2 : 0); return alm(); }   // le has pulsado y no hay nada: te saluda
-    if (!mira && d.vigia !== 'calma') { K.vigia(L, x, y, d.vigia, t, { luz: arde, alto, mascota: M && mascota }); return alm(); }
+    const epoca = TEMP.epoca(), { alto, catalejo: [ox, oy] } = K.mascota(epoca), ella = (pose, e, dy) => K.pintarMascota(L, pose, x, y - (dy || 0), { amb: n, espejo: e, epoca });
+    if (performance.now() - saluda < 1600) { const f = Math.floor((performance.now() - saluda) / 130); ella(f % 4 < 2 ? 'brazoArriba' : 'brazoMedio', false, f % 4 === 1 ? 2 : 0); return alm(); }   // le has pulsado y no hay nada: te saluda
+    if (!mira && d.vigia !== 'calma') { K.vigia(L, x, y, d.vigia, t, ella, alto); return alm(); }
     if (!mira) {                                                                                   // otea a un lado y a otro, 6 s cada vez
-      const c = quieto ? 60 : k % 96, izq = c >= 48, f = c % 48; clawd(f === 20 || f === 21 ? 'clawd.parpadeo' : (f >> 3) & 1 ? 'clawd.respira' : 'clawd.base', izq); alm();
+      const c = quieto ? 60 : k % 96, izq = c >= 48, f = c % 48; ella(f === 20 || f === 21 ? 'parpadeo' : (f >> 3) & 1 ? 'respira' : 'base', izq); alm();
       if (f > 3 && f < 45) L.filas(TUBO.recto, pal, izq ? x - ox - 15 : x + ox, y + oy - ((f >> 4) & 1), { espejo: izq }); return;
     }
-    const der = lado > 0, salto = mira.espera && !quieto && k % 14 < 2 ? 1 : 0; if (mira.espera) clawd(k % 4 < 2 ? 'clawd.brazoArriba' : 'clawd.brazoMedio', der, salto); else clawd((k >> 3) & 1 ? 'clawd.respira' : 'clawd.base', !der);
-    alm(); const inc = Math.abs(mira.x - x) / Math.max(1, mira.y - y), F = TUBO[inc > 1.15 ? 'lejos' : 'cerca'], a = F[0].length, fx = der ? x + ox - 1 : x - ox + 1 - a, fy = y + oy - 1 - salto; L.filas(F, pal, fx, fy, { espejo: !der }); if (mira.espera) L.sprite('fx.bocadillo', x - 4 + (der ? -3 : 3), M ? Math.max(1, y - alto - 11 - (k % 12 < 6 ? 0 : 1)) : y - alto - 11 - (k % 12 < 6 ? 0 : 1) + (TEMP.es('navidad') ? -3 : 0), { espejo: der });
+    const der = lado > 0, salto = mira.espera && !quieto && k % 14 < 2 ? 1 : 0; if (mira.espera) ella(k % 4 < 2 ? 'brazoArriba' : 'brazoMedio', der, salto); else ella((k >> 3) & 1 ? 'respira' : 'base', !der);
+    alm(); const inc = Math.abs(mira.x - x) / Math.max(1, mira.y - y), F = TUBO[inc > 1.15 ? 'lejos' : 'cerca'], a = F[0].length, fx = der ? x + ox - 1 : x - ox + 1 - a, fy = y + oy - 1 - salto; L.filas(F, pal, fx, fy, { espejo: !der }); if (mira.espera) L.sprite('fx.bocadillo', x - 4 + (der ? -3 : 3), Math.max(1, y - alto - 11 - (k % 12 < 6 ? 0 : 1)), { espejo: der });
     // la mirada: guiones que caminan en arco del catalejo a la casa, por detrás de carteles y banderines
     const V = D.enVista(L), sg = der ? 1 : -1, x0 = der ? fx + a : fx - 1, y0 = fy + F.length, dx = mira.x - x0, dy = mira.y - y0, cx = x0 + sg * Math.max(16, Math.min(34, Math.abs(dx) * 0.7)), cy = y0 + dy * 0.28, lar = Math.hypot(dx, dy) * 1.06, fase = quieto ? 0 : (t / 110) % 8, c1 = mira.espera ? '#FFE27A' : '#FFF6E0', c2 = amb('#5A3A4A');
     for (let q = 2 + fase; q < lar - (mira.espera ? 14 : 8); q += 8) for (let e = 0; e < 3; e++) { const f = (q + e) / lar, v = 1 - f, X = Math.round(v * v * x0 + 2 * v * f * cx + f * f * mira.x), Y = Math.round(v * v * y0 + 2 * v * f * cy + f * f * mira.y); V.p(X, Y + 1, c2).p(X, Y, c1); }
@@ -529,11 +526,11 @@ const AL = (() => {
     v.append(UI.barraTitulo(d.cuentas)); const cuerpo = el('div', 'cuerpo'), vista = el('div', 'vista'), pais = el('div', 'paisaje'), capa = el('div', 'capa'), tab = el('aside', 'tablon'), mas = el('button', 'mas-casas'); tab.setAttribute('aria-label', 'Tablón'); pais.append(capa); vista.append(pais); cuerpo.append(vista, tab, mas); v.append(cuerpo);
     let D, E, mirada = '', mira = null; const aviso = el('div', 'aviso-demo'); aviso.setAttribute('role', 'status'); cuerpo.append(aviso);
     const abrir = c => { aviso.textContent = 'Aquí se abre ' + (c.app === 'claude' ? 'Claude' : 'Antigravity') + ' con ' + c.corto; aviso.classList.add('ve'); clearTimeout(aviso.t); aviso.t = setTimeout(() => aviso.classList.remove('ve'), 2600); };
-    /* Clawd y su letrero son un solo mando: llevan a la cuenta que señala. Si no señala a nadie, saluda */
+    /* El vigía y su letrero son un solo mando: llevan a la cuenta que señala. Si no señala a nadie, saluda */
     const guarda = el('button', 'guarda'), letr = el('button', 'letrero'), LH = 10, medir = document.createElement('canvas').getContext('2d'); letr.tabIndex = -1; letr.setAttribute('aria-hidden', 'true');
     guarda.onclick = letr.onclick = () => { if (mira) { elegir(mira.k.c.id); abrir(mira.k.c); } else { saluda = performance.now(); E && E.pintar(); } };
     const ponerGuardia = D => { D.bitacora = d.bitacora; D.anchoLetrero = m => { const p = pxa(); medir.font = '600 12px "Segoe UI Variable Text","Segoe UI"'; const alto = Math.max(LH, Math.ceil(26 / p)); return { w: Math.ceil((medir.measureText(m.txt).width + 40) / p) + 2, h: alto }; };
-      D.alMirar = m => { const clave = m ? m.txt + m.espera + D.let.x + ',' + D.let.y + ',' + D.let.w : 'nadie'; if (clave === mirada) return; mirada = clave; mira = m; const p = pxa(), px = v => v * p + 'px'; Object.assign(guarda.style, { left: px(D.tcx - 16), top: px(D.ty - 28), width: px(32), height: px(30) }); const t = m ? (m.espera ? m.txt : m.txt + ' una sesión') + '. Abrir la cuenta' : 'Clawd de guardia: sin novedad'; guarda.setAttribute('aria-label', t); guarda.title = m ? m.txt : 'Sin novedad'; letr.hidden = !m; if (m) { letr.className = 'letrero' + (m.espera ? ' espera' : ''); letr.innerHTML = glifo(m.espera ? 'espera' : 'terminado') + '<span>' + esc(m.txt) + '</span>'; letr.title = 'Abrir ' + m.k.c.nombre; Object.assign(letr.style, { left: px(D.let.x), top: px(D.let.y), width: px(D.let.w), height: px(D.let.h) }); } }; };
+      D.alMirar = m => { const clave = m ? m.txt + m.espera + D.let.x + ',' + D.let.y + ',' + D.let.w : 'nadie'; if (clave === mirada) return; mirada = clave; mira = m; const p = pxa(), px = v => v * p + 'px'; Object.assign(guarda.style, { left: px(D.tcx - 16), top: px(D.ty - 28), width: px(32), height: px(30) }); const t = m ? (m.espera ? m.txt : m.txt + ' una sesión') + '. Abrir la cuenta' : 'El vigía: sin novedad'; guarda.setAttribute('aria-label', t); guarda.title = m ? m.txt : 'Sin novedad'; letr.hidden = !m; if (m) { letr.className = 'letrero' + (m.espera ? ' espera' : ''); letr.innerHTML = glifo(m.espera ? 'espera' : 'terminado') + '<span>' + esc(m.txt) + '</span>'; letr.title = 'Abrir ' + m.k.c.nombre; Object.assign(letr.style, { left: px(D.let.x), top: px(D.let.y), width: px(D.let.w), height: px(D.let.h) }); } }; };
     const elegir = id => { const antes = elegida; elegida = id; capa.querySelectorAll('.casa').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === elegida)); tablon(tab, d, D, elegir, abrir); if (E && quieto) E.pintar(); if (!elegida && antes && tab.contains(document.activeElement)) { const b = capa.querySelector('[data-id=' + antes + ']'); b && b.focus(); } };
     v.onkeydown = e => { if (e.key === 'Escape' && elegida) { const b = capa.querySelector('[data-id=' + elegida + ']'); elegir(null); b && b.focus(); } };
     pais.onclick = e => { if (!e.target.closest('button') && elegida) elegir(null); };                    // un clic en el campo cierra la ficha

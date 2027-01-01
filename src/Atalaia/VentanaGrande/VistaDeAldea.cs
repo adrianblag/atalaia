@@ -30,12 +30,12 @@ internal sealed record FuentesDeLaAldea(IFuenteDeEstado Estado, AlmacenDeHistori
 }
 
 /// <summary>
-/// Lo que hay bajo la barra de título: la ladera con sus casas y sus carteles, Clawd en la torre y el tablón. La ladera la
+/// Lo que hay bajo la barra de título: la ladera con sus casas y sus carteles, la mascota en la torre y el tablón. La ladera la
 /// pinta <see cref="LienzoDeAldea"/>; aquí van los mandos encima, y qué cuenta está elegida.
 /// </summary>
 internal sealed class VistaDeAldea : Grid, IDisposable
 {
-    /// <summary>Lo que dura el saludo de Clawd, en ms.</summary>
+    /// <summary>Lo que dura el saludo del vigía, en ms.</summary>
     private const double Saludo = 1600;
 
     // Lo que se lee cambia de minuto en minuto; el cielo y la fecha, mucho más despacio
@@ -93,7 +93,7 @@ internal sealed class VistaDeAldea : Grid, IDisposable
         };
         _vista.ScrollChanged += (_, _) => PonerMas();
 
-        // Clawd y su letrero son un solo mando: llevan a la cuenta que señala y, si no señala a nadie, saluda
+        // El vigía y su letrero son un solo mando: llevan a la cuenta que señala y, si no señala a nadie, saluda
         _letrero = new BotonPixel
         {
             Content = new Fila { Hueco = 6, Children = { _glifoDelLetrero, _textoDelLetrero } }, SubrayarEncima = true, Focusable = false, Cursor = Cursors.Hand, Visibility = Visibility.Collapsed,
@@ -150,6 +150,7 @@ internal sealed class VistaDeAldea : Grid, IDisposable
         de.Apariencia.Cambio += AlCambiarLaApariencia;
         de.Apariencia.HoraCambiada += AlCambiar;
         de.Motor.Reloj.MovimientoCambiado += AlCambiar;
+        de.Motor.AspectoCambiado += AlCambiar;
         PonerTema();
         // También sin verse: abierta detrás de otra ventana, en Alt+Tab no puede salir vacía ni a otra medida
         SizeChanged += (_, _) => Refrescar(siempre: true);
@@ -256,7 +257,7 @@ internal sealed class VistaDeAldea : Grid, IDisposable
         var hoy = DateOnly.FromDateTime(Frases.Local(Ahora, _de.Zona));
         return new Encargo(EnArte(ActualWidth), EnArte(ActualHeight), px,
             [.. cuentas.Select((c, i) => Vecindario.De(c, _de.Ajustes.Actuales.De(c.Id)?.Casa ?? i, reloj.Instante))],
-            CieloFijo ?? reloj.Cielo, _de.Apariencia.Actual.Tema, EpocaFija ?? (_de.Ajustes.Actuales.General.Temporada ? Epocas.De(hoy) : Epoca.Verano), !reloj.ConMovimiento);
+            CieloFijo ?? reloj.Cielo, _de.Apariencia.Actual.Tema, EpocaFija ?? (_de.Ajustes.Actuales.General.Temporada ? Epocas.De(hoy) : Epoca.Verano), !reloj.ConMovimiento, _de.Motor.Mascota);
 
         int EnArte(double dip) => (int)Math.Ceiling(Math.Round(dip * escala, 3) / px.P);
     }
@@ -424,7 +425,7 @@ internal sealed class VistaDeAldea : Grid, IDisposable
         _fallo.Poner(fallo);
     }
 
-    /* ── Clawd y su letrero ── */
+    /* ── el vigía y su letrero ── */
 
     private void PulsarGuarda()
     {
@@ -455,7 +456,7 @@ internal sealed class VistaDeAldea : Grid, IDisposable
         return ((int)Math.Ceiling((ancho + 40) / px.Arte) + 2, Math.Max(10, (int)Math.Ceiling(26 / px.Arte)));
     }
 
-    // A quién mira Clawd: el mando y el letrero dicen lo mismo que se ve
+    // A quién mira el vigía: el mando y el letrero dicen lo mismo que se ve
     private void PonerMirada()
     {
         if (_lienzo.Escena is not { } escena || _lienzo.Puesto is not { } puesto) return;
@@ -537,6 +538,7 @@ internal sealed class VistaDeAldea : Grid, IDisposable
         _de.Apariencia.Cambio -= AlCambiarLaApariencia;
         _de.Apariencia.HoraCambiada -= AlCambiar;
         _de.Motor.Reloj.MovimientoCambiado -= AlCambiar;
+        _de.Motor.AspectoCambiado -= AlCambiar;
         _lienzo.Dispose();
     }
 }

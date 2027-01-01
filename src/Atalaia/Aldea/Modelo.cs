@@ -1,3 +1,4 @@
+using Atalaia.Diorama;
 using Atalaia.Motor;
 
 namespace Atalaia.Aldea;
@@ -16,6 +17,13 @@ public static class Epocas
         <= 920 => Epoca.Verano,
         _ => Epoca.Otono,
     };
+
+    /// <summary>La época como la llama el contrato (<c>seasons</c>) si tiene gorros, o null.</summary>
+    public static string? ConGorros(this Epoca epoca, Contrato contrato)
+    {
+        var id = epoca.ToString().ToLowerInvariant();
+        return contrato.Epocas.ContainsKey(id) ? id : null;
+    }
 }
 
 internal enum TipoDeCasa { DosAguas, Hastial, Cupula }
@@ -34,7 +42,7 @@ internal enum LucesDeCasa { Encendidas, Tenues, Apagadas }
 /// <summary>Cómo está una cuenta, en una palabra, por orden de urgencia.</summary>
 internal enum EstadoDeCasa { Espera, Limite, Trabajando, Libre, Duerme, Cerrada }
 
-/// <summary>Cómo está Clawd en la torre cuando no señala a nadie.</summary>
+/// <summary>Cómo está el vigía en la torre cuando no señala a nadie.</summary>
 internal enum EstadoDelVigia { Calma, Espera, Limite, Duerme }
 
 /// <summary>Cómo es una casa. <c>Chimenea</c>: −1 a la izquierda, 1 a la derecha, 0 sin ella. <c>Pintura</c>: clara, oscura y luz.</summary>
@@ -93,5 +101,5 @@ internal sealed class PuntosDeCasa
     public List<(int X, int Y, int Radio)> Altas { get; } = [];
 }
 
-/// <summary>A quién mira Clawd: el punto de la escena, y si es porque te espera o porque acaba de terminar.</summary>
+/// <summary>A quién mira el vigía: el punto de la escena, y si es porque te espera o porque acaba de terminar.</summary>
 internal sealed record Mirada(Parcela Casa, bool Espera, int X, int Y);

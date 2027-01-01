@@ -6,7 +6,7 @@ using Atalaia.Estado;
 namespace Atalaia.Motor;
 
 /// <summary>
-/// Lo que el panel (interfaz) pide al motor: las salas vivas, el mini Clawd y los glifos, todo a la escala P de su
+/// Lo que el panel (interfaz) pide al motor: las salas vivas, la miniatura de la mascota y los glifos, todo a la escala P de su
 /// ventana. La implementación de la app es <see cref="MotorDelDiorama"/>; en las pruebas de la interfaz, un doble.
 /// Todo en el hilo de la interfaz.
 /// </summary>
@@ -19,8 +19,11 @@ public interface IArteDelPanel
     /// </summary>
     ISalaViva CrearSala(string sala, double escala, int? p = null);
 
-    /// <summary>El mini Clawd de la cabecera (<c>mini.parpadeo</c>, en bucle) a la escala de la ventana.</summary>
-    IArteVivo CrearMiniClawd(double escala);
+    /// <summary>
+    /// La miniatura de la mascota elegida (la de la cabecera), parpadeando, a la escala de la ventana. Sigue a la mascota y
+    /// a la época: al cambiar puede medir otra cosa (<see cref="ArteVivo.Mostrar"/> lo sigue).
+    /// </summary>
+    IArteVivo CrearMini(double escala);
 
     /// <summary>
     /// Un glifo de color (<c>claude</c>, <c>antigravity</c>, <c>gemini</c>, <c>ficha-espera</c>, <c>ficha-limite</c>)
@@ -50,7 +53,8 @@ public interface IArteVivo : IDisposable
 {
     /// <summary>
     /// Un mapa de bits de P × arte píxeles físicos, a 96 ppp: su tamaño natural no cuenta, la Image va de
-    /// <see cref="AnchoDip"/> × <see cref="AltoDip"/> (así cada píxel cae en uno físico). Es siempre el mismo objeto.
+    /// <see cref="AnchoDip"/> × <see cref="AltoDip"/> (así cada píxel cae en uno físico). Es siempre el mismo objeto,
+    /// salvo que cambie de tamaño.
     /// Si la ventana cambia de escala (<c>DpiChanged</c>), se desecha el arte y se crea otro.
     /// </summary>
     ImageSource Imagen { get; }

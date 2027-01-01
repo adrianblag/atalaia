@@ -5,7 +5,7 @@ using Atalaia.Diorama;
 namespace Atalaia.Motor;
 
 /// <summary>
-/// Algo que el reloj único anima: una sala, el mini Clawd o el icono de la bandeja. Dice cuándo cambia su imagen y se
+/// Algo que el reloj único anima: una sala, la miniatura de la mascota o el icono de la bandeja. Dice cuándo cambia su imagen y se
 /// repinta cuando le toca. Todo en el hilo de la interfaz.
 /// </summary>
 public interface IParticipanteDelReloj

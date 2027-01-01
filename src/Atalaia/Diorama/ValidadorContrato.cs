@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.Text.RegularExpressions;
+using Atalaia.Mascotas;
 using static Atalaia.Diorama.EstadoOcupante;
 
 namespace Atalaia.Diorama;
@@ -12,7 +13,7 @@ namespace Atalaia.Diorama;
 /// </summary>
 internal static partial class ValidadorContrato
 {
-    public const int VersionEsperada = 2;
+    public const int VersionEsperada = 3;
 
     /// <summary>Medidas de una habitación, en píxeles de arte.</summary>
     public const int Ancho = 56, Alto = 36;
@@ -81,6 +82,8 @@ internal static partial class ValidadorContrato
             Cielo();
             Bandeja();
             PosesDeUnaVez();
+            Epocas();
+            Mascotas();
             Glifos();
             Tokens();
             Pixel();
@@ -116,6 +119,10 @@ internal static partial class ValidadorContrato
             Ids("poses", c.Poses);
             Ids("occupants", c.Ocupantes);
             Ids("rooms", c.Habitaciones);
+            Ids("seasons", c.Epocas);
+            Ids("mascots.figures", c.Mascotas.Figuras);
+            foreach (var (id, a) in Ordenadas(c.Mascotas.Creador.Apartados)) Ids($"mascots.builder.slots.{id}", a.Opciones);
+            foreach (var (id, a) in Ordenadas(c.Mascotas.Creador.Colores)) Ids($"mascots.builder.colors.{id}", a);
             Ids("glyphs", c.Glifos);
             var t = c.Tokens;
             Ids("tokens.colors", t.Colores); Claves("tokens.colors", t.Colores);
@@ -490,6 +497,106 @@ internal static partial class ValidadorContrato
                 foreach (var otro in _otrosUsos.GetValueOrDefault(id) ?? [])
                     Error($"Una pose de una vez solo puede ir en los estados de hueco (trabajando, espera, libre, terminado): {id} está en {otro}");
             }
+        }
+
+        // ── P. gorros de la época en las habitaciones ──
+        private void Epocas()
+        {
+            foreach (var (epoca, e) in Ordenadas(c.Epocas))
+                foreach (var (id, g) in Ordenadas(e.Gorros))
+                {
+                    if (!c.Sprites.ContainsKey(id)) Error($"El gorro de {epoca} es de un sprite inexistente: {id}");
+                    if (!c.Sprites.ContainsKey(g.Sprite)) Error($"Sprite inexistente «{g.Sprite}» en los gorros de {epoca}");
+                }
+        }
+
+        // ── Q. mascotas: todo lo que el taller busca por nombre está, y cada letra tiene color ──
+        private void Mascotas()
+        {
+            var m = c.Mascotas;
+            var b = m.Creador;
+            var gorro = ExistePaleta(m.PaletaDelGorro, "mascots.hat") ? c.Paletas[m.PaletaDelGorro].Caracteres : [];
+            foreach (var (donde, id) in m.Orden.Select(id => ("mascots.order", id)).Prepend(("mascots.default", m.DeSerie)))
+                if (!m.Figuras.ContainsKey(id) && !b.DeSerie.ContainsKey(id)) Error($"Mascota inexistente «{id}» en {donde}");
+            if (!m.Orden.Contains(m.DeSerie)) Error($"mascots.order no trae la mascota de serie, {m.DeSerie}");
+
+            foreach (var (id, f) in Ordenadas(m.Figuras))
+            {
+                var q = $"mascota {id}";
+                if (f.Paleta is null) Error($"Falta la paleta de la {q}");
+                else if (ExistePaleta(f.Paleta, q)) FiguraOk(f, [.. c.Paletas[f.Paleta].Caracteres, .. gorro], q);
+            }
+
+            if (!MismoConjunto(b.Apartados.Keys.ToArray(), Personaje.Apartados)) Error($"mascots.builder.slots tiene que ser {string.Join(", ", Personaje.Apartados)}");
+            else if (!MismoConjunto(b.Gamas.Keys.ToArray(), Personaje.Gamas) || !MismoConjunto(b.Colores.Keys.ToArray(), Personaje.Gamas)
+                || !MismoConjunto(b.OrdenDeColores.Keys.ToArray(), Personaje.Gamas)) Error($"Las gamas de mascots.builder tienen que ser {string.Join(", ", Personaje.Gamas)}");
+            else CreadorOk(b, gorro);
+        }
+
+        private void CreadorOk(Creador b, ImmutableArray<char> gorro)
+        {
+            if (!MismoConjunto(b.Capas, Personaje.Apartados)) Error("mascots.builder.layers no trae todos los apartados");
+            foreach (var letra in b.Tintas.Keys.Concat(b.Apartados["top"].Opciones.Values.SelectMany(o => o.Mangas.SelectMany(m => new[] { m.Key, m.Value }))).Distinct())
+                if (letra.Length != 1 || !Paleta.EsCaracterValido(letra[0])) Error($"Letra no válida en mascots.builder: «{letra}»");
+            foreach (var (gama, colores) in Ordenadas(b.Colores))
+            {
+                if (!MismoConjunto(colores.Keys.ToArray(), b.OrdenDeColores[gama])) Error($"mascots.builder.colorOrder.{gama} no trae todos los colores");
+                foreach (var (id, tonos) in Ordenadas(colores))
+                    if (tonos.Length != b.Gamas[gama].Length) Error($"El color {id} de {gama} tiene {tonos.Length} tonos y la gama, {b.Gamas[gama].Length} letras");
+            }
+            HashSet<char> letras = [.. gorro, .. b.Tintas.Keys.Concat(b.Gamas.Values).SelectMany(x => x), .. b.Apartados["top"].Opciones.Values.SelectMany(o => o.Mangas.Keys).SelectMany(x => x)];
+            FiguraOk(b.Cuerpo, letras, "mascots.builder.body");
+            foreach (var (apartado, a) in Ordenadas(b.Apartados))
+            {
+                if (a.Orden.IsDefaultOrEmpty || !MismoConjunto(a.Orden, a.Opciones.Keys.ToArray())) Error($"mascots.builder.slots.{apartado}.order no trae todas las opciones");
+                foreach (var (id, o) in Ordenadas(a.Opciones))
+                    foreach (var (pieza, cuerpo, donde) in new (TrozosDePieza, DibujoDeMascota, string)[] { (o, b.Cuerpo, $"pieza {apartado} {id}"), (o.Mini, b.Cuerpo.Mini, $"pieza {apartado} {id}, mini") })
+                    {
+                        // Los del cuerpo lo cambian: no pueden salirse de él
+                        TrozosOk(pieza.Cuerpo, letras, donde, cuerpo, margen: 0);
+                        TrozosOk([.. pieza.Detras, .. pieza.Encima, .. pieza.Delante], letras, donde, cuerpo);
+                    }
+            }
+            if (!b.DeSerie.ContainsKey(Creador.Inicio)) Error($"Falta el personaje «{Creador.Inicio}», con el que empieza el creador");
+            foreach (var (id, p) in Ordenadas(b.DeSerie))
+                if (b.Apartados.Values.All(a => !a.Orden.IsDefaultOrEmpty) && b.Ajustar(p) != p) Error($"El personaje {id} pide una pieza o un color que no existe");
+        }
+
+        private void FiguraOk(Figura f, HashSet<char> letras, string donde)
+        {
+            DibujoOk(f, letras, donde);
+            DibujoOk(f.Mini, letras, donde + ", mini");
+            foreach (var (lado, d) in f.Tallas.OrderBy(kv => kv.Key)) DibujoOk(d, letras, $"{donde}, {lado} px");
+            if (f.Filas.IsDefaultOrEmpty) return;
+            if (f.Talle < 0 || f.Talle >= f.Filas.Length) Error($"waist fuera del dibujo en {donde}: {f.Talle}");
+            TrozosOk([.. f.Brazos.Medio, .. f.Brazos.Arriba, .. f.EnIcono], letras, donde, f);
+            foreach (var (pose, p) in Ordenadas(f.Propias))
+            {
+                if (!Enum.GetValues<PoseDeMascota>().Any(x => Taller.Nombre(x) == pose)) Error($"Pose desconocida en {donde}: {pose}");
+                TrozosOk([new Trozo { X = 0, Y = 0, Filas = p.Filas }], letras, $"{donde}, {pose}", f);
+            }
+        }
+
+        private void DibujoOk(DibujoDeMascota d, HashSet<char> letras, string donde)
+        {
+            if (FilasOk(d.Filas, null, donde) is null) return;
+            TrozosOk([new Trozo { X = 0, Y = 0, Filas = d.Filas }], letras, donde, d);
+            TrozosOk([.. d.Detras, .. d.Encima, .. d.Delante, .. d.Ojos.Cerrados, .. d.Ojos.Cansados, .. d.Ojos.Felices, .. d.Gorros.Values.SelectMany(t => t), .. d.Gestos?.Values.SelectMany(t => t) ?? []], letras, donde, d);
+            if (d.Ojos.Cerrados.IsDefaultOrEmpty) Error($"Sin ojos cerrados en {donde}");
+            foreach (var epoca in c.Epocas.Keys.Order(StringComparer.Ordinal))
+                if (!d.Gorros.ContainsKey(epoca)) Error($"Falta el gorro de {epoca} en {donde}");
+            foreach (var (de, a) in Ordenadas(d.Apaga))
+                if (de.Length != 1 || a.Length != 1 || !letras.Contains(a[0])) Error($"off no válido en {donde}: {de} → {a}");
+        }
+
+        // Cada trozo cabe en la rejilla del taller (el dibujo y su margen) y cada letra tiene color; el espacio y el punto no pintan
+        private void TrozosOk(ImmutableArray<Trozo> trozos, HashSet<char> letras, string donde, DibujoDeMascota d, int margen = Taller.Margen)
+        {
+            if (d.Filas.IsDefaultOrEmpty) return;
+            var sinColor = new SortedSet<char>(trozos.SelectMany(t => t.Filas).SelectMany(f => f).Where(ch => ch is not (' ' or '.') && !letras.Contains(ch)));
+            if (sinColor.Count > 0) Error($"Caracteres sin color en {donde}: {string.Concat(sinColor)}");
+            if (trozos.Any(t => t.X < -margen || t.Y < -margen || t.Y + t.Filas.Length > d.Filas.Length + margen || t.Filas.Any(f => t.X + f.Length > d.Filas[0].Length + margen)))
+                Error($"Un trozo se sale del dibujo en {donde}");
         }
 
         // ── J. glifos ──

@@ -11,7 +11,7 @@ namespace Atalaia.Panel.Vistas.Primitivas;
 /// </summary>
 public static class ContextoDeVista
 {
-    /// <summary>El arte del motor (salas, mini Clawd y glifos). Sin él, los glifos no pintan nada.</summary>
+    /// <summary>El arte del motor (salas, mascota y glifos). Sin él, los glifos no pintan nada.</summary>
     public static readonly DependencyProperty ArteProperty = DependencyProperty.RegisterAttached(
         "Arte", typeof(IArteDelPanel), typeof(ContextoDeVista),
         new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.Inherits | FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender));

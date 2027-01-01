@@ -1,5 +1,6 @@
 using Atalaia.Aldea;
 using Atalaia.Diorama;
+using Atalaia.Mascotas;
 using Atalaia.Motor;
 using Atalaia.Tests.Motor;
 
@@ -55,7 +56,7 @@ public class TrazadoTests
         foreach (var (w, h) in ((int, int)[])[(640, 333), (480, 289), (373, 229)])
         {
             var horno = new Horno(MotorDePrueba.Contrato);
-            var arte = new Dibujos(horno, Cielo.Noche, Tema.Oscuro, Epoca.Navidad, quieto: false);
+            var arte = new Dibujos(horno, Cielo.Noche, Tema.Oscuro, Epoca.Navidad, quieto: false, Taller.Elegir(horno.Contrato, "moucho"));
             var escena = new EscenaDeAldea(horno, arte, new Trazado(w, h, cuentas, 3, 2), _ => (40, 10));
             escena.PintarFijo();
             escena.PintarVivo(new Momento(1234, Saludo: 300));

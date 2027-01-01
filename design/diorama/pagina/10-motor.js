@@ -8,11 +8,12 @@
  *
  * API para las vistas (estable: el panel, la bandeja, las escalas y las pantallas la usan a la vez;
  * se puede ampliar, pero no cambiar ni quitar nada de lo que sigue):
- *   Motor.iniciar(datos, {escala, tema, quieto, hora})   lo llama el arranque
+ *   Motor.iniciar(datos, {escala, tema, quieto, hora, epoca})   lo llama el arranque
  *   Motor.datos · Motor.escala · Motor.quieto            (solo lectura)
  *   Motor.P(escala?)                píxeles físicos por píxel de arte
  *   Motor.css(px, escala?)          píxeles físicos → px de CSS (px / escala)
  *   Motor.tema() · Motor.ponerTema(t)    'light' | 'dark'; ponerTema repinta todo
+ *   Motor.epoca() · Motor.ponerEpoca(e)  una de seasons, o null; con ella, Clawd y Arco llevan su gorro
  *   Motor.cielo(fecha?)             'dia' | 'atardecer' | 'noche' (o el de ?hora)
  *   Motor.color(valor, tema?)       ["#claro", "#oscuro"] → "#RRGGBB"
  *   Motor.componer(sala, estado, {tema, cielo, t})   la regla, pura → {capas, ocupantes, luces, mas, cielo, tema, cambio}
@@ -20,7 +21,9 @@
  *   Motor.lienzoSala(sala, estado, {escala, cielo, tema})  <canvas> con .cambiar(estado); con «tema» el
  *                                   lienzo se queda en ese tema (si no, sigue a Motor.tema())
  *   Motor.lienzoPose(pose, {escala, P, desde, rejilla, tema})   <canvas>
- *   Motor.lienzoIcono(tamano, barra, estado, {escala})          <canvas> de tamano × tamano px físicos
+ *   Motor.lienzoIcono(tamano, barra, estado, {escala})          <canvas> de tamano × tamano px físicos (el de Clawd;
+ *                                   el de las demás mascotas lo hace el Taller con sus avisos y sus tiempos)
+ *   Motor.lienzoMini({quien, eleccion, escala, P, epoca})       <canvas>: la miniatura de una mascota, parpadeando
  *   Motor.glifoSVG(id, {escala, etiqueta, color})    cadena <svg> (los monocromos usan currentColor)
  *   Motor.arrancar() · Motor.parar()                 reloj único
  * Estado de una habitación: {room: 'activa', slots: [{state: 'trabajando', desde: ms}]}.
@@ -30,7 +33,7 @@
  */
 'use strict';
 const Motor = (() => {
-  let D = null, escalaBase = 1, temaActual = 'light', quieto = false, horaFija = null;
+  let D = null, escalaBase = 1, temaActual = 'light', quieto = false, horaFija = null, epocaActual = null;
   const horneados = new Map();          // sprite|paleta|tema → horneado
   const deParches = new WeakMap();      // parche → Map(paleta|tema → horneado)
   const vivos = [];                     // lienzos animados o que dependen del tema o del cielo
@@ -140,6 +143,11 @@ const Motor = (() => {
     return Infinity;
   }
   const duracion = Po => Po.seq.length * 1000 / Po.fps;
+  // El gorro de la época, encima del sprite que lo lleva (x, y: donde cae su ancla). Por encima del corte de la luz: no cambia.
+  function gorro(B, spriteId, x, y, tema) {
+    const g = epocaActual && D.seasons[epocaActual].hats[spriteId]; if (!g) return;
+    const b = hornear(g.sprite, null, tema); estampar(B, b, x + g.x - b.ax, y + g.y - b.ay, null, 0);
+  }
   // Pinta un fotograma con la esquina de la caja de la pose en (x0, y0). Las
   // coordenadas de cada sprite en el fotograma son las de su ancla.
   function pintarPose(B, poseId, x0, y0, desde, t, tema, luz) {
@@ -148,6 +156,7 @@ const Motor = (() => {
       const S = D.sprites[c.sprite], b = hornear(c.sprite, S.palette, tema);
       const otro = luz && S.palette === luz.de ? hornear(c.sprite, luz.a, tema) : null;
       estampar(B, b, x0 + c.x - b.ax, y0 + c.y - b.ay, otro, luz ? luz.corte : Infinity);
+      gorro(B, c.sprite, x0 + c.x, y0 + c.y, tema);
     });
   }
 
@@ -309,6 +318,24 @@ const Motor = (() => {
     return cv;
   }
 
+  // La miniatura de la cabecera: la mascota de «quien» (sin él, la oficial; con «eleccion», un personaje a medida), con el
+  // parpadeo de la pose mini.parpadeo. Las dos imágenes comparten caja, apoyadas abajo.
+  function lienzoMini(op) {
+    op = op || {};
+    const Q = Taller.elegir(D, op.quien || (op.eleccion ? '' : D.mascots.default), op.eleccion), Po = D.poses['mini.parpadeo'], p = op.P || P(op.escala);
+    const epoca = op.epoca === undefined ? epocaActual : op.epoca, fotos = [false, true].map(c => Taller.mini(Q.figure, c, epoca));
+    const izq = Math.min(...fotos.map(f => f.anchor[0])), alto = Math.max(...fotos.map(f => f.anchor[1])), w = Math.max(...fotos.map(f => f.anchor[0] - izq + f.rows[0].length));
+    const paleta = Object.fromEntries(Object.entries(Q.colors).map(([c, v]) => [c, [v]])), cv = lienzo(w * p, alto * p, op.escala), B = bufer(w, alto);
+    const horneadas = fotos.map(f => hornearFilas(f.rows, paleta, 'light', 0, 0));
+    cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Atalaia');
+    vivo(cv, t => {
+      const i = Po.seq[paso(Po, 0, t)];
+      B.px.fill(0); estampar(B, horneadas[i], fotos[i].anchor[0] - izq, alto - fotos[i].anchor[1], null, 0); volcar(cv, B, p);
+      return siguiente(Po, 0, t);
+    });
+    return cv;
+  }
+
   // Icono de la bandeja: N × N píxeles físicos. 36 = el de 32 con 2 px de margen;
   // 40 y 48 = los de 20 y 24 al doble. El tema del icono es el de la barra.
   function lienzoIcono(tamano, barra, estado, op) {
@@ -390,17 +417,15 @@ const Motor = (() => {
     D = datos; op = op || {};
     escalaBase = op.escala || 1; temaActual = op.tema || 'light'; quieto = !!op.quieto;
     horaFija = D.sky.names.indexOf(op.hora) >= 0 ? op.hora : null;
+    epocaActual = op.epoca && D.seasons[op.epoca] ? op.epoca : null;
   }
-  function ponerTema(t) {
-    temaActual = t;
-    const ahora = performance.now();
-    vivos.forEach(v => v.repintar(ahora));
-    programar();
-  }
+  function repintarTodo() { const ahora = performance.now(); vivos.forEach(v => v.repintar(ahora)); programar(); }
+  function ponerTema(t) { temaActual = t; repintarTodo(); }
+  function ponerEpoca(e) { epocaActual = e && D.seasons[e] ? e : null; repintarTodo(); }
 
   return {
-    iniciar, P, css, color, cielo, componer, lienzoSala, lienzoPose, lienzoIcono, glifoSVG, arrancar, parar, ponerTema,
-    tema: () => temaActual,
+    iniciar, P, css, color, cielo, componer, lienzoSala, lienzoPose, lienzoMini, lienzoIcono, glifoSVG, arrancar, parar, ponerTema, ponerEpoca,
+    tema: () => temaActual, epoca: () => epocaActual,
     get datos() { return D; }, get escala() { return escalaBase; }, get quieto() { return quieto; }
   };
 })();

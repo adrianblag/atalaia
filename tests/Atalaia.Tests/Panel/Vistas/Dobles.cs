@@ -41,7 +41,7 @@ public sealed class ArteDePrueba(Contrato contrato) : IArteDelPanel
     /// <summary>La imagen de una sala para una P (id de sala, P, escala). Sin ella, una imagen lisa.</summary>
     public Func<string, int, double, BitmapSource?>? ImagenDeSala { get; set; }
 
-    /// <summary>La imagen del mini Clawd para una P. Sin ella, una imagen lisa.</summary>
+    /// <summary>La imagen de la miniatura de la mascota para una P. Sin ella, una imagen lisa.</summary>
     public Func<int, double, BitmapSource?>? ImagenDeMini { get; set; }
 
     /// <summary>Las salas pedidas y aún vivas (para comprobar que las vistas las sueltan).</summary>
@@ -57,7 +57,7 @@ public sealed class ArteDePrueba(Contrato contrato) : IArteDelPanel
         return s;
     }
 
-    public IArteVivo CrearMiniClawd(double escala)
+    public IArteVivo CrearMini(double escala)
     {
         var pose = contrato.Poses[IdsDeLaApp.PoseMini];
         var p = EscalaPixel.P(escala);

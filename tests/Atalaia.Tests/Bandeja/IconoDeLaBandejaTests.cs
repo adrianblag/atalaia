@@ -395,6 +395,21 @@ public class IconoDeLaBandejaTests
     });
 
     [Fact]
+    public void Cambia_de_iconos_con_la_mascota_y_con_la_epoca() => HiloSta.Ejecutar(() =>
+    {
+        using var b = new Banco(Trabajando());
+        foreach (var cambio in (Action[])[() => b.Motor.MotorDelDiorama.PonerMascota("clawd"), () => b.Motor.MotorDelDiorama.Epoca = "navidad"])
+        {
+            var antes = b.Area.Hicon;
+            cambio();
+            Assert.NotEqual(antes, b.Area.Hicon);
+            Assert.Equal(b.Icono.HiconDe(EstadoIcono.Trabajando, 0), b.Area.Hicon);
+            Assert.Equal("modificar:icono", b.Area.Llamadas[^1]);
+        }
+        Assert.Equal((16, Barra.Oscuro, EstadoIcono.Trabajando), b.Animacion);
+    });
+
+    [Fact]
     public void Terminado_se_va_al_abrir_el_panel_o_sin_la_opcion() => HiloSta.Ejecutar(() =>
     {
         using var b = new Banco(Con(Una("Claude · A", sesiones: (EstadoSesion.Terminado, T0))));

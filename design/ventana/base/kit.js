@@ -260,18 +260,25 @@ const K = (() => {
     L.r(x, y, ancho, 2, amb(p.cara[0])).r(x, y, ancho, 1, amb(p.luz)); return L;
   }
 
-  /* ── el vigía: Clawd de guardia. (x, y) = suelo, centro de los pies; ocupa 22 × 14 y el catalejo sale 9 px ──
-   * estado: 'calma' (otea a un lado y a otro), 'espera' (brazo en alto, «!» y salta), 'limite' (cansado), 'duerme', 'nadie' */
-  const LATON = { o: '#4A1D10', a: '#8E5A1E', b: '#D79A35', c: '#FFD978', v: '#BFEFFF' };
-  const CATALEJO = ['...ooooo.', 'ooobbbcvo', 'oaabbbbvo', 'ooaaaaaao', '...ooooo.'];
-  function vigia(L, x, y, estado, t, op) {
-    if (estado === 'nadie') return L; op = op || {}; const k = quieto ? 0 : Math.floor(t / 125), n = hora() === 'noche' ? 0.42 : hora() === 'atardecer' ? 0.35 : 0, alto = op.alto || 14, s = (id, dx, dy, e) => (op.mascota ? op.mascota(id.slice(6), dx || 0, dy || 0, e) : L.sprite(id, x - 11 + (dx || 0), y - 14 + (dy || 0), { amb: op.luz ? n * 0.4 : n, espejo: e }));
-    if (estado === 'duerme') { s('clawd.mesa' + (Math.floor(k / 8) & 1), 0, 0); const f = quieto ? 4 : (k >> 1) % 12; if (f > 2) L.sprite('fx.zS', x + 9, y - alto - (f >> 2)); if (f > 6) L.sprite('fx.zL', x + 13, y - alto - 6 - (f >> 2)); return L; }
-    if (estado === 'limite') { s('clawd.cansado' + (Math.floor(k / 6) & 1), 0, 0); if ((k >> 2) % 6 < 3) L.sprite('fx.gota', x + 9, y - alto + 1); return L; }
-    if (estado === 'espera') { const f = k % 12, alto = !quieto && f < 2 ? 1 : 0; s(f % 4 < 2 ? 'clawd.brazoArriba' : 'clawd.brazoMedio', 0, -alto); L.sprite('fx.bocadillo', x - 17, y - alto - 9 - (f < 6 ? 0 : 1), { espejo: true }); return L; }
-    const c = quieto ? 5 : k % 96, izq = c >= 48, f = c % 48, guino = f === 20 || f === 21;                                      // 6 s a cada lado
-    s(guino ? 'clawd.parpadeo' : (f >> 3) & 1 ? 'clawd.respira' : 'clawd.base', 0, 0, izq);
-    if (f > 3 && f < 45) { const sube = (f >> 4) & 1; L.filas(CATALEJO, Object.fromEntries(Object.entries(LATON).map(([a, b]) => [a, a === 'v' ? b : mezcla(b, amb(b), n)])), izq ? x - 14 : x + 6, y - 11 - sube, { espejo: izq }); }
+  /* ── la mascota de guardia ── la de ?mascota= (una de mascots.order) o, sin ella, la oficial. Sus dibujos salen del taller
+   * del diorama (src/taller.js), con el gorro de la época puesto. */
+  let guarda = null; const fotos = new Map();
+  function ponerMascota(quien, eleccion) { const M = DIORAMA.mascots; guarda = Taller.elegir(DIORAMA, eleccion || M.order.includes(quien) ? quien : M.default, eleccion); fotos.clear(); }
+  function foto(nombre, epoca) { if (!guarda) ponerMascota(q.get('mascota')); epoca = epoca && DIORAMA.seasons[epoca] ? epoca : null; const k = nombre + '|' + epoca; if (!fotos.has(k)) fotos.set(k, nombre === 'mini' ? Taller.mini(guarda.figure, false, epoca) : Taller.pose(guarda.figure, nombre, epoca)); return fotos.get(k); }
+  // Por dónde sale el catalejo mirando a la derecha y lo que levanta del suelo (con dos píxeles de aire, para lo que lleva encima)
+  const mascota = epoca => ({ alto: foto('base', epoca).anchor[1] + 2, catalejo: guarda.figure.spyglass });
+  // Una pose con los pies en (x, y); op.amb = 0..1, cuánta luz de la hora le llega
+  function pintarMascota(L, nombre, x, y, op) {
+    const S = foto(nombre, op && op.epoca), n = (op && op.amb) || 0, e = op && op.espejo, pal = {}; for (const c in guarda.colors) pal[c] = n ? mezcla(guarda.colors[c], amb(guarda.colors[c]), n) : guarda.colors[c];
+    return L.filas(S.rows, pal, x - (e ? S.rows[0].length - S.anchor[0] : S.anchor[0]), y - S.anchor[1], { espejo: e });
+  }
+
+  /* ── el vigía en su torre. (x, y) = suelo, centro de los pies; pinta(pose, dy) = la mascota; alto = lo que levanta ──
+   * estado: 'limite' (cansado), 'duerme', 'nadie' (con alguien que espera o en calma lo lleva la escena, que sabe a quién mira) */
+  function vigia(L, x, y, estado, t, pinta, alto) {
+    const k = quieto ? 0 : Math.floor(t / 125);
+    if (estado === 'duerme') { pinta('mesa' + (Math.floor(k / 8) & 1)); const f = quieto ? 4 : (k >> 1) % 12; if (f > 2) L.sprite('fx.zS', x + 9, y - alto - (f >> 2)); if (f > 6) L.sprite('fx.zL', x + 13, y - alto - 6 - (f >> 2)); }
+    if (estado === 'limite') { pinta('cansado' + (Math.floor(k / 6) & 1)); if ((k >> 2) % 6 < 3) L.sprite('fx.gota', x + 9, y - alto + 1); }
     return L;
   }
   // El estado del vigía sale de todas las cuentas: alguien te espera > límite > trabajando o libre > todo dormido
@@ -319,6 +326,6 @@ const K = (() => {
   }
 
   return { hora, ponerHora, alCambiar, quieto, amb, mezcla, int, azar, picadillo, perfil, trama, lienzo, Lienzo, CIELOS, GRANITO, LUZ,
-    cielo, estrellas, luna, sol, nube, monte, mar, muro, tejado, pino, arbol, mata, humo, farol, bandera, gaviota, torre, almenas, vigia, estadoVigia, rotulo, ANCHO_ROTULO, escena, escenas, dibujo, Pventana };
+    cielo, estrellas, luna, sol, nube, monte, mar, muro, tejado, pino, arbol, mata, humo, farol, bandera, gaviota, torre, almenas, ponerMascota, foto, mascota, pintarMascota, vigia, estadoVigia, rotulo, ANCHO_ROTULO, escena, escenas, dibujo, Pventana };
 })();
 window.K = K;

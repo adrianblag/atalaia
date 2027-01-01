@@ -160,6 +160,11 @@ const ESCENAS = [
   { id: 'limite-cuatro', room: 'limite', slots: [{ state: 'espera', desde: 0 }, { state: 'trabajando', desde: -50 }, { state: 'libre', desde: 0 }, { state: 'libre', desde: 0 }] },
   // Tecleo y pausa de las ráfagas de «trabajando» (8 fps, 20 pasos): pasos 3, 7 y 13, con los dos huecos desfasados.
   ...[3, 7, 13].map(s => ({ id: 'rafaga-' + s, room: 'activa', t: T0 + s * 125 + 10, slots: [{ state: 'trabajando', desde: 0 }, { state: 'trabajando', desde: -375 }] })),
+  // Con el gorro de la época: dos sesiones, saltando, en el límite y durmiendo.
+  { id: 'navidad-dos', epoca: 'navidad', room: 'activa', slots: [{ state: 'trabajando', desde: -60 }, { state: 'espera', desde: -9000 }] },
+  { id: 'navidad-salto', epoca: 'navidad', room: 'activa', slots: [{ state: 'terminado', desde: T0 - 300 }, { state: 'libre', desde: 0 }] },
+  { id: 'navidad-limite', epoca: 'navidad', room: 'limite', slots: [{ state: 'espera', desde: 0 }] },
+  { id: 'navidad-durmiendo', epoca: 'navidad', room: 'durmiendo', slots: [] },
 ];
 const TEMAS = ['light', 'dark'], CIELOS = ['dia', 'atardecer', 'noche'];
 
@@ -170,7 +175,7 @@ function casosDeSalas(salas) {
     // seguidos cubren los seis pares tema × P), así que cada habitación pasa por los seis a lo largo de las escenas;
     // el cielo, por turnos aparte (escena + 2 × habitación), pasa por los tres en cada habitación.
     const k = s + r;
-    casos.push({ id: esc.id + '.' + sala, sala, room: esc.room, slots: esc.slots, t: esc.t || T0, quieto: !!esc.quieto,
+    casos.push({ id: esc.id + '.' + sala, sala, room: esc.room, slots: esc.slots, t: esc.t || T0, quieto: !!esc.quieto, epoca: esc.epoca || null,
       tema: TEMAS[k % 2], cielo: CIELOS[(s + 2 * r) % 3], p: [2, 3, 4][k % 3] });
   }));
   return casos;
@@ -185,7 +190,7 @@ async function enPagina(casos, ESCALAS) {
   const r = { salas: [], iconos: [], glifos: [], mini: [], cielo: null };
 
   for (const c of casos.salas) {
-    Motor.iniciar(D, { escala: 1, tema: c.tema, quieto: c.quieto });
+    Motor.iniciar(D, { escala: 1, tema: c.tema, quieto: c.quieto, epoca: c.epoca });
     window.__t = c.t;
     r.salas.push(leer(Motor.lienzoSala(c.sala, { room: c.room, slots: c.slots }, { escala: ESCALAS[c.p], cielo: c.cielo, tema: c.tema })));
   }

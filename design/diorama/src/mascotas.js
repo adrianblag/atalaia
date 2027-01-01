@@ -544,19 +544,79 @@ function figura(id) {
   return quita({ palette: 'mascota.' + id, rows: f.filas, behind: f.detras, over: f.encima, front: f.delante, waist: f.talle, spyglass: f.catalejo, eyes: ojos(f.ojos), arms: { half: f.brazos.medio, up: f.brazos.arriba },
     drawn: propias, hats: f.gorros, off: f.apaga, icon: f.icono, mini: chico(f.mini), sizes: tallas });
 }
+/* Los gorros de Clawd y Arco en sus habitaciones: por cada dibujo suyo, lo que cambia al ponerle el gorro (encima de su
+ * contorno, sin borrar nada), con la esquina respecto a los pies. Los dibujos iguales se comparten. */
+function gorrosDeCasa(epoca) {
+  const sprites = {}, hats = {}, vistos = {}, M = 8;
+  const poner = (quien, id, filas, ancla, dx, dy) => {
+    const w = filas[0].length + 2 * M, g = Array.from({ length: filas.length + 2 * M }, () => Array(w).fill('.')), pinta = (r, x, y, todo) => [...r].forEach((c, i) => { if (c !== '.' && c !== ' ' && c !== 'o') g[y][x + i] = todo || c; });
+    filas.forEach((r, j) => pinta(r, M, M + j, '#'));   // «#»: el cuerpo, que no cambia
+    F[quien].gorros[epoca].forEach(q => q.rows.forEach((r, j) => pinta(r, M + q.x + dx, M + q.y + dy + j)));
+    const lleno = (x, y) => g[y] && g[y][x] && g[y][x] !== '.', antes = (x, y) => (filas[y - M] && filas[y - M][x - M]) || '.', quiero = new Set(Object.keys(GORRO));
+    const s = g.map((r, y) => r.map((c, x) => { const n = c === '.' && (lleno(x + 1, y) || lleno(x - 1, y) || lleno(x, y + 1) || lleno(x, y - 1)) ? 'o' : c; return quiero.has(n) || (n === 'o' && antes(x, y) === '.' && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => quiero.has((g[y + b] || [])[x + a]))) ? n : '.'; }));
+    let c = [1e9, 1e9, -1, -1]; s.forEach((r, y) => r.forEach((k, x) => { if (k !== '.') c = [Math.min(c[0], x), Math.min(c[1], y), Math.max(c[2], x), Math.max(c[3], y)]; }));
+    const rows = s.slice(c[1], c[3] + 1).map(r => r.slice(c[0], c[2] + 1).join('')), clave = quien + rows.join('/');
+    if (!vistos[clave]) { vistos[clave] = 'gorro.' + epoca + '.' + quien + Object.keys(sprites).filter(k => k.startsWith('gorro.' + epoca + '.' + quien)).length; sprites[vistos[clave]] = { palette: 'gorro.' + quien, anchor: [0, 0], rows }; }
+    hats[id] = { sprite: vistos[clave], x: c[0] - M - ancla[0], y: c[1] - M - ancla[1] };
+  };
+  // Clawd: la cabeza es la primera fila con luz de lado a lado; en su dibujo base empieza en (5, 3)
+  const S = require('./personajes').construir().sprites;
+  Object.keys(S).filter(k => /^clawd\./.test(k)).forEach(k => {
+    const y = S[k].rows.findIndex(r => /h{10}/.test(r)), m = /h{10,}/.exec(S[k].rows[y]); poner('clawd', k, S[k].rows, S[k].anchor, m.index + ((m[0].length - 12) >> 1) - 4, y - 2);
+  });
+  Object.keys(ARCO).forEach(k => poner('arco', 'arco.' + k, S['arco.' + k].rows, S['arco.' + k].anchor, 1, 1));
+  return { sprites, hats };
+}
 function construir() {
-  const palettes = { 'mascota.gorro': paleta(GORRO) }, figures = {};
+  const palettes = { 'mascota.gorro': paleta(GORRO) }, figures = {}, sprites = {}, seasons = {};
   ORDEN.forEach(id => { figures[id] = figura(id); palettes['mascota.' + id] = paleta(F[id].pal); });
-  return { palettes, mascots: { default: ORDEN[0], order: [...ORDEN, 'adrian'], hat: 'mascota.gorro', figures, builder: creador() } };
+  ['clawd', 'arco'].forEach(id => { palettes['gorro.' + id] = paleta(Object.assign({ o: F[id].pal.o }, GORRO)); });
+  Object.keys(F.moucho.gorros).forEach(e => { const g = gorrosDeCasa(e); Object.assign(sprites, g.sprites); seasons[e] = { hats: g.hats }; });
+  return { palettes, sprites, seasons, mascots: { default: ORDEN[0], order: [...ORDEN, 'adrian'], hat: 'mascota.gorro', figures, builder: creador() } };
 }
 // Las piezas del personaje a medida, con las claves del contrato
 function creador() {
   const pieza = o => quita({ body: o.cuerpo, behind: o.detras, crown: o.copa, front: o.delante, shows: o.pelo, sleeves: o.mangas, mini: o.mini && pieza(o.mini) });
   const B = C.CUERPO, slots = {};
   Object.entries(C.APARTADOS).forEach(([k, v]) => { slots[k] = { order: Object.keys(v), options: Object.fromEntries(Object.entries(v).map(([id, o]) => [id, pieza(o)])) }; });
-  return { inks: C.FIJOS, ramps: Object.fromEntries(Object.entries(C.TINTAS).map(([k, v]) => [k, v.join('')])), colors: C.COLORES, layers: C.CAPAS, slots,
+  return { inks: C.FIJOS, ramps: Object.fromEntries(Object.entries(C.TINTAS).map(([k, v]) => [k, v.join('')])), colors: C.COLORES, colorOrder: Object.fromEntries(Object.entries(C.COLORES).map(([k, v]) => [k, Object.keys(v)])), layers: C.CAPAS, slots,
     body: { rows: B.filas, waist: B.talle, spyglass: B.catalejo, eyes: ojos(B.ojos), arms: { half: B.brazos.medio, up: B.brazos.arriba }, hats: B.gorros, mini: chico(Object.assign({}, B.mini, B.mini.ojos)) }, presets: C.DE_SERIE };
 }
 function paleta(pal) { const o = {}; Object.keys(pal).forEach(k => { o[k] = U.par(pal[k]); }); return o; }
 
-module.exports = { dueno: 'mascotas', prefijos: ['mascota'], construir, comprobar: () => ({ errores: [], avisos: [] }) };
+/* ───────────── comprobaciones ───────────── */
+// Todas las poses, las miniaturas y los iconos de cada mascota y de cada pieza del creador, con y sin gorro: que cada
+// letra tenga color, que nada se salga, que en la bandeja se vea el borde (3:1) y que los estados no se confundan.
+function comprobar(datos) {
+  const errores = [], M = datos.mascots, B = M.builder, epocas = [null, ...Object.keys(datos.seasons)], quienes = [];
+  M.order.forEach(id => quienes.push([id, () => Taller.elegir(datos, id)]));
+  const base = B.presets.inicio; Object.keys(B.slots).forEach(a => B.slots[a].order.forEach(id => quienes.push(['creador: ' + a + ' ' + id, () => Taller.elegir(datos, '', Object.assign({}, base, { [a]: id })), a !== 'hair' && a !== 'hat'])));
+  [['la mascota de serie', M.default]].concat(M.order.map(id => ['mascots.order', id])).forEach(([q, id]) => { if (!M.figures[id] && !B.presets[id]) errores.push(q + ': no existe ' + id); });
+  Object.keys(B.presets).forEach(id => { const e = B.presets[id]; Object.keys(B.slots).forEach(a => { if (!B.slots[a].options[e[a]]) errores.push('El personaje ' + id + ' pide una pieza que no existe: ' + a + ' ' + e[a]); }); Object.keys(B.ramps).forEach(k => { const v = e[k === 'skin' ? k : k + 'Color']; if (!B.colors[k][v]) errores.push('El personaje ' + id + ' pide un color que no existe: ' + k + ' ' + v); }); });
+  Object.keys(B.slots).forEach(a => { const o = Object.keys(B.slots[a].options).sort().join(), q = B.slots[a].order.slice().sort().join(); if (o !== q) errores.push('builder.slots.' + a + ': order no dice todas las opciones'); });
+  Object.keys(B.ramps).forEach(k => Object.keys(B.colors[k]).forEach(c => { if (B.colors[k][c].length !== B.ramps[k].length) errores.push('El color ' + c + ' de ' + k + ' no tiene ' + B.ramps[k].length + ' tonos'); }));
+  Object.keys(datos.seasons).forEach(e => Object.keys(M.figures).map(id => [id, M.figures[id]]).concat([['el creador', B.body]]).forEach(([id, F]) => [F, F.mini].concat(Object.values(F.sizes || {})).forEach(D => { if (!D.hats[e]) errores.push('A ' + id + ' le falta un gorro de ' + e + ' (figura, miniatura o tamaño)'); })));
+  if (errores.length) return { errores, avisos: [] };
+  const gris = c => (c ? Taller.contraste(c, '#000000') : 0);
+  quienes.forEach(([id, f, soloPoses]) => epocas.forEach(ep => {
+    const donde = id + (ep ? ' (' + ep + ')' : ''); let Q; try { Q = f(); } catch (e) { errores.push(donde + ': no se puede montar: ' + e.message); return; }
+    const C = Q.colors, sin = new Set(), mira = (q, s) => { s.rows.forEach(r => { for (const c of r) if (c !== '.' && !C[c]) sin.add(c); }); if (s.rows[0].length > 32 || s.rows.length > 32) errores.push(donde + ', ' + q + ': mide ' + s.rows[0].length + ' × ' + s.rows.length); };
+    try {
+      Taller.POSES.forEach(n => mira(n, Taller.pose(Q.figure, n, ep))); [false, true].forEach(c => { const s = Taller.mini(Q.figure, c, ep); mira('la mini', s); if (s.rows.length > 17) errores.push(donde + ': la mini mide ' + s.rows.length + ' filas y en la cabecera caben 17'); });
+      if (sin.size) { errores.push(donde + ': letras sin color: ' + [...sin].join('')); return; }
+      if (soloPoses) return;
+      datos.tray.drawn.forEach(N => datos.tray.bars.forEach(barra => {
+        const fotos = ['reposo', 'trabajando', 'espera', 'limite', 'terminado'].map(e => { const P = datos.poses[datos.tray.icons[N][barra][e]]; return P.frames.map((_, i) => Taller.icono(datos, Q.figure, C, N, barra, e, i, ep)); });
+        fotos.forEach((F, k) => F.forEach(g => g.forEach((r, y) => r.forEach((c, x) => {
+          if (!c || ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => g[y + b] === undefined ? false : g[y + b][x + a] === null)) return;
+          if (k < 4 && Taller.contraste(c, datos.tray.barColors[barra]) < 3) sin.add(c + ' en ' + N + ' ' + barra);
+        }))));
+        for (let a = 0; a < 5; a++) for (let b = a + 1; b < 5; b++) { let d = 0; const A = fotos[a][0], Z = fotos[b][0]; A.forEach((r, y) => r.forEach((c, x) => { if (Math.abs(gris(c) - gris(Z[y][x])) > 2) d++; })); if (d < N / 2) errores.push(donde + ': en la bandeja (' + N + ' ' + barra + ') se confunden los estados ' + a + ' y ' + b + ' (' + d + ' píxeles)'); }
+      }));
+      if (sin.size) errores.push(donde + ': bordes que no se ven en la bandeja: ' + [...sin].slice(0, 4).join(', '));
+    } catch (e) { errores.push(donde + ': ' + e.message); }
+  }));
+  return { errores, avisos: [] };
+}
+
+module.exports = { dueno: 'mascotas', prefijos: ['mascota', 'gorro'], construir, comprobar };

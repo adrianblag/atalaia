@@ -1,9 +1,0 @@
-<!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><title>La aldea con otra mascota</title>
-<link rel="stylesheet" href="../ventana/base/generado.css"><link rel="stylesheet" href="../ventana/base/ui.css"><link rel="stylesheet" href="../ventana/a-aldea.css">
-<script src="../ventana/base/generado.js"></script><script src="../ventana/base/kit.js"></script><script src="../ventana/base/datos.js"></script><script src="../ventana/base/ui.js"></script><script src="elegir-datos.js"></script></head>
-<body><script>
-// La aldea de siempre con la mascota que diga ?mascota= (o el mensaje de elegir.html) en la torre
-const ponerVigia = id => { const m = MASCOTAS.find(x => x.id === id); if (!m) return; const mini = () => document.querySelectorAll('.ventana header canvas:first-child, .ventana .barra canvas:first-child').forEach(c => { const i = new Image(24, 21); i.src = m.mini; i.className = 'mini-mascota'; i.style.imageRendering = 'pixelated'; c.replaceWith(i); }); document.querySelectorAll('.mini-mascota').forEach(i => { i.src = m.mini; }); setTimeout(mini, 60); window.VIGIA = { alto: m.vigia.alto, catalejo: m.vigia.catalejo, normal: m.vigia.normal, navidad: m.vigia.navidad, colores: n => Object.fromEntries(Object.entries(m.vigia.pal).map(([k, c]) => [k, n ? K.mezcla(c, K.amb(c), n) : c])) }; };
-ponerVigia(new URLSearchParams(location.search).get('mascota')); addEventListener('message', e => { if (e.data && e.data.mascota) ponerVigia(e.data.mascota); });
-</script><script src="../ventana/temporada.js"></script><script src="../ventana/a-aldea.js"></script></body></html>

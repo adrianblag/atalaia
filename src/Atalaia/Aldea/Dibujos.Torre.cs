@@ -1,8 +1,9 @@
+using Atalaia.Mascotas;
 using static Atalaia.Aldea.Azar;
 
 namespace Atalaia.Aldea;
 
-// La atalaya y su vida: Clawd de guardia, el catalejo, el fuego, los banderines y la gaviota mensajera.
+// La atalaya y su vida: la mascota de guardia, el catalejo, el fuego, los banderines y la gaviota mensajera.
 internal sealed partial class Dibujos
 {
     private static readonly (char, uint)[] LatonDelCatalejo = [('o', 0x3A1A18), ('a', 0xB87A22), ('b', 0xF2BE48), ('c', 0xFFF0B0), ('v', 0xBFEFFF)];
@@ -110,7 +111,7 @@ internal sealed partial class Dibujos
                     L.P(x + an - 13 + i, pie - 24 + j, Amb(Picadillo(i, j, 3) > 0.55 ? 0x5C9C55u : 0x2F6A45u));
     }
 
-    /// <summary>Las almenas, por delante de Clawd: se pintan después de él.</summary>
+    /// <summary>Las almenas, por delante de la mascota: se pintan después.</summary>
     private void Almenas(Lienzo L, int x, int y, int ancho)
     {
         const int a = 6, h = 4;
@@ -204,9 +205,9 @@ internal sealed partial class Dibujos
         }
     }
 
-    /* ── Clawd de guardia ── */
+    /* ── la mascota de guardia ── */
 
-    /// <summary>Lo que hace falta saber para pintar a Clawd en su torre.</summary>
+    /// <summary>Lo que hace falta saber para pintar a la mascota en su torre.</summary>
     /// <param name="Cx">El centro de la torre.</param>
     /// <param name="Ty">El suelo del adarve.</param>
     /// <param name="Saludo">Ms desde que le has pulsado sin que señale a nadie, o null.</param>
@@ -214,7 +215,7 @@ internal sealed partial class Dibujos
     public readonly record struct Puesto(int Cx, int Ty, int Ancho, EstadoDelVigia Vigia, double? Saludo, bool Arde);
 
     /// <summary>
-    /// Clawd: saluda, otea, avisa o apunta con el catalejo a <paramref name="mira"/>, con la línea de su mirada en
+    /// El vigía: saluda, otea, avisa o apunta con el catalejo a <paramref name="mira"/>, con la línea de su mirada en
     /// <paramref name="vista"/> (el mismo lienzo, detrás de carteles y banderines).
     /// </summary>
     public void Guardia(Lienzo L, Lienzo vista, Puesto T, double t, Mirada? mira)
@@ -229,22 +230,21 @@ internal sealed partial class Dibujos
             laton[i] = (letra, letra == 'v' ? c : Mezcla(c, Amb(c), n));
         }
         void Delante() => Almenas(L, T.Cx - (T.Ancho >> 1), T.Ty, T.Ancho);
-        void Clawd(string id, bool espejo, int dy = 0)
-        {
-            Sprite(L, id, x - 11, y - 14 - dy, n, espejo);
-            Gorro(L, x, y - dy, id == "clawd.respira" ? 11 : 12, espejo, T.Arde);
-        }
+        void Ella(PoseDeMascota pose, bool espejo, int dy = 0) => Mascota(L, pose, x, y - dy, n, espejo);
+        // Lo que levanta del suelo, con dos píxeles de aire, y por dónde le sale el catalejo
+        var alto = Foto(PoseDeMascota.Base, n).AnclaY + 2;
+        var (ox, oy) = mascota.Figura.Catalejo;
 
         if (T.Saludo is { } ms)                                                                                  // le has pulsado y no hay nada: te saluda
         {
             var f = (int)Math.Floor(ms / 130);
-            Clawd(f % 4 < 2 ? "clawd.brazoArriba" : "clawd.brazoMedio", false, f % 4 == 1 ? 2 : 0);
+            Ella(f % 4 < 2 ? PoseDeMascota.BrazoArriba : PoseDeMascota.BrazoMedio, false, f % 4 == 1 ? 2 : 0);
             Delante();
             return;
         }
         if (mira is null && T.Vigia != EstadoDelVigia.Calma)
         {
-            Vigia(L, x, y, T.Vigia, k, T.Arde);
+            Vigia(L, x, y, T.Vigia, k, n, alto);
             Delante();
             return;
         }
@@ -253,22 +253,22 @@ internal sealed partial class Dibujos
             var c = Quieto ? 60 : k % 96;
             var izquierda = c >= 48;
             var f = c % 48;
-            Clawd(f is 20 or 21 ? "clawd.parpadeo" : (f >> 3 & 1) != 0 ? "clawd.respira" : "clawd.base", izquierda);
+            Ella(f is 20 or 21 ? PoseDeMascota.Parpadeo : (f >> 3 & 1) != 0 ? PoseDeMascota.Respira : PoseDeMascota.Base, izquierda);
             Delante();
-            if (f is > 3 and < 45) L.Filas(CatalejoRecto, laton, izquierda ? x - 20 : x + 5, y - 12 - (f >> 4 & 1), izquierda);
+            if (f is > 3 and < 45) L.Filas(CatalejoRecto, laton, izquierda ? x - ox - 15 : x + ox, y + oy - (f >> 4 & 1), izquierda);
             return;
         }
 
         var derecha = lado > 0;
         var salto = mira.Espera && !Quieto && k % 14 < 2 ? 1 : 0;
-        if (mira.Espera) Clawd(k % 4 < 2 ? "clawd.brazoArriba" : "clawd.brazoMedio", derecha, salto);
-        else Clawd((k >> 3 & 1) != 0 ? "clawd.respira" : "clawd.base", !derecha);
+        if (mira.Espera) Ella(k % 4 < 2 ? PoseDeMascota.BrazoArriba : PoseDeMascota.BrazoMedio, derecha, salto);
+        else Ella((k >> 3 & 1) != 0 ? PoseDeMascota.Respira : PoseDeMascota.Base, !derecha);
         Delante();
         var inclinacion = (double)Math.Abs(mira.X - x) / Math.Max(1, mira.Y - y);
         var F = inclinacion > 1.15 ? CatalejoTendido : CatalejoCercano;
-        int a = F[0].Length, fx = derecha ? x + 4 : x - 4 - a, fy = y - 13 - salto;
+        int a = F[0].Length, fx = derecha ? x + ox - 1 : x - ox + 1 - a, fy = y + oy - 1 - salto;
         L.Filas(F, laton, fx, fy, !derecha);
-        if (mira.Espera) Sprite(L, "fx.bocadillo", x - 4 + (derecha ? -3 : 3), y - 25 - (k % 12 < 6 ? 0 : 1) + (Epoca == Epoca.Navidad ? -3 : 0), espejo: derecha);
+        if (mira.Espera) Sprite(L, "fx.bocadillo", x - 4 + (derecha ? -3 : 3), Math.Max(1, y - alto - 11 - (k % 12 < 6 ? 0 : 1)), espejo: derecha);
 
         // La mirada: guiones que caminan en arco del catalejo a la casa
         int x0 = derecha ? fx + a : fx - 1, y0 = fy + F.Length, dx = mira.X - x0, dy = mira.Y - y0;
@@ -284,27 +284,20 @@ internal sealed partial class Dibujos
             }
     }
 
-    /// <summary>Clawd cuando no otea ni señala: avisa, está cansado por el límite o duerme.</summary>
-    private void Vigia(Lienzo L, int x, int y, EstadoDelVigia estado, int k, bool arde)
+    /// <summary>El vigía cuando no otea ni señala: cansado por el límite o dormido.</summary>
+    private void Vigia(Lienzo L, int x, int y, EstadoDelVigia estado, int k, double luz, int alto)
     {
-        var n = (Noche ? 0.42 : Dia ? 0 : 0.35) * (arde ? 0.4 : 1);
-        int X = x - 11, Y = y - 14;
         switch (estado)
         {
             case EstadoDelVigia.Duerme:
-                Sprite(L, (k / 8 & 1) != 0 ? "clawd.mesa1" : "clawd.mesa0", X, Y, n);
+                Mascota(L, (k / 8 & 1) != 0 ? PoseDeMascota.Mesa1 : PoseDeMascota.Mesa0, x, y, luz);
                 var z = Quieto ? 4 : (k >> 1) % 12;
-                if (z > 2) Sprite(L, "fx.zS", x + 9, Y - (z >> 2));
-                if (z > 6) Sprite(L, "fx.zL", x + 13, y - 20 - (z >> 2));
+                if (z > 2) Sprite(L, "fx.zS", x + 9, y - alto - (z >> 2));
+                if (z > 6) Sprite(L, "fx.zL", x + 13, y - alto - 6 - (z >> 2));
                 break;
             case EstadoDelVigia.Limite:
-                Sprite(L, (k / 6 & 1) != 0 ? "clawd.cansado1" : "clawd.cansado0", X, Y, n);
-                if ((k >> 2) % 6 < 3) Sprite(L, "fx.gota", x + 9, y - 13);
-                break;
-            case EstadoDelVigia.Espera:
-                var f = k % 12;
-                Sprite(L, f % 4 < 2 ? "clawd.brazoArriba" : "clawd.brazoMedio", X, Y - (!Quieto && f < 2 ? 1 : 0), n);
-                Sprite(L, "fx.bocadillo", x - 17, y - 23 - (f < 6 ? 0 : 1), espejo: true);
+                Mascota(L, (k / 6 & 1) != 0 ? PoseDeMascota.Cansado1 : PoseDeMascota.Cansado0, x, y, luz);
+                if ((k >> 2) % 6 < 3) Sprite(L, "fx.gota", x + 9, y - alto + 1);
                 break;
         }
     }

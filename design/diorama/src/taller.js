@@ -104,7 +104,9 @@ const Taller = (() => {
    * suyos. A 16 px va la mini y a 32, la mini ×2; a 20, 24 y 28, el dibujo entero; una figura puede traer el suyo para
    * cualquiera de esos cuatro tamaños (sizes). 36 sale del de 32, y 40 y 48, de los de 20 y 24 ×2.
    * Con algo que decir, se agacha lo justo para que el aviso no le tape los ojos (lo que no cabe se corta por abajo).
-   * Barra clara: con contorno. Barra oscura: sin él, y el canto que se perdería contra la barra, aclarado. */
+   * Barra clara: con contorno. Barra oscura: sin él, y el canto que se perdería contra la barra, aclarado. Clawd, que tiene
+   * su propio dibujo y sus gestos en cada tamaño (moves), se queda como es: en la barra oscura, desde 20 px, contorno y una
+   * línea clara alrededor. */
   const BASES = { 16: [16, 1, 0], 20: [20, 1, 0], 24: [24, 1, 0], 28: [28, 1, 0], 32: [32, 1, 0], 36: [32, 1, 2], 40: [20, 2, 0], 48: [24, 2, 0] };
   // Lo que se dibuja en cada tamaño: {D, k}; k = 2, la mini y los avisos de 16 px al doble.
   const talla = (F, N) => (F.sizes && F.sizes[N] ? { D: F.sizes[N], k: 1 } : N === 16 ? { D: F.mini, k: 1 } : N === 32 ? { D: F.mini, k: 2 } : { D: F, k: 1 });
@@ -120,25 +122,29 @@ const Taller = (() => {
     const g = pintar(datos, D, pal, N / k, barra, estado, i, epoca), out = []; for (let y = 0; y < N; y++) out.push(Array.from({ length: N }, (_, x) => g[Math.floor(y / k)][Math.floor(x / k)])); return out;
   }
   function pintar(datos, D, pal, N, barra, estado, i, epoca) {
-    const T = datos.tray, claro = barra === 'claro', PB = datos.palettes.bandeja, fondo = T.barColors.oscuro;
-    const capas = datos.poses[T.icons[N].claro[estado]].frames[i].map(c => { const s = datos.sprites[c.sprite]; return { id: c.sprite.split('.')[2], v: c.sprite.split('.')[3], x: c.x - s.anchor[0], y: c.y - s.anchor[1], rows: s.rows }; });
+    const T = datos.tray, PB = datos.palettes.bandeja, propia = !!D.moves, claro = barra === 'claro', pegatina = !claro && propia && N > 16, conBorde = claro || pegatina;
+    const capas = datos.poses[T.icons[N][pegatina ? 'oscuro' : 'claro'][estado]].frames[i].filter(c => c.sprite.split('.')[2] !== 'borde').map(c => { const s = datos.sprites[c.sprite]; return { id: c.sprite.split('.')[2], v: c.sprite.split('.')[3], x: c.x - s.anchor[0], y: c.y - s.anchor[1], rows: s.rows }; });
     const ella = capas.find(c => c.id === 'clawd'), avisos = capas.filter(c => c.id !== 'clawd');
-    avisos.forEach(c => { if (c.id === 'punto') c.y = 0; });   // los puntos, arriba del todo: ella es más alta que Clawd
-    const B = busto(D, ella.v, epoca, estado === 'reposo'), m = claro ? 1 : 0, h = B.rows.length + 2 * m, w = B.rows[0].length + 2 * m;
+    if (!propia) avisos.forEach(c => { if (c.id === 'punto') c.y = 0; });   // los puntos, arriba del todo: ella es más alta que Clawd
+    const B = busto(D, ella.v, epoca, estado === 'reposo'), m = conBorde || propia ? 1 : 0, h = B.rows.length + 2 * m, w = B.rows[0].length + 2 * m;
     // Hasta dónde baja lo de arriba: los puntos no la tocan; la insignia y la señal le pueden tapar la frente, pero no los ojos.
     const techo = avisos.reduce((t, c) => Math.max(t, c.id === 'punto' ? c.y + c.rows.length + (claro ? 0 : 1) : c.id === 'chispa' ? 0 : c.y + c.rows.length - B.ojos - m), 0);
-    const mueve = D.moves ? 0 : ella.v === 'tecleoI' ? 1 : ella.v === 'base' && estado === 'espera' ? -1 : 0;   // sin gestos propios, cabecea y da saltitos
-    const x0 = Math.floor((N - w) / 2), y0 = Math.max(N - h, techo) + mueve, g = vacia(N, N);
+    const mueve = propia ? 0 : ella.v === 'tecleoI' ? 1 : ella.v === 'base' && estado === 'espera' ? -1 : 0;   // sin gestos propios, cabecea y da saltitos
+    const x0 = Math.floor((N - w) / 2), y0 = (propia && !epoca ? N - h - (pegatina ? 1 : 0) : Math.max(N - h - (pegatina ? 1 : 0), techo)) + mueve, g = vacia(N, N);
     B.rows.forEach((r, j) => { for (let k = 0; k < r.length; k++) { const X = x0 + m + k, Y = y0 + m + j; if (r[k] !== '.' && X >= m && X < N - m && Y >= 0 && Y < N - m) g[Y][X] = r[k]; } });
-    const figura = claro ? contorno(g, 'o') : g, out = figura.map(r => r.map(c => (c === '.' ? null : pal[c])));
-    // Los avisos, encima; en barra oscura, sin el contorno que da a la barra.
-    const av = vacia(N, N); avisos.forEach(c => c.rows.forEach((r, j) => { for (let k = 0; k < r.length; k++) if (r[k] !== '.') av[c.y + j][c.x + k] = r[k]; }));
+    const figura = conBorde || propia ? contorno(g, 'o') : g, out = figura.map(r => r.map(c => (c === '.' ? null : pal[c])));
+    // Los avisos, encima; en la barra oscura, sin el contorno que da a la barra (o con todo, y una línea clara alrededor)
+    const av = vacia(N, N), linea = vacia(N, N);
+    avisos.forEach(c => c.rows.forEach((r, j) => { for (let k = 0; k < r.length; k++) if (r[k] !== '.' && c.x + k >= 0 && c.x + k < N && c.y + j < N) { av[c.y + j][c.x + k] = r[k]; if (c.id === 'insignia' || c.id === 'pausa') linea[c.y + j][c.x + k] = '1'; } }));
     const hay = (x, y) => lleno(av, x, y) || lleno(figura, x, y);
-    if (!claro) for (let cambia = true; cambia;) {
-      cambia = false; const q = []; av.forEach((r, y) => r.forEach((c, x) => { if ((c === 'K' || c === 'X') && VECINOS.some(([a, b]) => !hay(x + a, y + b))) q.push([x, y]); }));
-      q.forEach(([x, y]) => { av[y][x] = '.'; figura[y][x] = '.'; out[y][x] = null; cambia = true; });
+    if (!conBorde) {
+      for (let cambia = true; cambia;) {
+        cambia = false; const q = []; av.forEach((r, y) => r.forEach((c, x) => { if ((c === 'K' || c === 'X' || (c === '.' && figura[y][x] === 'o' && propia)) && VECINOS.some(([a, b]) => !hay(x + a, y + b))) q.push([x, y]); }));
+        q.forEach(([x, y]) => { av[y][x] = '.'; figura[y][x] = '.'; out[y][x] = null; cambia = true; });
+      }
+      figura.forEach((r, y) => r.forEach((c, x) => { if (c !== '.' && av[y][x] === '.' && VECINOS.some(([a, b]) => !hay(x + a, y + b))) out[y][x] = aclarar(out[y][x], T.barColors.oscuro); }));
     }
-    if (!claro) figura.forEach((r, y) => r.forEach((c, x) => { if (c !== '.' && av[y][x] === '.' && VECINOS.some(([a, b]) => !hay(x + a, y + b))) out[y][x] = aclarar(out[y][x], fondo); }));
+    if (pegatina) figura.forEach((r, y) => r.forEach((c, x) => { if (!hay(x, y) && VECINOS.some(([a, b]) => lleno(figura, x + a, y + b) || lleno(linea, x + a, y + b))) out[y][x] = PB.L[0]; }));
     av.forEach((r, y) => r.forEach((c, x) => { if (c !== '.') { const p = PB[c]; out[y][x] = claro || p.length < 2 ? p[0] : p[1]; } }));
     return out;
   }

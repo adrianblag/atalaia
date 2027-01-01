@@ -4,6 +4,7 @@ using System.Windows.Media.Imaging;
 using Atalaia.Aldea;
 using Atalaia.Comun;
 using Atalaia.Diorama;
+using Atalaia.Mascotas;
 using Atalaia.Motor;
 
 namespace Atalaia.VentanaGrande;
@@ -35,10 +36,10 @@ internal readonly record struct PixelDeAldea(int P, double Escala)
 }
 
 /// <summary>Todo lo que decide cómo se pinta la ladera: si algo cambia, se vuelve a pintar.</summary>
-internal sealed record Encargo(int Ancho, int Alto, PixelDeAldea Pixel, IReadOnlyList<Vecina> Vecinas, Cielo Hora, Tema Tema, Epoca Epoca, bool Quieto)
+internal sealed record Encargo(int Ancho, int Alto, PixelDeAldea Pixel, IReadOnlyList<Vecina> Vecinas, Cielo Hora, Tema Tema, Epoca Epoca, bool Quieto, MascotaMontada Mascota)
 {
     public bool Equals(Encargo? otro) => otro is not null && Ancho == otro.Ancho && Alto == otro.Alto && Pixel == otro.Pixel && Hora == otro.Hora
-        && Tema == otro.Tema && Epoca == otro.Epoca && Quieto == otro.Quieto && Vecinas.SequenceEqual(otro.Vecinas);
+        && Tema == otro.Tema && Epoca == otro.Epoca && Quieto == otro.Quieto && ReferenceEquals(Mascota, otro.Mascota) && Vecinas.SequenceEqual(otro.Vecinas);
 
     public override int GetHashCode() => HashCode.Combine(Ancho, Alto, Pixel, Vecinas.Count, Hora, Tema, Epoca, Quieto);
 }
@@ -99,7 +100,7 @@ internal sealed class LienzoDeAldea : FrameworkElement, IParticipanteDelReloj, I
     /// <summary>Hay una escena nueva a la vista: toca colocar los carteles.</summary>
     public event EventHandler? EscenaPuesta;
 
-    /// <summary>Se ha pintado un fotograma (a quién mira Clawd puede haber cambiado).</summary>
+    /// <summary>Se ha pintado un fotograma (a quién mira el vigía puede haber cambiado).</summary>
     public event EventHandler? Pintado;
 
     /// <summary>Cuánto tardó la última ladera, en ms (diagnóstico).</summary>
@@ -171,7 +172,7 @@ internal sealed class LienzoDeAldea : FrameworkElement, IParticipanteDelReloj, I
     {
         var empieza = System.Diagnostics.Stopwatch.GetTimestamp();
         var horno = new Horno(_motor.Contrato);
-        var arte = new Dibujos(horno, e.Hora, e.Tema, e.Epoca, e.Quieto);
+        var arte = new Dibujos(horno, e.Hora, e.Tema, e.Epoca, e.Quieto, e.Mascota);
         var escena = new EscenaDeAldea(horno, arte,
             new Trazado(e.Ancho, e.Alto, e.Vecinas, e.Pixel.Arte, e.Pixel.Interfaz), m => _letrero(m, e.Pixel));
         escena.PintarFijo();

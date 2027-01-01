@@ -1,4 +1,4 @@
-# diorama.json · contrato v2
+# diorama.json · contrato v3
 
 Fuente única del pixel art y de los tokens de interfaz de Atalaia. Lo
 genera `gen.js` a partir de `src/` y lo consume la app de C#/WPF (y la página
@@ -32,7 +32,9 @@ bytes. Si algo falla, sale con código 1 y una lista numerada de errores.
 Diccionarios: `palettes`, `palettes.*`, `sprites`, `poses`, `occupants`, `occupants.*.states`, `rooms`,
 `rooms.*.windows[].skies`, `rooms.*.slots[].lights`, `rooms.*.slots[].lights.*.lit`,
 `composition.lightBySlotState`, `tray.icons`, `tray.icons.*`, `tray.icons.*.*`, `tray.barColors`, `glyphs`,
-`tokens.colors`, `tokens.fonts`, `tokens.sizes`, `tokens.pixels`, `tokens.motion`.
+`tokens.colors`, `tokens.fonts`, `tokens.sizes`, `tokens.pixels`, `tokens.motion`, `seasons`, `seasons.*.hats`,
+`mascots.figures` y, dentro de una figura, `drawn`, `sizes`, `hats`, `off` y `moves`; en `mascots.builder`, `inks`,
+`ramps`, `colors`, `colors.*`, `colorOrder`, `slots`, `slots.*.options`, `slots.*.options.*.sleeves` y `presets`.
 
 `when` es el mismo registro en todas partes (`{theme?, sky?, state?}`, §8) y puede ir en cualquier capa
 (de ocupante, de durmiente y de ambiente) y en cualquier parche (de la habitación y de las luces); el fondo y
@@ -43,7 +45,7 @@ menos una lista (§8).
 
 | campo | tipo | qué es |
 |---|---|---|
-| `version` | int | `2`. Cambia si cambia el esquema o si se renombra o se quita un id que la app pide por nombre (abajo). |
+| `version` | int | `3`. Cambia si cambia el esquema o si se renombra o se quita un id que la app pide por nombre (abajo). |
 | `pixel` | registro | regla del píxel (§3) |
 | `palettes` | dicc. id → paleta | colores por carácter (§4) |
 | `sprites` | dicc. id → sprite | imágenes fijas (§5) |
@@ -54,6 +56,8 @@ menos una lista (§8).
 | `sky` | registro | horario del cielo (§10) |
 | `tray` | registro | iconos de la bandeja (§11) |
 | `glyphs` | dicc. id → glifo | glifos de interfaz (§12) |
+| `seasons` | dicc. época → registro | los gorros de Clawd y Arco en sus habitaciones (§18) |
+| `mascots` | registro | las mascotas que pueden hacer la guardia y las piezas del personaje a medida (§17) |
 | `tokens` | registro | colores, fuentes, medidas y movimiento del panel (§13) |
 
 **Ids que la app pide por nombre.** La mayoría de los ids se alcanzan desde el propio contrato (las poses desde
@@ -62,7 +66,8 @@ no: la app los escribe en su código o los guarda en sus ajustes.
 
 | qué | ids | si falta |
 |---|---|---|
-| pose | `mini.parpadeo` (en bucle): el mini Clawd de la cabecera del panel y de «Esperando al navegador…» | `gen.js` falla (§14) |
+| pose | `mini.parpadeo` (en bucle, con el fotograma 0 abierto y el 1 cerrado): el parpadeo de la miniatura de la cabecera del panel y de «Esperando al navegador…» (la dibuja la mascota elegida, §17) | `gen.js` falla (§14) |
+| mascotas | la que elige cada uno se guarda en sus ajustes, con las piezas del personaje a medida | la app usa `mascots.default`, y la primera opción de cada apartado |
 | glifos | los de la tabla de §12 | la app lo comprueba al cargar el contrato |
 | tokens | los de §13 (`Color.*`, `Fuente.*`, `Medida.*`, `Pixel.*`, `Movimiento.*`) | la app lo comprueba al cargar el contrato |
 | habitaciones | la que la app guarda para cada cuenta (§8) | la app usa la primera, en orden ordinal, de las de su ocupante |
@@ -409,6 +414,10 @@ cambia el fotograma, como hace el motor de la página con sus lienzos.
    terminado desde la última vez que se abrió el panel; al abrirlo se borra;
 5. `reposo`.
 
+**La mascota.** El dibujo de Clawd de estos iconos es el patrón: dice dónde van los avisos, los puntos y el destello, y
+cuándo cambia cada imagen. La app pinta en su sitio la mascota elegida (§17) con las reglas del taller
+(`src/taller.js`, función `icono`); con Clawd de mascota sale exactamente este dibujo.
+
 **Tooltip del icono.** «Atalaia» y, debajo, una línea por estado en el orden de esa lista, con los nombres
 cortos de las cuentas («Te espera: Trabajo 2», «Trabajando: Trabajo 2 y Google AI Pro»); con tres cuentas o más en
 una línea, «y N más». Como mucho 127 caracteres (`szTip` de `NOTIFYICONDATA` tiene 128 con el nulo): lo que no
@@ -631,6 +640,11 @@ escala de grises: el fundido de entrada, si lo hay, es de la ventana (DWM), no d
     cambios por segundo de media como mucho; entre los estados animados, el de más prioridad no se mueve menos;
     todo estado animado, quieto al menos el 60 % de su ciclo; cada estado del icono con su prioridad; ningún
     fotograma vacío.
+  - mascotas: todas las poses, las miniaturas y los iconos de cada figura, de cada personaje de serie y de cada pieza del
+    creador se pueden montar, con y sin gorro; cada letra tiene color; la miniatura mide 17 filas como mucho; en la
+    bandeja el borde tiene 3:1 o más contra su barra y los estados no se confunden; `order` dice todas las opciones;
+    cada color tiene tantos tonos como letras su gama; los personajes de serie solo piden piezas y colores que existen.
+    Cada sprite de un ocupante lleva su gorro en todas las épocas (§18).
   - panel: los tokens de las barras (tres franjas y texto en madera, ámbar y rojo), `atencion` y `critico` con
     formas distintas, `barra-alto` ≥ 4 con `barra-escalon` ≥ 1 y menor que la mitad, y un aviso si un color de
     texto no tiene par de contraste; cada glifo cabe en su fila con al menos 1 px físico de aire a 100, 125, 150 y
@@ -648,6 +662,7 @@ escala de grises: el fundido de entrada, si lo hay, es de la ventana (DWM), no d
 | `src/personajes.js` (prefijos `clawd`, `mini`, `arco`, `fx`; sección `occupants`) | personajes | Clawd, Arco, mini Clawd, efectos |
 | `src/habitaciones.js` (prefijos `sala`, `cartel`; `rooms`, `composition`, `sky`) | habitaciones | decorados, luces, cielos, ambiente, regla |
 | `src/bandeja.js` (prefijo `bandeja`; `tray`) | bandeja | iconos de la bandeja |
+| `src/mascotas.js` (prefijos `mascota`, `gorro`; `mascots`, `seasons`), `src/creador.js`, `src/taller.js` | mascotas | las figuras y sus gorros, las piezas del personaje a medida y el código que las monta (§17) |
 | `src/interfaz.js` (prefijo `glifo`; `glyphs`, `tokens`) | panel | glifos y tokens |
 | `pagina/00-plantilla.html`, `01-arranque.js`, `02-pagina.css` | arquitecto | plantilla, arranque y registro de vistas, estilos de la página |
 | `pagina/10-motor.js` | habitaciones | motor de referencia; la API de su cabecera no se rompe (la usan a la vez el panel, la bandeja, las escalas y las pantallas): se puede ampliar, no cambiar ni quitar |
@@ -655,6 +670,7 @@ escala de grises: el fundido de entrada, si lo hay, es de la ventana (DWM), no d
 | `pagina/30-habitaciones.*` | habitaciones | matriz habitación × estado en los dos temas, cielos y cartel «+N» |
 | `pagina/31-personajes.*` | personajes | poses ×2 y ×8 |
 | `pagina/32-bandeja.*` | bandeja | tamaños × barra × estado |
+| `pagina/33-mascotas.*` | mascotas | todas las mascotas, con y sin gorro, y el creador |
 | `pagina/40-pantallas.*` | pantallas | menús, ajustes, primer arranque |
 
 Cada dueño toca solo sus archivos y sus prefijos; `gen.js` rechaza ids fuera de los prefijos, ids repetidos y
@@ -662,7 +678,7 @@ secciones dadas por dos módulos.
 
 **Ámbito de la página.** Todos los `<script>` comparten el ámbito global, así que cada archivo de `pagina/` va
 dentro de una IIFE (`(() => { … })();`). Los únicos nombres globales son `Pagina` (arquitecto, `01-arranque.js`),
-`Motor` (habitaciones, `10-motor.js`), `Panel` (panel, `20-panel.js`) y `Pantallas` (pantallas, `40-pantallas.js`),
+`Taller` (mascotas, `src/taller.js`, que `gen.js` pone delante de los demás), `Motor` (habitaciones, `10-motor.js`), `Panel` (panel, `20-panel.js`) y `Pantallas` (pantallas, `40-pantallas.js`),
 declarados con `const` (también vale asignarlos con `window.X =`). `gen.js` lo comprueba con el propio motor de
 JavaScript (instancia las declaraciones de cada archivo sin ejecutarlo) y busca en el texto las asignaciones a
 `window` y a `globalThis`: una `function`, `var`, `let`, `const` o `class` de nivel superior, o una asignación a
@@ -679,10 +695,11 @@ Autocontenida (sin red); el contrato va en `<script type="application/json" id="
 
 | parámetro | valores | sin él |
 |---|---|---|
-| `?vista=` | `panel`, `habitaciones`, `personajes`, `bandeja`, `menu`, `ajustes`, `primera`, `errores`, `escalas` | todas, con una cabecera de mandos |
+| `?vista=` | `panel`, `habitaciones`, `personajes`, `bandeja`, `mascotas`, `menu`, `ajustes`, `primera`, `errores`, `escalas` | todas, con una cabecera de mandos |
 | `?theme=` | `light`, `dark` | el del sistema, en vivo |
 | `?still=1` | sin movimiento: cada pose en su `still` (§6) | con movimiento, salvo con «reducir movimiento» |
 | `?hora=` | `dia`, `atardecer`, `noche` | el cielo de la hora local (§10) |
+| `?temporada=` | una de `seasons` (`navidad`) | sin gorros |
 | `?escala=` | `1`, `1.25`, `1.5`, `1.75`, `2`… (de 0,5 a 4) | P sale del `devicePixelRatio` real |
 | `?escenario=` | `normal`, `limite`, `cerrado`: los datos ficticios del panel (vistas `panel` y `escalas`) | `normal` |
 
@@ -759,3 +776,64 @@ los escribe en `demo.json` (UTF-8; la app solo lo lee con `--demo`) y los incrus
 Para confirmar que no hay errores, captura con Edge sin ventana y `--screenshot` con `--virtual-time-budget`
 de 3000 ms o más, con y sin `?still=1`: con `--dump-dom` no se ejecuta `requestAnimationFrame`, así que el reloj
 no avanza y los errores del bucle no salen.
+
+## 17. Las mascotas (`mascots`)
+
+Quién hace la guardia: en la torre de la aldea, en la cabecera del panel, en los primeros pasos y en el icono de la
+bandeja. Las casas no cambian: en las de Claude vive Clawd y en la de Antigravity, Arco (§7).
+
+| campo | tipo | qué es |
+|---|---|---|
+| `default` | id | la mascota oficial, la que sale sin elegir nada |
+| `order` | id[] | las que se ofrecen, por orden: figuras (`figures`) y personajes de serie (`builder.presets`) |
+| `hat` | id de paleta | los colores de los gorros (`1`-`5`), comunes a todas |
+| `figures` | dicc. id → figura | las dibujadas a mano |
+| `builder` | registro | las piezas del personaje a medida |
+
+Una **figura** lleva filas de caracteres sin contorno (lo pone el taller, con el color `o` de su paleta). Todo lo demás
+son **trozos**, `{x, y, rows}` en coordenadas del dibujo base (pueden salirse de él hasta 10 píxeles): una letra pinta,
+`.` borra y el espacio deja lo que había.
+
+| campo | qué es |
+|---|---|
+| `palette` | sus colores; los del gorro se suman |
+| `rows` | el dibujo base, de frente y en reposo |
+| `behind?`, `over?`, `front?` | lo de detrás (solo donde no hay nada), lo que lleva en la cabeza (cede el sitio al gorro de la época) y lo de delante de la cara |
+| `eyes` | `closed`, `tired` y `happy`: la cara de cada estado |
+| `arms` | `half` y `up`: el saludo |
+| `waist` | la fila que se quita al encogerse (respirar, dormir) |
+| `spyglass` | `[x, y]` desde los pies: por dónde sale el catalejo mirando a la derecha |
+| `hats` | época → trozos del gorro |
+| `off?` | letra → letra: lo que se apaga cuando duerme (la luz del faro) |
+| `drawn?` | pose → `{drop, rows}`: una pose con su propio dibujo; el gorro baja `drop` filas |
+| `icon?` | retoque solo para la bandeja |
+| `mini` | la miniatura (cabecera, bandeja a 16 y 32 px), con los mismos campos; `moves?`, sus gestos en el icono |
+| `sizes?` | tamaño del icono → su propio dibujo, como `mini` (lo usa Clawd) |
+
+El **taller** (`src/taller.js`) monta con eso las diez poses del vigía (`base`, `parpadeo`, `respira`, `brazoMedio`,
+`brazoArriba`, `feliz`, `mesa0`, `mesa1`, `cansado0`, `cansado1`), la miniatura y los iconos de la bandeja. Es la
+referencia: la app lo repite en `src/Atalaia/Mascotas/Taller.cs` y las pruebas comparan los dos píxel a píxel
+(`tests/Atalaia.Tests/Mascotas/Oro/generar.js`).
+
+El **personaje a medida** sale de `builder`: un cuerpo (`body`, una figura sin paleta) y una opción de cada apartado de
+`slots`, puestas en el orden de `layers`. Cada opción puede cambiar el cuerpo (`body`), añadir algo detrás (`behind`),
+encima (`crown`) o delante (`front`), y lo mismo en la miniatura (`mini`, siempre). `shows` (en los sombreros) dice
+cuánto pelo se ve: `all`, `sides` o `none`; `sleeves` (en la ropa), de qué color es cada letra de las mangas. Los
+colores: `inks`, fijos, y las gamas de `colors`, que dan a las letras de `ramps` los tonos elegidos (`skin`, y los demás
+con el nombre del apartado y `Color`: `hairColor`, `topColor`…), en el orden de `colorOrder`. `presets` son personajes ya hechos: los de `order` se
+ofrecen como una mascota más, e `inicio` es con el que empieza el creador.
+
+**Una mascota nueva:** se dibuja en `src/mascotas.js`, con su gorro para cada época de `seasons`, y se añade a `ORDEN`.
+`node gen.js` dice lo que falte; `node design/mascotas/hoja.js hoja.png poses <id>` saca una hoja para mirarla de cerca.
+Su nombre, en los dos idiomas, va en los textos de la app (`Mascota_<id>`).
+
+## 18. Las épocas (`seasons`)
+
+Por cada época con gorros, `hats`: sprite de un ocupante → `{sprite, x, y}`, el gorro que se pinta encima, justo
+después de él, con la esquina en `(x, y)` desde su ancla. El gorro queda siempre por encima del corte de la luz de la
+pantalla (§8), así que no cambia con ella. Solo se ponen si la app dice que es esa época: las fechas son suyas
+(Navidad, del 8 de diciembre al 6 de enero). Los de las mascotas van en sus figuras (`hats`, §17).
+
+**Una época nueva** (Halloween, por ejemplo): un gorro para cada figura, para su miniatura y para el cuerpo del creador,
+todos con la misma clave en `hats` (los de Clawd y Arco en las casas salen solos de los suyos), sus fechas en la app
+(`Epocas`, en `src/Atalaia/Aldea/Modelo.cs`) y sus adornos en la aldea.

@@ -2,12 +2,13 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Atalaia.Diorama;
+using Atalaia.Mascotas;
 
 namespace Atalaia.Motor;
 
 /// <summary>
 /// El motor del diorama en la app: hornea y compone el pixel art de <c>diorama.json</c> como <c>pagina/10-motor.js</c>,
-/// con un reloj único para el panel y el icono. Da al panel las salas, el mini Clawd y los glifos
+/// con un reloj único para el panel y el icono. Da al panel las salas, la miniatura de la mascota y los glifos
 /// (<see cref="IArteDelPanel"/>) y a la bandeja los fotogramas del icono (<see cref="Iconos"/>). Solo en el hilo de la
 /// interfaz.
 /// </summary>
@@ -17,6 +18,8 @@ public sealed class MotorDelDiorama : IArteDelPanel, IDisposable
     private readonly Dictionary<(string Id, double Escala, int P, Tema Tema, uint Color), BitmapSource> _glifos = [];
     private readonly Dictionary<(string Id, double Escala, int P), Geometry> _geometrias = [];
     private Tema _tema;
+    private string? _epoca;
+    private (string Quien, Personaje? Personaje) _elegida;
 
     public MotorDelDiorama(Contrato contrato, RelojUnico reloj, Tema tema = Tema.Claro)
     {
@@ -24,7 +27,9 @@ public sealed class MotorDelDiorama : IArteDelPanel, IDisposable
         Reloj = reloj;
         _tema = tema;
         Horno = new Horno(contrato);
-        Iconos = new IconosDelMotor(Horno);
+        _elegida = (contrato.Mascotas.DeSerie, null);
+        Mascota = Taller.Elegir(contrato, contrato.Mascotas.DeSerie);
+        Iconos = new IconosDelMotor(contrato, Mascota);
     }
 
     public Contrato Contrato { get; }
@@ -45,16 +50,51 @@ public sealed class MotorDelDiorama : IArteDelPanel, IDisposable
         {
             if (_tema == value) return;
             _tema = value;
-            TemaCambiado?.Invoke(this, EventArgs.Empty);
+            AspectoCambiado?.Invoke(this, EventArgs.Empty);
         }
     }
+
+    /// <summary>Quién hace la guardia: la de la cabecera, la bandeja y la torre de la aldea. La oficial, hasta <see cref="PonerMascota"/>.</summary>
+    public MascotaMontada Mascota { get; private set; }
+
+    /// <summary>
+    /// La época de los gorros: una de <c>seasons</c> del contrato, o null. Con ella los llevan la mascota y, en sus
+    /// habitaciones, Clawd y Arco. Una que no está en el contrato vale como null.
+    /// </summary>
+    public string? Epoca
+    {
+        get => _epoca;
+        set
+        {
+            if (value is not null && !Contrato.Epocas.ContainsKey(value)) value = null;
+            if (_epoca == value) return;
+            _epoca = value;
+            AlCambiarLaMascota();
+        }
+    }
+
+    /// <summary>Cambia de mascota: una de <c>mascots.order</c> o, si no es ninguna, el <paramref name="personaje"/> a medida (<see cref="Taller.Elegir"/>).</summary>
+    public void PonerMascota(string quien, Personaje? personaje = null)
+    {
+        if (_elegida == (quien, personaje)) return;
+        _elegida = (quien, personaje);
+        Mascota = Taller.Elegir(Contrato, quien, personaje);
+        AlCambiarLaMascota();
+    }
+
+    private void AlCambiarLaMascota()
+    {
+        Iconos.Poner(Mascota, _epoca);
+        AspectoCambiado?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>Ha cambiado el tema, la época o la mascota. En el hilo de la interfaz.</summary>
+    public event EventHandler? AspectoCambiado;
 
     /// <summary>Lo que ocupan los píxeles horneados a 1 × (sprites y parches), en bytes.</summary>
     public long BytesHorneados => Horno.Bytes;
 
     internal Horno Horno { get; }
-
-    internal event EventHandler? TemaCambiado;
 
     public ISalaViva CrearSala(string sala, double escala, int? p = null) => CrearSala(sala, escala, p, null, null);
 
@@ -62,7 +102,7 @@ public sealed class MotorDelDiorama : IArteDelPanel, IDisposable
     public ISalaViva CrearSala(string sala, double escala, int? p, Tema? tema, Cielo? cielo) =>
         new SalaViva(this, sala, escala, p, tema, cielo);
 
-    public IArteVivo CrearMiniClawd(double escala) => CrearPose(IdsDeLaApp.PoseMini, escala);
+    public IArteVivo CrearMini(double escala) => new MiniViva(this, escala);
 
     /// <summary>Una pose cualquiera en bucle, con su caja a P píxeles físicos por píxel y <paramref name="desde"/> en ms del reloj.</summary>
     public IArteVivo CrearPose(string pose, double escala, int? p = null, double desde = 0, Tema? tema = null) =>

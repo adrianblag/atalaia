@@ -15,7 +15,7 @@ using Atalaia.Panel.Vistas.Primitivas;
 namespace Atalaia.Panel.Vistas;
 
 /// <summary>
-/// El contenido del panel (pagina/20-panel.js, <c>panel()</c>): la cabecera con el mini Clawd, las píldoras y el
+/// El contenido del panel (pagina/20-panel.js, <c>panel()</c>): la cabecera con la mascota, las píldoras y el
 /// engranaje; la lista de tarjetas con el aviso «hay más abajo»; y el teclado de ESQUEMA §16 (flechas entre filas y
 /// dentro de cada fila, Inicio y Fin). Esc es de la ventana. Los tiempos relativos se refrescan al minuto mientras se ve.
 /// </summary>
@@ -84,7 +84,7 @@ public sealed class VistaPanel : UserControl
         this.ConPincel(BackgroundProperty, "panel-fondo").Tinta("texto").Fuente("texto");
         AutomationProperties.SetName(this, "Atalaia");
 
-        // Cabecera: mini Clawd, título (sin píldoras), píldoras, hueco, «Expandir» y engranaje.
+        // Cabecera: la mascota, título (sin píldoras), píldoras, hueco, «Expandir» y engranaje.
         _cabecera.ConMedida(HeightProperty, "cabecera-alto").ConMedida(Fila.HuecoProperty, "cabecera-hueco");
         _cabecera.Margen("cabecera-relleno-izquierda", null, "cabecera-relleno-derecha");
         _pildoraEspera = Botones.Pildora(Botones.GlifoYTexto("espera", _textoEspera, "pildora-hueco"), limite: false);
@@ -586,7 +586,7 @@ public sealed class VistaPanel : UserControl
         _minuto.Start();
     }
 
-    /// <summary>Crea el arte (mini Clawd y salas) sin esperar a <c>Loaded</c>: para pintar fuera de pantalla.</summary>
+    /// <summary>Crea el arte (la mascota y las salas) sin esperar a <c>Loaded</c>: para pintar fuera de pantalla.</summary>
     internal void PrepararArte()
     {
         PonerMini();
@@ -596,7 +596,7 @@ public sealed class VistaPanel : UserControl
     private void PonerMini()
     {
         if (_arteMini is not null || ContextoDeVista.GetArte(this) is not { } arte) return;
-        _arteMini = arte.CrearMiniClawd(VisualTreeHelper.GetDpi(this).DpiScaleX);
+        _arteMini = arte.CrearMini(VisualTreeHelper.GetDpi(this).DpiScaleX);
         _miniMostrado = _arteMini.Mostrar(_mini);
     }
 

@@ -477,7 +477,7 @@ const Pantallas = (() => {
         let foco = cancelar;
         if (estado === 'espera') {
           const f = el('div', 'pantalla-esperando'); f.setAttribute('role', 'status');
-          const m = Motor.lienzoPose('mini.parpadeo', { escala: ctl.escala }); m.setAttribute('aria-hidden', 'true');
+          const m = Motor.lienzoMini({ escala: ctl.escala }); m.setAttribute('aria-hidden', 'true');
           f.append(m, el('span', null, 'Esperando al navegador…'));
           caja.appendChild(f); bot.append(cancelar);
         } else {

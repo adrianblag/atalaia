@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace Atalaia.Diorama;
 
-// Modelos de diorama.json (contrato v2, design/diorama/ESQUEMA.md). Inmutables y leídos con el contexto generado
+// Modelos de diorama.json (contrato v3, design/diorama/ESQUEMA.md). Inmutables y leídos con el contexto generado
 // (Json/ContextoJson.cs). Cada propiedad lleva el nombre de su clave en [JsonPropertyName]: el nombre de C# es el
 // del dominio, en español. Los opcionales del contrato son anulables; el resto, obligatorios (required).
 
@@ -20,6 +20,9 @@ public sealed record Contrato
     [JsonPropertyName("composition")] public required Composicion Composicion { get; init; }
     [JsonPropertyName("sky")] public required HorarioDelCielo HorarioCielo { get; init; }
     [JsonPropertyName("tray")] public required IconosDeBandeja Bandeja { get; init; }
+    /// <summary>Por época (<c>navidad</c>), los gorros de Clawd y Arco en sus habitaciones (ESQUEMA §18).</summary>
+    [JsonPropertyName("seasons")] public required ImmutableDictionary<string, EpocaConGorros> Epocas { get; init; }
+    [JsonPropertyName("mascots")] public required LibreriaDeMascotas Mascotas { get; init; }
     [JsonPropertyName("glyphs")] public required ImmutableDictionary<string, Glifo> Glifos { get; init; }
     [JsonPropertyName("tokens")] public required Tokens Tokens { get; init; }
 

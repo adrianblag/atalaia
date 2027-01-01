@@ -9,7 +9,6 @@ internal sealed partial class Dibujos
     private static readonly uint[] HortensiaAzul = [0x7FA3E8, 0x5F80CF, 0xC9DAFF];
     private static readonly uint[] HortensiaRosa = [0xEE9ABF, 0xCC6F9F, 0xFFD3E4];
     private static readonly (uint Color, uint Brillo)[] Bombillas = [(0xF0523D, 0xFFC0A8), (0xFFC83D, 0xFFF3BF), (0x4FC46A, 0xCFFFD6), (0x5B9BFF, 0xD6E8FF)];
-    private static readonly string[] FilasDeGorro = [".....ww", "..rrrww", ".rrrrd.", "rrrrrd.", "wwwwwww"];
     private static readonly string[] FilasDeCalabaza = ["....v...", "...vv...", ".aababa.", "aababbab", "cababbac", ".cacbac."];
     private static readonly string[] FilasDeCorona = ["..vvv..", ".vgvgv.", "vg...vv", "vv...gv", "vg...vv", ".vvrvv.", "..rrr.."];
 
@@ -105,15 +104,6 @@ internal sealed partial class Dibujos
     }
 
     /* ── adornos ── */
-
-    /// <summary>El gorro de Navidad de Clawd; <paramref name="alto"/>, a qué altura tiene la cabeza.</summary>
-    private void Gorro(Lienzo L, int x, int y, int alto, bool izquierda, bool luz)
-    {
-        if (Epoca != Epoca.Navidad) return;
-        uint A(uint c) => Mezcla(c, Amb(c), luz ? 0.2 : 0.4);
-        var B = new Lienzo(11, 8).Filas(FilasDeGorro, [('w', A(0xFFF8EC)), ('r', A(0xD8344A)), ('d', A(0xA3203A))], 2, 2, izquierda).Contorno(Amb(O));
-        L.Copiar(B, x - 5 + (izquierda ? -1 : 1), y - alto - 6);
-    }
 
     /// <summary>Una bombilla de 2 × 2; el resplandor, un óvalo de 4 × <paramref name="ry"/> centrado en <paramref name="yLuz"/>.</summary>
     private void Bombilla(Lienzo L, int x, int y, int i, bool encendida, int yLuz, int ry, double fuerza, double apagada)
